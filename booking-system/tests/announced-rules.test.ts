@@ -354,7 +354,7 @@ function bundledHolidayRows(): HolidayRow[] {
     .flatMap((f) => parseHolidayFile(readFileSync(join(dir, f), "utf-8")).rows);
 }
 
-describe("國定假日不施測（兒童發展篩檢）", () => {
+describe("國定假日與補假不施測（兒童發展篩檢）", () => {
   beforeEach(resetDb);
 
   /** 未來 14 天內第一個週三（篩檢有早上與下午時段） */
