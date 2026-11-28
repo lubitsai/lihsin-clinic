@@ -215,7 +215,7 @@ export default async function RulesPage() {
             </li>
             <li>
               施測時間：<strong>週二至週五</strong>上午 09:00–12:00、下午 15:00–16:00；
-              <strong>週一僅下午</strong> 15:00–16:00（國定假日不施測）。
+              <strong>週一僅下午</strong> 15:00–16:00（國定假日與補假不施測）。
             </li>
             <li>
               當天請帶<strong>健保卡</strong>與<strong>兒童健康手冊</strong>，
