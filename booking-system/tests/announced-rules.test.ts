@@ -657,6 +657,41 @@ describe("減重特別門診：每診次第一個時段不開放（院長 2026-1
     expect(times).toContain("09:30");
   });
 
+  it("週六、週日、國定假日、補假全部照常（只少第一個時段）；同日篩檢不施測（院長 2026-11-29）", async () => {
+    const { drTsai, development } = await seedBase();
+    const weight = await seedWeight(drTsai.id);
+    await prisma.clinicType.update({ where: { id: development.id }, data: { skipOnPublicHoliday: true } });
+    await prisma.clinicTypeWindow.createMany({
+      data: [
+        { clinicTypeId: development.id, weekday: 1, startTime: "15:00", endTime: "16:00" },
+        ...[2, 3, 4, 5].flatMap((weekday) => [
+          { clinicTypeId: development.id, weekday, startTime: "09:00", endTime: "12:00" },
+          { clinicTypeId: development.id, weekday, startTime: "15:00", endTime: "16:00" },
+        ]),
+      ],
+    });
+    const dayOf = (w: number) => {
+      for (let i = 1; i <= 14; i++) {
+        const d = futureDate(i);
+        if (new Date(`${d}T00:00:00.000Z`).getUTCDay() === w) return d;
+      }
+      throw new Error("找不到日期");
+    };
+    const saturday = dayOf(6), sunday = dayOf(0), holiday = dayOf(3), substitute = dayOf(1);
+    await prisma.publicHoliday.createMany({
+      data: [
+        { date: dateToDb(holiday), name: "國慶日", source: "test" },
+        { date: dateToDb(substitute), name: "和平紀念日（補假）", source: "test" },
+      ],
+    });
+    for (const date of [saturday, sunday, holiday, substitute]) {
+      const times = (await getDaySlotAvailability(date, weight.id)).map((s) => s.startTime);
+      expect(times, date).toContain("08:30");
+      expect(times, date).not.toContain("08:00");
+      expect(await getDaySlotAvailability(date, development.id), date).toEqual([]);
+    }
+  });
+
   it("櫃檯代約不受限", async () => {
     const { drTsai } = await seedBase();
     const weight = await seedWeight(drTsai.id);
