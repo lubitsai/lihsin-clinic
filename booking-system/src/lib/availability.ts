@@ -124,6 +124,8 @@ export async function getDaySlotAvailability(
     if (!sessionOpenForBooking(b.session)) continue;
     for (const t of slotTimes(b.startTime, b.endTime)) {
       if (blocked.has(`${b.doctorId}|${t}`) || blocked.has(`*|${t}`)) continue;
+      // 每診次第一個時段不開放（減重特別門診，院長 2026-11-29）
+      if (clinicType.skipFirstSlotOfSession && sessionStarts.get(b.session) === t) continue;
       if (!isWithinClinicWindows(windows, weekday, t)) continue;
       if (isToday && minutesFromNow(date, t) < cutoffMin) continue;
       const key = `${b.doctorId}|${t}`;

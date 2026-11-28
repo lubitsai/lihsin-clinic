@@ -205,13 +205,13 @@ describe("門診類型可預約時間窗（兒童發展篩檢施測時間）", (
 
   /** 找出未來第 n 週內符合指定星期的日期 */
   async function setScreeningWindows(clinicTypeId: string) {
-    // 官網公告：週二至週五上午 09:00–11:30、下午 14:30–16:00；週一僅下午 14:30–16:00
+    // 官網公告：週二至週五上午 09:00–12:00、下午 15:00–16:00；週一僅下午 15:00–16:00
     await prisma.clinicTypeWindow.createMany({
       data: [
-        { clinicTypeId, weekday: 1, startTime: "14:30", endTime: "16:00" },
+        { clinicTypeId, weekday: 1, startTime: "15:00", endTime: "16:00" },
         ...[2, 3, 4, 5].flatMap((weekday) => [
-          { clinicTypeId, weekday, startTime: "09:00", endTime: "11:30" },
-          { clinicTypeId, weekday, startTime: "14:30", endTime: "16:00" },
+          { clinicTypeId, weekday, startTime: "09:00", endTime: "12:00" },
+          { clinicTypeId, weekday, startTime: "15:00", endTime: "16:00" },
         ]),
       ],
     });
@@ -235,11 +235,12 @@ describe("門診類型可預約時間窗（兒童發展篩檢施測時間）", (
     const times = slots.map((s) => s.startTime);
 
     expect(times).toContain("09:00");
-    expect(times).toContain("11:00"); // 含頭不含尾：11:00 的時段結束於 11:30
-    expect(times).toContain("14:30");
+    expect(times).toContain("11:30"); // 含頭不含尾：11:30 的時段結束於 12:00（院長 2026-11-28）
+    expect(times).toContain("15:00");
     expect(times).toContain("15:30");
     expect(times).not.toContain("08:00"); // 早診有班但在窗外
-    expect(times).not.toContain("11:30"); // 窗的結束時刻
+    expect(times).not.toContain("12:00"); // 窗的結束時刻
+    expect(times).not.toContain("14:30"); // 午診有班，但篩檢 2026-11-28 起改 15:00 開始
     expect(times).not.toContain("16:00");
     expect(times.some((t) => t >= "18:30")).toBe(false); // 晚診整段窗外
   });
@@ -251,7 +252,8 @@ describe("門診類型可預約時間窗（兒童發展篩檢施測時間）", (
     const monday = nextWeekday(1);
     const times = (await getDaySlotAvailability(monday, development.id)).map((s) => s.startTime);
     expect(times.some((t) => t < "12:00")).toBe(false);
-    expect(times).toContain("14:30");
+    expect(times).toContain("15:00");
+    expect(times).not.toContain("14:30");
   });
 
   it("窗外時段直接送出預約也會被引擎擋下", async () => {
@@ -371,8 +373,8 @@ describe("國定假日不施測（兒童發展篩檢）", () => {
     });
     await prisma.clinicTypeWindow.createMany({
       data: [2, 3, 4, 5].flatMap((weekday) => [
-        { clinicTypeId, weekday, startTime: "09:00", endTime: "11:30" },
-        { clinicTypeId, weekday, startTime: "14:30", endTime: "16:00" },
+        { clinicTypeId, weekday, startTime: "09:00", endTime: "12:00" },
+        { clinicTypeId, weekday, startTime: "15:00", endTime: "16:00" },
       ]),
     });
   }
@@ -583,5 +585,120 @@ describe("通知內容（一律 LINE 推播）", () => {
     // 沒有可送達的管道，排進去只會變成一筆永遠失敗的紀錄；由櫃檯當場口頭告知
     const rows = await prisma.notification.findMany({ where: { appointmentId: appointment.id } });
     expect(rows).toHaveLength(0);
+  });
+});
+
+describe("減重特別門診：每診次第一個時段不開放（院長 2026-11-29）", () => {
+  beforeEach(resetDb);
+
+  async function seedWeight(drTsaiId: string) {
+    return prisma.clinicType.create({
+      data: {
+        code: "WEIGHT",
+        name: "減重特別門診",
+        allowedWeekdays: [],
+        allowedSessions: [],
+        skipFirstSlotOfSession: true,
+        doctors: { create: [{ doctorId: drTsaiId }] },
+      },
+    });
+  }
+
+  it("時段清單不顯示 08:00、14:30、18:30，其餘照常", async () => {
+    const { drTsai, general } = await seedBase();
+    const weight = await seedWeight(drTsai.id);
+    const date = futureDate(3);
+
+    const times = (await getDaySlotAvailability(date, weight.id)).map((s) => s.startTime);
+    for (const first of ["08:00", "14:30", "18:30"]) expect(times).not.toContain(first);
+    for (const next of ["08:30", "15:00", "19:00"]) expect(times).toContain(next);
+
+    // 一般門診不受影響
+    const generalTimes = (await getDaySlotAvailability(date, general.id)).map((s) => s.startTime);
+    for (const first of ["08:00", "14:30", "18:30"]) expect(generalTimes).toContain(first);
+  });
+
+  it("直接送出第一個時段會被引擎擋下；改期到第一個時段也擋", async () => {
+    const { drTsai } = await seedBase();
+    const weight = await seedWeight(drTsai.id);
+    const date = futureDate(3);
+
+    await expect(
+      createAppointment({
+        clinicTypeId: weight.id, doctorId: drTsai.id, date, startTime: "14:30",
+        patientInput: makePatient(), source: "WEB", actor: PATIENT_ACTOR,
+      }),
+    ).rejects.toMatchObject({ code: "SLOT_UNAVAILABLE" });
+
+    const ok = await createAppointment({
+      clinicTypeId: weight.id, doctorId: drTsai.id, date, startTime: "15:00",
+      patientInput: makePatient(), source: "WEB", actor: PATIENT_ACTOR,
+    });
+    await expect(
+      rescheduleAppointment({
+        appointmentId: ok.appointment.id, newDoctorId: drTsai.id,
+        newDate: date, newStartTime: "18:30", actor: PATIENT_ACTOR, byPatient: true,
+      }),
+    ).rejects.toMatchObject({ code: "SLOT_UNAVAILABLE" });
+  });
+
+  it("診次開始時間依當日特殊時間：早診改 09:00 開始時，第一個時段是 09:00", async () => {
+    const { drTsai } = await seedBase();
+    const weight = await seedWeight(drTsai.id);
+    const date = futureDate(3);
+    await prisma.scheduleException.create({
+      data: {
+        date: dateToDb(date), type: "SPECIAL_HOURS", session: "MORNING",
+        startTime: "09:00", endTime: "12:00", reason: "測試", createdBy: "test",
+      },
+    });
+    const times = (await getDaySlotAvailability(date, weight.id)).map((s) => s.startTime);
+    expect(times).not.toContain("09:00");
+    expect(times).toContain("09:30");
+  });
+
+  it("週六、週日、國定假日、補假全部照常（只少第一個時段）；同日篩檢不施測（院長 2026-11-29）", async () => {
+    const { drTsai, development } = await seedBase();
+    const weight = await seedWeight(drTsai.id);
+    await prisma.clinicType.update({ where: { id: development.id }, data: { skipOnPublicHoliday: true } });
+    await prisma.clinicTypeWindow.createMany({
+      data: [
+        { clinicTypeId: development.id, weekday: 1, startTime: "15:00", endTime: "16:00" },
+        ...[2, 3, 4, 5].flatMap((weekday) => [
+          { clinicTypeId: development.id, weekday, startTime: "09:00", endTime: "12:00" },
+          { clinicTypeId: development.id, weekday, startTime: "15:00", endTime: "16:00" },
+        ]),
+      ],
+    });
+    const dayOf = (w: number) => {
+      for (let i = 1; i <= 14; i++) {
+        const d = futureDate(i);
+        if (new Date(`${d}T00:00:00.000Z`).getUTCDay() === w) return d;
+      }
+      throw new Error("找不到日期");
+    };
+    const saturday = dayOf(6), sunday = dayOf(0), holiday = dayOf(3), substitute = dayOf(1);
+    await prisma.publicHoliday.createMany({
+      data: [
+        { date: dateToDb(holiday), name: "國慶日", source: "test" },
+        { date: dateToDb(substitute), name: "和平紀念日（補假）", source: "test" },
+      ],
+    });
+    for (const date of [saturday, sunday, holiday, substitute]) {
+      const times = (await getDaySlotAvailability(date, weight.id)).map((s) => s.startTime);
+      expect(times, date).toContain("08:30");
+      expect(times, date).not.toContain("08:00");
+      expect(await getDaySlotAvailability(date, development.id), date).toEqual([]);
+    }
+  });
+
+  it("櫃檯代約不受限", async () => {
+    const { drTsai } = await seedBase();
+    const weight = await seedWeight(drTsai.id);
+    const r = await createAppointment({
+      clinicTypeId: weight.id, doctorId: drTsai.id, date: futureDate(3), startTime: "08:00",
+      patientInput: makePatient(), source: "STAFF", actor: STAFF_ACTOR, isStaff: true,
+    });
+    expect(r.appointment.startTime).toBe("08:00");
   });
 });

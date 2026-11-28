@@ -205,6 +205,7 @@ async function runCreateTransaction(
         clinicTypeDoctorIds: clinicType.doctors.map((d) => d.doctorId),
         allowedSessions: clinicType.allowedSessions,
         windows: clinicType.windows,
+        skipFirstSlotOfSession: clinicType.skipFirstSlotOfSession,
         isStaff: !!params.isStaff,
       });
 
@@ -524,6 +525,8 @@ interface AllocateParams {
   allowedSessions: import("@prisma/client").SessionPeriod[];
   /** 門診類型時間窗；有值時取代 allowedSessions 的診別粗篩 */
   windows: ClinicWindow[];
+  /** 每診次第一個時段不開放（減重特別門診）；櫃檯代約不受限 */
+  skipFirstSlotOfSession?: boolean;
   isStaff: boolean;
 }
 
@@ -549,7 +552,7 @@ async function allocateSlot(tx: Tx, p: AllocateParams) {
   const sessionAllowed = (s: import("@prisma/client").SessionPeriod) =>
     p.windows.length > 0 || p.allowedSessions.length === 0 || p.allowedSessions.includes(s);
 
-  // 門診類型時間窗（例：兒童發展篩檢週一僅下午 14:30–16:00）；櫃檯代約不受限
+  // 門診類型時間窗（例：兒童發展篩檢週一僅下午 15:00–16:00）；櫃檯代約不受限
   if (
     !p.isStaff &&
     !isWithinClinicWindows(p.windows, dateToDb(p.date).getUTCDay(), p.startTime)
@@ -564,6 +567,15 @@ async function allocateSlot(tx: Tx, p: AllocateParams) {
     p.isStaff || p.date !== todayStr() || !hasSessionStarted(sessionStarts, s, nowTime);
   if (!sessionOpen(sessionOfSlot(blocks, p.startTime)))
     throw new BookingError("SLOT_UNAVAILABLE", MSG.sessionStarted);
+
+  // 每診次第一個時段不開放（減重特別門診，院長 2026-11-29）；櫃檯代約不受限
+  if (
+    !p.isStaff &&
+    p.skipFirstSlotOfSession &&
+    sessionStarts.get(sessionOfSlot(blocks, p.startTime)) === p.startTime
+  ) {
+    throw new BookingError("SLOT_UNAVAILABLE", MSG.slotUnavailable);
+  }
 
   // 班表候選：slotTimes 產生的格點才有效，防止自創時間（如 09:01）繞過名額上限
   const candidates: SlotCandidate[] = blocks
@@ -797,6 +809,7 @@ export async function rescheduleAppointment(opts: {
         clinicTypeDoctorIds: appt.clinicType.doctors.map((d) => d.doctorId),
         allowedSessions: appt.clinicType.allowedSessions,
         windows: appt.clinicType.windows,
+        skipFirstSlotOfSession: appt.clinicType.skipFirstSlotOfSession,
         isStaff: !opts.byPatient,
       });
 

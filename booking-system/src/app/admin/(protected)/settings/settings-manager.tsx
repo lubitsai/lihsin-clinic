@@ -24,6 +24,7 @@ interface ClinicTypeDto {
   requiresReview: boolean;
   notifyLine: boolean;
   skipOnPublicHoliday: boolean;
+  skipFirstSlotOfSession: boolean;
   minAgeMonths: number | null;
   maxAgeMonths: number | null;
   allowedWeekdays: number[];
@@ -377,6 +378,10 @@ function ClinicTypesEditor({
               <input type="checkbox" checked={selected.skipOnPublicHoliday} onChange={(e) => setSelected({ ...selected, skipOnPublicHoliday: e.target.checked })} className="size-4 accent-sage-500" />
               國定假日停開此門診
             </label>
+            <label className="flex items-center gap-2">
+              <input type="checkbox" checked={selected.skipFirstSlotOfSession} onChange={(e) => setSelected({ ...selected, skipFirstSlotOfSession: e.target.checked })} className="size-4 accent-sage-500" />
+              每診次第一個時段不開放預約
+            </label>
           </div>
           <div className="grid sm:grid-cols-2 gap-3">
             <label className="block">
@@ -473,7 +478,7 @@ function ClinicTypesEditor({
 }
 
 /**
- * 逐日時間窗編輯（例：兒童發展篩檢週一僅下午 14:30–16:00）。
+ * 逐日時間窗編輯（例：兒童發展篩檢週一僅下午 15:00–16:00）。
  * 只要設了任何一列，上方的「可預約星期／診別」就不再套用——
  * 兩套條件相乘容易得出沒人預期的結果，故以時間窗為唯一依據。
  */
@@ -541,7 +546,7 @@ function ClinicWindowsEditor({
       </div>
       <button
         type="button"
-        onClick={() => onChange([...windows, { weekday: 1, startTime: "09:00", endTime: "11:30" }])}
+        onClick={() => onChange([...windows, { weekday: 1, startTime: "09:00", endTime: "12:00" }])}
         className="btn-secondary !py-1.5 !px-3 text-sm mt-2"
       >
         ＋ 新增時間窗
