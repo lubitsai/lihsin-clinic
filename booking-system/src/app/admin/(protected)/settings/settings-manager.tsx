@@ -24,6 +24,7 @@ interface ClinicTypeDto {
   requiresReview: boolean;
   notifyLine: boolean;
   skipOnPublicHoliday: boolean;
+  skipFirstSlotOfSession: boolean;
   minAgeMonths: number | null;
   maxAgeMonths: number | null;
   allowedWeekdays: number[];
@@ -376,6 +377,10 @@ function ClinicTypesEditor({
             <label className="flex items-center gap-2">
               <input type="checkbox" checked={selected.skipOnPublicHoliday} onChange={(e) => setSelected({ ...selected, skipOnPublicHoliday: e.target.checked })} className="size-4 accent-sage-500" />
               國定假日停開此門診
+            </label>
+            <label className="flex items-center gap-2">
+              <input type="checkbox" checked={selected.skipFirstSlotOfSession} onChange={(e) => setSelected({ ...selected, skipFirstSlotOfSession: e.target.checked })} className="size-4 accent-sage-500" />
+              每診次第一個時段不開放預約
             </label>
           </div>
           <div className="grid sm:grid-cols-2 gap-3">

@@ -53,6 +53,7 @@ export default async function SettingsPage() {
           requiresReview: t.requiresReview,
           notifyLine: t.notifyLine,
           skipOnPublicHoliday: t.skipOnPublicHoliday,
+          skipFirstSlotOfSession: t.skipFirstSlotOfSession,
           minAgeMonths: t.minAgeMonths,
           maxAgeMonths: t.maxAgeMonths,
           allowedWeekdays: t.allowedWeekdays,

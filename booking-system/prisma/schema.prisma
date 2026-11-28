@@ -256,6 +256,9 @@ model ClinicType {
   /// 國定假日是否停開此門診。診所國定假日多半照常看診，但兒童發展篩檢不施測，
   /// 故只有該門診設為 true；假日若連門診都異動，另以官網公告（單日例外）處理。
   skipOnPublicHoliday Boolean @default(false) @map("skip_on_public_holiday")
+  /// 每個診次的第一個時段（當日班表該診次最早的時間）不開放民眾預約此門診。
+  /// 院長 2026-11-29：減重特別門診每診次第一個預約時段取消（櫃檯代約不受限）。
+  skipFirstSlotOfSession Boolean @default(false) @map("skip_first_slot_of_session")
   questionnaireUrl String? @map("questionnaire_url")
   minAgeMonths     Int?    @map("min_age_months")
   maxAgeMonths     Int?    @map("max_age_months")

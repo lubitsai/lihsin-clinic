@@ -76,6 +76,8 @@ async function main() {
       // 可預約時段直接跟著蔡醫師的班表走（門診醫師名單已限定只有蔡醫師）；
       // 同日裁示：送出即成立、不需櫃檯確認
       requiresReview: false, allowedWeekdays: [] as number[], allowedSessions: [] as SessionPeriod[],
+      // 院長 2026-11-29：每診次第一個預約時段不開放減重特別門診
+      skipFirstSlotOfSession: true,
     },
     {
       code: "ALLERGY", name: "過敏特別門診", color: "#3d7a4e", icon: "allergy", displayOrder: 4,
