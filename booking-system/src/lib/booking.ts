@@ -549,7 +549,7 @@ async function allocateSlot(tx: Tx, p: AllocateParams) {
   const sessionAllowed = (s: import("@prisma/client").SessionPeriod) =>
     p.windows.length > 0 || p.allowedSessions.length === 0 || p.allowedSessions.includes(s);
 
-  // 門診類型時間窗（例：兒童發展篩檢週一僅下午 14:30–16:00）；櫃檯代約不受限
+  // 門診類型時間窗（例：兒童發展篩檢週一僅下午 15:00–16:00）；櫃檯代約不受限
   if (
     !p.isStaff &&
     !isWithinClinicWindows(p.windows, dateToDb(p.date).getUTCDay(), p.startTime)

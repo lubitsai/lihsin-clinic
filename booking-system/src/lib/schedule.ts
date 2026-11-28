@@ -253,7 +253,7 @@ export interface ClinicWindow {
 /**
  * 時段起點是否落在該門診類型的可預約時間窗內。
  * 空陣列＝未設時間窗，一律通過（改由 allowedWeekdays／allowedSessions 粗篩）。
- * 區間含頭不含尾：09:00–11:30 可約到 11:00 這個時段（結束正好 11:30）。
+ * 區間含頭不含尾：09:00–12:00 可約到 11:30 這個時段（結束正好 12:00）。
  */
 export function isWithinClinicWindows(
   windows: ClinicWindow[],

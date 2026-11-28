@@ -58,12 +58,12 @@ async function main() {
       // 官網公告：國定假日不施測（診所當天照常看診，只有這一科停）
       // 假日清單需另行匯入：npx tsx scripts/import-holidays.ts <官方日曆表 CSV>
       skipOnPublicHoliday: true,
-      // 官網公告：週二至週五上午 09:00–11:30、下午 14:30–16:00；週一僅下午 14:30–16:00
+      // 官網公告：週二至週五上午 09:00–12:00、下午 15:00–16:00；週一僅下午 15:00–16:00
       windows: [
-        { weekday: 1, startTime: "14:30", endTime: "16:00" },
+        { weekday: 1, startTime: "15:00", endTime: "16:00" },
         ...[2, 3, 4, 5].flatMap((weekday) => [
-          { weekday, startTime: "09:00", endTime: "11:30" },
-          { weekday, startTime: "14:30", endTime: "16:00" },
+          { weekday, startTime: "09:00", endTime: "12:00" },
+          { weekday, startTime: "15:00", endTime: "16:00" },
         ]),
       ],
     },

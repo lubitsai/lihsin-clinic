@@ -214,8 +214,8 @@ export default async function RulesPage() {
               <strong>每個時段只安排 1 位兒童施測</strong>；家中有 2 位兒童要施測，請分別預約 2 個時段。
             </li>
             <li>
-              施測時間：<strong>週二至週五</strong>上午 09:00–11:30、下午 14:30–16:00；
-              <strong>週一僅下午</strong> 14:30–16:00（國定假日不施測）。
+              施測時間：<strong>週二至週五</strong>上午 09:00–12:00、下午 15:00–16:00；
+              <strong>週一僅下午</strong> 15:00–16:00（國定假日不施測）。
             </li>
             <li>
               當天請帶<strong>健保卡</strong>與<strong>兒童健康手冊</strong>，

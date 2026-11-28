@@ -473,7 +473,7 @@ function ClinicTypesEditor({
 }
 
 /**
- * 逐日時間窗編輯（例：兒童發展篩檢週一僅下午 14:30–16:00）。
+ * 逐日時間窗編輯（例：兒童發展篩檢週一僅下午 15:00–16:00）。
  * 只要設了任何一列，上方的「可預約星期／診別」就不再套用——
  * 兩套條件相乘容易得出沒人預期的結果，故以時間窗為唯一依據。
  */
@@ -541,7 +541,7 @@ function ClinicWindowsEditor({
       </div>
       <button
         type="button"
-        onClick={() => onChange([...windows, { weekday: 1, startTime: "09:00", endTime: "11:30" }])}
+        onClick={() => onChange([...windows, { weekday: 1, startTime: "09:00", endTime: "12:00" }])}
         className="btn-secondary !py-1.5 !px-3 text-sm mt-2"
       >
         ＋ 新增時間窗

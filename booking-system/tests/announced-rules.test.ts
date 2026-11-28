@@ -205,13 +205,13 @@ describe("門診類型可預約時間窗（兒童發展篩檢施測時間）", (
 
   /** 找出未來第 n 週內符合指定星期的日期 */
   async function setScreeningWindows(clinicTypeId: string) {
-    // 官網公告：週二至週五上午 09:00–11:30、下午 14:30–16:00；週一僅下午 14:30–16:00
+    // 官網公告：週二至週五上午 09:00–12:00、下午 15:00–16:00；週一僅下午 15:00–16:00
     await prisma.clinicTypeWindow.createMany({
       data: [
-        { clinicTypeId, weekday: 1, startTime: "14:30", endTime: "16:00" },
+        { clinicTypeId, weekday: 1, startTime: "15:00", endTime: "16:00" },
         ...[2, 3, 4, 5].flatMap((weekday) => [
-          { clinicTypeId, weekday, startTime: "09:00", endTime: "11:30" },
-          { clinicTypeId, weekday, startTime: "14:30", endTime: "16:00" },
+          { clinicTypeId, weekday, startTime: "09:00", endTime: "12:00" },
+          { clinicTypeId, weekday, startTime: "15:00", endTime: "16:00" },
         ]),
       ],
     });
@@ -235,11 +235,12 @@ describe("門診類型可預約時間窗（兒童發展篩檢施測時間）", (
     const times = slots.map((s) => s.startTime);
 
     expect(times).toContain("09:00");
-    expect(times).toContain("11:00"); // 含頭不含尾：11:00 的時段結束於 11:30
-    expect(times).toContain("14:30");
+    expect(times).toContain("11:30"); // 含頭不含尾：11:30 的時段結束於 12:00（院長 2026-11-28）
+    expect(times).toContain("15:00");
     expect(times).toContain("15:30");
     expect(times).not.toContain("08:00"); // 早診有班但在窗外
-    expect(times).not.toContain("11:30"); // 窗的結束時刻
+    expect(times).not.toContain("12:00"); // 窗的結束時刻
+    expect(times).not.toContain("14:30"); // 午診有班，但篩檢 2026-11-28 起改 15:00 開始
     expect(times).not.toContain("16:00");
     expect(times.some((t) => t >= "18:30")).toBe(false); // 晚診整段窗外
   });
@@ -251,7 +252,8 @@ describe("門診類型可預約時間窗（兒童發展篩檢施測時間）", (
     const monday = nextWeekday(1);
     const times = (await getDaySlotAvailability(monday, development.id)).map((s) => s.startTime);
     expect(times.some((t) => t < "12:00")).toBe(false);
-    expect(times).toContain("14:30");
+    expect(times).toContain("15:00");
+    expect(times).not.toContain("14:30");
   });
 
   it("窗外時段直接送出預約也會被引擎擋下", async () => {
@@ -371,8 +373,8 @@ describe("國定假日不施測（兒童發展篩檢）", () => {
     });
     await prisma.clinicTypeWindow.createMany({
       data: [2, 3, 4, 5].flatMap((weekday) => [
-        { clinicTypeId, weekday, startTime: "09:00", endTime: "11:30" },
-        { clinicTypeId, weekday, startTime: "14:30", endTime: "16:00" },
+        { clinicTypeId, weekday, startTime: "09:00", endTime: "12:00" },
+        { clinicTypeId, weekday, startTime: "15:00", endTime: "16:00" },
       ]),
     });
   }
