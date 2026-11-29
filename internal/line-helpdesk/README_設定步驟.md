@@ -1,11 +1,15 @@
-# 立欣診所 LINE 問答＋人工接手（第二版 2.85）
+# 立欣診所 LINE 問答＋人工接手（第二版 2.86）
 
-2026-11-29 第二版 2.85｜部署準備包，尚未連線到您的 Google Cloud 或 LINE 帳號，尚未上線。
+2026-11-29 第二版 2.86｜部署準備包，尚未連線到您的 Google Cloud 或 LINE 帳號，尚未上線。
 
 > **🚀 要部署請看 `部署操作步驟.md`**（Cloud Shell 一鍵腳本 `deploy_cloudrun.sh`＋LINE 後台＋實測清單＋回退）。本 README 是技術細節與版本紀錄；第一～六步的手動做法仍適用於不想用腳本、改用 Cloud Run 主控台的情況。
 
 
 > **📍 正本位置（2026-10-06 起）**：本程式包的正本放在官網 repo `internal/line-helpdesk/`（`_redirects` 的 `/internal/*` 規則擋成 404，不會公開）。官網內容一改，Claude Code 的 hook 會自動重產 `faq.json`，`validate_site.py` 以 W-LINE 提醒不同步；流程見 `.claude/skills/assistant-sync/SKILL.md`。部署時把整個資料夾打包上傳 Cloud Run 即可，在 repo 外執行時 `build_faq.py` 會改讀官網線上的 knowledge.json／search.js。
+
+## 2.86 題庫重產：腸胃炎喝奶補「1 歲以上才可以喝鮮奶」（2026-11-29）
+
+官網 PR #646 合併：`gastroenteritis-milk`、`infant-gastroenteritis` 的喝奶 FAQ 拆成「配方奶換無乳糖奶粉；1 歲以上喝鮮奶的孩子換無乳糖鮮奶」，題庫重產。程式同 2.85，取代未部署的 2.85（2.85 題庫已過期，勿部署）。
 
 ## 2.85 題庫重產：迷思大破解 #9「孩子腸胃炎拉肚子，還可以喝牛奶嗎？」（2026-11-29）
 
