@@ -1,11 +1,15 @@
-# 立欣診所 LINE 問答＋人工接手（第二版 2.84）
+# 立欣診所 LINE 問答＋人工接手（第二版 2.85）
 
-2026-11-29 第二版 2.84｜部署準備包，尚未連線到您的 Google Cloud 或 LINE 帳號，尚未上線。
+2026-11-29 第二版 2.85｜部署準備包，尚未連線到您的 Google Cloud 或 LINE 帳號，尚未上線。
 
 > **🚀 要部署請看 `部署操作步驟.md`**（Cloud Shell 一鍵腳本 `deploy_cloudrun.sh`＋LINE 後台＋實測清單＋回退）。本 README 是技術細節與版本紀錄；第一～六步的手動做法仍適用於不想用腳本、改用 Cloud Run 主控台的情況。
 
 
 > **📍 正本位置（2026-10-06 起）**：本程式包的正本放在官網 repo `internal/line-helpdesk/`（`_redirects` 的 `/internal/*` 規則擋成 404，不會公開）。官網內容一改，Claude Code 的 hook 會自動重產 `faq.json`，`validate_site.py` 以 W-LINE 提醒不同步；流程見 `.claude/skills/assistant-sync/SKILL.md`。部署時把整個資料夾打包上傳 Cloud Run 即可，在 repo 外執行時 `build_faq.py` 會改讀官網線上的 knowledge.json／search.js。
+
+## 2.85 題庫重產：迷思大破解 #9「孩子腸胃炎拉肚子，還可以喝牛奶嗎？」（2026-11-29）
+
+官網 PR #645 合併：新增 `health/gastroenteritis-milk.html`（FAQ 8 題，含「孩子拉肚子可以喝奶嗎？」），`infant-gastroenteritis` 喝奶口徑改為「不用停奶不泡淡、母乳持續餵、配方奶或鮮奶暫時換無乳糖」，題庫重產；`parity_queries` +4。程式同 2.84，取代未部署的 2.84。
 
 ## 2.84 題庫重產：兒童發展篩檢施測時間改為週二至週五 09:00–12:00、15:00–16:00，週一 15:00–16:00（2026-11-29）
 
