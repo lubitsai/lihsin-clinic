@@ -120,11 +120,44 @@ def enabled_for(uid):
         return True
     return uid in admin_ids() | {x.strip() for x in os.getenv('PILOT_USER_IDS','').split(',') if x.strip()}
 
+# 使用統計（院長 2026-11-30）：每則訊息只在月份文件把「日_分類」計數 +1，不記問句、不記使用者 ID。
+# 分類取 decide() 的原始結果（自動轉專人之前），所以「查無答案」即使轉給櫃檯也算缺口。
+STAT_KEYS = {'answer':'answered', 'passthrough':'answered', 'suggest':'suggest', 'unknown':'unknown',
+             'nontext':'nontext', 'handoff':'handoff', 'urgent':'urgent', 'soon':'soon'}
+STAT_LABELS = [('answered','直接回答'), ('suggest','只給相關題目'), ('unknown','查無答案'), ('nontext','非文字（語音、圖片、檔案）'),
+               ('handoff','主動要求專人'), ('urgent','急症'), ('soon','次級紅旗')]
+
+def stats_ref(day):
+    return collection('stats').document(day.strftime('%Y-%m'))
+
+def count_usage(tx, ref, day, action):
+    kind = STAT_KEYS.get(action)
+    if ref is None or not kind:
+        return   # silent (waiting for staff, ack) and resume are not questions
+    tx.set(ref, {f'{day.day:02d}_{kind}': firestore.Increment(1)}, merge=True)
+
+def usage_report(month):
+    data = collection('stats').document(month).get().to_dict() or {}
+    totals = {k: 0 for k, _ in STAT_LABELS}
+    for key, n in data.items():
+        kind = key.split('_', 1)[-1]
+        if kind in totals and isinstance(n, int):
+            totals[kind] += n
+    total = sum(totals.values())
+    if not total:
+        return month + ' 尚無統計資料。'
+    pct = lambda n: f'{n}（{n * 100 / total:.1f}%）'
+    lines = [f'{month} LINE 小幫手使用統計（只有次數，不含問句與使用者資料）', f'總計 {total} 則']
+    lines += [f'{label} {pct(totals[k])}' for k, label in STAT_LABELS]
+    lines.append('「查無答案」已依設定轉給櫃檯；要補哪些常見問答，請參考櫃檯回覆的案件主題。官網小幫手請看 GA4 assistant_query。')
+    return '\n'.join(lines)
+
 def handoff_message(case):
     return message('您好，我是立欣診所小鹿客服。這個問題需要由專人確認，已登記待處理（案件編號：' + case + '）。\n機器人將暫停回覆，請留下您的問題，由診所人員於服務時間查看後回覆；此處非即時醫療諮詢。\n若需即時聯繫，請致電 06-2516086；不需要專人協助了，可輸入「結束專人服務」。')
 
 @firestore.transactional
-def plan_event(tx, event_ref, session_ref, uid, text, event):
+def plan_event(tx, event_ref, session_ref, uid, text, event, stats=None):
+    """stats: (stats document ref, Taipei datetime) for the usage counter, or None to skip counting."""
     prior = event_ref.get(transaction=tx)
     session = session_ref.get(transaction=tx)
     state = session.to_dict() or {}
@@ -144,6 +177,7 @@ def plan_event(tx, event_ref, session_ref, uid, text, event):
         action, answer = 'resume', None
     else:
         action, answer = decide(text, pending, CATALOG, LEGACY, passthrough, now().astimezone(TAIPEI).date())
+    stat_action = action
     if action in ('unknown', 'nontext') and auto_handoff():
         # Nothing approved to say, not even a related question: hand over instead of a dead end.
         action = 'handoff'
@@ -179,6 +213,8 @@ def plan_event(tx, event_ref, session_ref, uid, text, event):
             messages = [answer]
     tx.set(event_ref, {'done':not bool(messages),'messages':messages,'action':action,
                        'expires_at':now()+timedelta(days=7)})
+    if stats:
+        count_usage(tx, stats[0], stats[1], stat_action)   # same transaction: a redelivered event is never counted twice
     return messages
 
 @firestore.transactional
@@ -216,6 +252,11 @@ def admin_command(uid, text):
             parts.append('下一頁：/客服 待處理 ' + rows[9].id)
         parts.append('請先在官方帳號聊天室回覆民眾，完成後輸入：/客服 結案 案件編號')
         return '\n\n'.join(parts)
+    if len(args) in (2, 3) and args[1] == '統計':
+        month = args[2] if len(args) == 3 else now().astimezone(TAIPEI).strftime('%Y-%m')
+        if not re.fullmatch(r'20\d\d-(0[1-9]|1[0-2])', month):
+            return '用法：/客服 統計（本月）或 /客服 統計 2026-12'
+        return usage_report(month)
     if len(args) == 3 and args[1] == '結案' and re.fullmatch(r'[A-Fa-f0-9]{16}', args[2]):
         case = args[2].upper()
         rows = list(collection('sessions').where(filter=firestore.FieldFilter('case_id','==',case)).limit(2).stream())
@@ -223,7 +264,7 @@ def admin_command(uid, text):
             return '找不到唯一案件，未變更。請核對案件編號。'
         ok = close_case(database().transaction(), rows[0].reference, case, uid)
         return '已結案；此民眾的下一則訊息恢復機器人回答。' if ok else '案件已結案或已變更，未再次修改。'
-    return '員工指令：\n/客服 待處理\n/客服 結案 案件編號\n請先在官方帳號後台人工回答，再結案。'
+    return '員工指令：\n/客服 待處理\n/客服 結案 案件編號\n/客服 統計（本月）或 /客服 統計 2026-12\n請先在官方帳號後台人工回答，再結案。'
 
 def process_event(event):
     source = event.get('source', {})
@@ -259,8 +300,9 @@ def process_event(event):
     if not eid:
         raise ValueError('Missing webhook event id')
     ref = collection('events').document(hashlib.sha256(eid.encode()).hexdigest())
+    day = now().astimezone(TAIPEI)
     messages = plan_event(database().transaction(), ref,
-                          collection('sessions').document(uid), uid, text, event)
+                          collection('sessions').document(uid), uid, text, event, (stats_ref(day), day))
     if messages:
         if not token:
             ref.update({'done':True,'messages':[], 'delivery':'failed_missing_reply_token'})

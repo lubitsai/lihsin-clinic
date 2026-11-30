@@ -189,5 +189,46 @@ class TransactionTests(unittest.TestCase):
         self.assertFalse(main.close_case.to_wrap(tx,sr,'OLD','owner'))
         tx.update.assert_not_called()
 
+class UsageStatsTests(unittest.TestCase):
+    """院長 2026-11-30：只記每日各分類次數，不記問句、不記使用者 ID"""
+    DAY = main.datetime(2026, 12, 5, 10, tzinfo=main.TAIPEI)
+    def plan(self, text, state=None, exists=False, prior=None):
+        tx=MagicMock(); er=MagicMock(); sr=MagicMock(); st=MagicMock()
+        er.get.return_value.exists=exists
+        er.get.return_value.to_dict.return_value=prior or {}
+        sr.get.return_value.to_dict.return_value=state or {}
+        main.plan_event.to_wrap(tx,er,sr,'Utest',text,{'webhookEventId':'evt'},(st,self.DAY))
+        return [c.args[1] for c in tx.set.call_args_list if c.args[0] is st]
+    def test_categories(self):
+        for text, key in [('請問診所電話？','05_answered'), ('有流感疫苗嗎','05_suggest'), ('這題沒有設定987654321','05_unknown'),
+                          (main.NONTEXT,'05_nontext'), ('專人服務','05_handoff'), ('孩子嘴唇發紫','05_urgent'), ('高燒不退','05_soon')]:
+            writes = self.plan(text)
+            self.assertEqual(len(writes), 1, text)
+            self.assertEqual(list(writes[0]), [key], text)
+    def test_no_text_or_user_id_stored(self):
+        for w in self.plan('這題沒有設定987654321'):
+            self.assertNotIn('987654321', repr(w)); self.assertNotIn('Utest', repr(w))
+    def test_unknown_counted_as_gap_even_when_handed_over(self):
+        self.assertEqual(list(self.plan('這題沒有設定987654321')[0]), ['05_unknown'])
+    def test_silent_and_redelivery_not_counted(self):
+        self.assertEqual(self.plan('診所電話', {'status':'pending','case_id':'ABC','pending_since':main.now()}), [])
+        self.assertEqual(self.plan('診所電話', exists=True, prior={'done':True,'messages':[]}), [])
+        self.assertEqual(self.plan('好的'), [])
+    def test_report(self):
+        doc = {'01_answered':6, '02_answered':2, '01_unknown':1, '03_suggest':1}
+        with patch('main.collection') as col, patch.dict(os.environ,{'ADMIN_USER_IDS':'owner'}):
+            col.return_value.document.return_value.get.return_value.to_dict.return_value = doc
+            text = main.admin_command('owner','/客服 統計 2026-12')
+            col.return_value.document.assert_called_with('2026-12')
+        self.assertIn('總計 10 則', text)
+        self.assertIn('直接回答 8（80.0%）', text)
+        self.assertIn('查無答案 1（10.0%）', text)
+        with patch('main.collection') as col, patch.dict(os.environ,{'ADMIN_USER_IDS':'owner'}):
+            col.return_value.document.return_value.get.return_value.to_dict.return_value = None
+            self.assertIn('尚無統計資料', main.admin_command('owner','/客服 統計 2026-11'))
+            self.assertIn('用法', main.admin_command('owner','/客服 統計 2026-13'))
+        with patch.dict(os.environ,{'ADMIN_USER_IDS':'owner'}):
+            self.assertIn('僅供', main.admin_command('stranger','/客服 統計'))
+
 if __name__ == '__main__':
     unittest.main()
