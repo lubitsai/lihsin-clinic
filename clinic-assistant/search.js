@@ -26,6 +26,10 @@ const SESSION = { MORNING: '上午', AFTERNOON: '下午', EVENING: '晚上' };
 const SYNONYMS = [
   [/臺/g, '台'], [/星期|禮拜/g, '週'], [/週天/g, '週日'], [/預防針/g, '疫苗'],
   [/小朋友|小孩子|小孩|孩童|兒童|小兒/g, '孩子'], [/醫生/g, '醫師'], [/幾號/g, '幾號'],
+  // 台語／口語問法（院長 2026-11-30 核可）；「燒」「嗽」太短會誤判（燒燙傷），不做
+  [/掛號愛按怎/g, '怎麼預約'], [/按怎|安怎/g, '怎麼'], [/愛?偌濟錢|愛偌濟|幾箍(?:錢|銀)?|外濟錢/g, '多少錢'],
+  [/足貴|傷貴|真貴|蓋貴/g, '太貴'], [/佇(?:佗位|叨位|哪)/g, '在哪裡'], [/囡仔|囝仔|細漢仔/g, '孩子'], [/紅?嬰仔/g, '寶寶'],
+  [/今仔日有看無|有開無/g, '今天有看診嗎'], [/咧燒/g, '發燒'], [/咧嗽/g, '咳嗽'],
 ];
 export function normalize(s) {
   let t = String(s || '').normalize('NFKC').toLowerCase();
@@ -156,6 +160,14 @@ const HOURS_TOPIC = /門診時間|看診時間|營業時間|幾點開|幾點到|
 const QUEUE = /看診進度|叫號|輪到|到幾號|看到幾號|現在幾號/;
 const ADDRESS = /地址|(?:^|[^差別同處題])在哪裡?$|位置|怎麼去|怎麼走|交通|導航|停車/;
 const PHONE = /電話|打電話|聯絡|聯繫/;
+// 「我再想想」「太貴」（院長 2026-11-30 核可）：不施壓、不提優惠，只說可以請醫師評估，附相關題目。
+// 先於第 6 步一般費用；問到具體品項價格的照舊走 5-1 自費價目。LINE core.py 逐字同步（只有結尾聯絡方式不同）。
+const HESITATE = /^(?:好的?|嗯|那|ok|喔|了解)?(?:我們?)?(?:先)?(?:再想想|想一想|想想看|再想一下|考慮一下|再考慮(?:一下|看看)?|考慮看看|回去(?:再)?(?:想想|想一下|討論|考慮)|(?:跟|和)(?:家人|老公|老婆|先生|太太)討論(?:一下|看看)?|晚點再說|先不用了?)(?:看看|好了|一下)?(?:謝謝)?$/;
+const PRICEY = /太貴|好貴|很貴|有點貴|可以便宜|便宜一?點|算便宜|打折|有沒有折扣|有折扣|降價/;
+const HESITATE_HEAD = '好的，不用急著決定。自費項目適不適合、需要幾次，都可以等看診時再和醫師討論；有任何疑問，';
+const PRICEY_HEAD = '了解，費用確實是需要考慮的事。是否真的需要、有沒有符合公費資格的選項，可以請醫師評估後再決定。想確認細節，';
+const PIN_HESITATE = ['自費疫苗的適用對象與劑數怎麼確定？'];
+const PIN_PRICEY = ['自費疫苗的適用對象與劑數怎麼確定？', '立欣診所有成人公費肺炎鏈球菌疫苗嗎？哪些人符合資格？'];
 
 const PERSONAL = /[a-z][12]\d{8}|09\d{8}|我叫|我的名字|名字叫|病歷號|我的生日|生日是|出生日期|出生年月日|我的電話|我的地址|我家地址|我住在/;
 /** 提問是否疑似含個資：介面據此不回顯使用者的原句（系統指示第 13、14 條）。 */
@@ -459,7 +471,14 @@ export function createAssistant(kb) {
     }
     // 5-1. 自費價目：只回答被問到的品項；疫苗類附四但書（第 11 條）
     const pr = priceRule(q);
-    if (pr) return reply('price_item', pr.reply, pr.kind === 'vaccine' ? [{ type: 'text', text: VACCINE_NOTE }] : []);
+    if (pr) {
+      // 價格後附相關題目（院長 2026-11-30）：題目在 knowledge.json prices.rules[].related，以標題指定
+      const rel = (pr.related || []).map((t) => kb.faqs.find((r) => r.title === t && valid(r, today))).filter(Boolean);
+      return reply('price_item', pr.reply, [
+        ...(pr.kind === 'vaccine' ? [{ type: 'text', text: VACCINE_NOTE }] : []),
+        ...(rel.length ? [faqBlock(rel.map((row) => ({ row, score: 1 })))] : []),
+      ]);
+    }
     // 6-0a. 單純接種公費疫苗的費用：只收掛號費（先於收費表與一般費用）
     const asksMoney = MONEY.test(q.replace(/[公自]費/g, '')) || FEE.test(q);
     // 自費疫苗：只說明不另收掛號費，疫苗金額仍轉人工；同時問公費與自費就兩條都給
@@ -502,6 +521,13 @@ export function createAssistant(kb) {
     // 6-0. 門診收費標準（第 5 條例外）
     if (FEE.test(q) && kb.fees) {
       return reply('fee', '', [{ type: 'fees', title: '門診收費標準', ...kb.fees }, { type: 'text', text: OTHER_FEES }]);
+    }
+    // 6-1. 「我再想想」「太貴」：固定句＋相關題目＋聯絡方式（不追問、不催促、不提優惠）
+    const hes = HESITATE.test(q) ? [HESITATE_HEAD, PIN_HESITATE] : PRICEY.test(q) ? [PRICEY_HEAD, PIN_PRICEY] : null;
+    if (hes) {
+      const r = pinned(hes[1]);
+      const items = r ? r.blocks[0].items.map((it) => ({ ...it, open: false })) : [];
+      return reply('hesitate', hes[0] + CONTACT, [factsBlock(['phone', 'line']), ...(items.length ? [{ type: 'faq', items }] : [])]);
     }
     // 6. 費用（第 5 條）：其餘一律轉人工，仍附上相關題目（題目答案本身無金額）
     if (PRICE.test(q)) {

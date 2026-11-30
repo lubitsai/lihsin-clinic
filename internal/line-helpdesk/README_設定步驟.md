@@ -1,11 +1,21 @@
-# 立欣診所 LINE 問答＋人工接手（第二版 2.86）
+# 立欣診所 LINE 問答＋人工接手（第二版 2.87）
 
-2026-11-29 第二版 2.86｜部署準備包，尚未連線到您的 Google Cloud 或 LINE 帳號，尚未上線。
+2026-11-30 第二版 2.87｜部署準備包，尚未連線到您的 Google Cloud 或 LINE 帳號，尚未上線。
 
 > **🚀 要部署請看 `部署操作步驟.md`**（Cloud Shell 一鍵腳本 `deploy_cloudrun.sh`＋LINE 後台＋實測清單＋回退）。本 README 是技術細節與版本紀錄；第一～六步的手動做法仍適用於不想用腳本、改用 Cloud Run 主控台的情況。
 
 
 > **📍 正本位置（2026-10-06 起）**：本程式包的正本放在官網 repo `internal/line-helpdesk/`（`_redirects` 的 `/internal/*` 規則擋成 404，不會公開）。官網內容一改，Claude Code 的 hook 會自動重產 `faq.json`，`validate_site.py` 以 W-LINE 提醒不同步；流程見 `.claude/skills/assistant-sync/SKILL.md`。部署時把整個資料夾打包上傳 Cloud Run 即可，在 repo 外執行時 `build_faq.py` 會改讀官網線上的 knowledge.json／search.js。
+
+## 2.87 價格後附相關題目、「我再想想／太貴」固定回覆、台語口語問法、語音訊息回覆（2026-11-30）
+
+院長 2026-11-30 核可第一批小幫手優化（官網與 LINE 同步）：
+- **價格回覆附相關題目按鈕**：`internal/AI客服_自費價目.json` 新增 `related`（以官網 FAQ 標題指定），`build_assistant_kb.py` 輸出到每條價目規則；LINE 做成快速回覆按鈕，官網顯示在價格下方。減重、HPV、帶狀皰疹、RSV 另附「立欣診所怎麼預約掛號？」；注射、診斷書、體檢等不附題目。
+- **「我再想想」「太貴」**（`core.ROUTE_SRC` 的 `HESITATE`／`PRICEY`、`PINS` 的 `PIN_HESITATE`／`PIN_PRICEY`，與 search.js 6-1 逐字同步）：在第 6 步一般費用之前，回院長核可的固定句＋相關題目按鈕，不追問、不提優惠。問到具體品項價格的照舊走自費價目（LINE 優惠文字不變）。`HESITATE` 是整句比對，「先不用吃藥嗎」不受影響。
+- **台語／口語同義字**（`SYNONYMS`）：按怎、幾箍、偌濟錢、足貴、佇佗位、囡仔、嬰仔、有開無、今仔日有看無、咧燒、咧嗽等。「2個月大的嬰仔咧燒」會走急症回覆。
+- **非文字訊息回覆**改為提到語音（`replies['nontext']`）；自動轉專人邏輯不變。
+
+程式有改（`core.py`）→ 部署走測試模式＋實測。取代未部署的 2.86。
 
 ## 2.86 題庫重產：腸胃炎喝奶補「1 歲以上才可以喝鮮奶」（2026-11-29）
 

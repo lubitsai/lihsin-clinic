@@ -314,4 +314,20 @@ for (const [q, t] of [['藥品部分負擔怎麼算', '藥費多少才要付藥�
 }
 kind('部分負擔多少', 'fee');
 kind('多開三天藥多少錢', 'price_item');
+// 6-1「我再想想」「太貴」與價目相關題目（院長 2026-11-30）
+for (const q of ['我再想想', '好我考慮一下', '跟老公討論一下', '先不用了', '太貴了', '足貴', '可以便宜一點嗎', '有沒有折扣']) kind(q, 'hesitate');
+n++; assert(/^好的，不用急著決定。/.test(ask('我再想想', '2026-11-30').text));
+n++; assert(/^了解，費用確實是需要考慮的事。/.test(ask('太貴了', '2026-11-30').text));
+n++; assert(!/優惠|折/.test(ask('太貴了', '2026-11-30').text), '太貴回覆不得提優惠');
+kind('先不用吃藥嗎', 'unknown');   // HESITATE 是整句比對，不吃掉一般問題
+kind('HPV疫苗多少錢', 'price_item');
+for (const [q, t] of [['HPV疫苗多少錢', 'HPV疫苗建議哪些人接種？男生也可以打嗎？'], ['減重多少錢', '立欣診所科學減重門診的評估流程是什麼？'], ['流感快篩多少錢', '快篩陰性就代表沒有感染嗎？']]) {
+  const fb = ask(q, '2026-11-30').blocks.find((b) => b.type === 'faq');
+  n++; assert.equal(fb?.items[0]?.title, t, `「${q}」價格後第一個相關題目應為〈${t}〉`);
+}
+n++; assert(!ask('點滴多少錢', '2026-11-30').blocks.some((b) => b.type === 'faq'));
+// 台語／口語同義字
+kind('2個月大的嬰仔咧燒', 'urgent');
+kind('今仔日有看無', 'schedule');
+kind('掛號愛按怎', 'results');
 console.log(`✓ ${n} assertions passed`);

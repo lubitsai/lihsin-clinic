@@ -23,6 +23,10 @@ def norm(text):
 SYNONYMS = [
     (r'臺', '台'), (r'星期|禮拜', '週'), (r'週天', '週日'), (r'預防針', '疫苗'),
     (r'小朋友|小孩子|小孩|孩童|兒童|小兒', '孩子'), (r'醫生', '醫師'),
+    # 台語／口語問法（院長 2026-11-30 核可；與 search.js SYNONYMS 逐字相同）
+    (r'掛號愛按怎', '怎麼預約'), (r'按怎|安怎', '怎麼'), (r'愛?偌濟錢|愛偌濟|幾箍(?:錢|銀)?|外濟錢', '多少錢'),
+    (r'足貴|傷貴|真貴|蓋貴', '太貴'), (r'佇(?:佗位|叨位|哪)', '在哪裡'), (r'囡仔|囝仔|細漢仔', '孩子'), (r'紅?嬰仔', '寶寶'),
+    (r'今仔日有看無|有開無', '今天有看診嗎'), (r'咧燒', '發燒'), (r'咧嗽', '咳嗽'),
 ]
 def normalize(text):
     t = unicodedata.normalize('NFKC', str(text or '')).lower()
@@ -253,11 +257,15 @@ ROUTE_SRC = {
     'QUEUE': r'看診進度|叫號|輪到|到幾號|看到幾號|現在幾號',
     'ADDRESS': r'地址|(?:^|[^差別同處題])在哪裡?$|位置|怎麼去|怎麼走|交通|導航|停車',
     'PHONE': r'電話|打電話|聯絡|聯繫',
+    # search.js 6-1（院長 2026-11-30）：「我再想想」「太貴」→ 固定句＋相關題目，先於一般費用
+    'HESITATE': r'^(?:好的?|嗯|那|ok|喔|了解)?(?:我們?)?(?:先)?(?:再想想|想一想|想想看|再想一下|考慮一下|再考慮(?:一下|看看)?|考慮看看|回去(?:再)?(?:想想|想一下|討論|考慮)|(?:跟|和)(?:家人|老公|老婆|先生|太太)討論(?:一下|看看)?|晚點再說|先不用了?)(?:看看|好了|一下)?(?:謝謝)?$',
+    'PRICEY': r'太貴|好貴|很貴|有點貴|可以便宜|便宜一?點|算便宜|打折|有沒有折扣|有折扣|降價',
 }
 PRICE, PUBLIC_FLU, BRAND_ASK, PUBLIC_BRAND, VAX_CUTOFF, FLU_DOCS, STUDENT, DOSE, SUITABLE, QUOTA, ACTION, FEE, PUBLIC_VAX, SELF_VAX, CHECKUP, CHILD, MONEY = (re.compile(ROUTE_SRC[n]) for n in ['PRICE', 'PUBLIC_FLU', 'BRAND_ASK', 'PUBLIC_BRAND', 'VAX_CUTOFF', 'FLU_DOCS', 'STUDENT', 'DOSE', 'SUITABLE', 'QUOTA', 'ACTION', 'FEE', 'PUBLIC_VAX', 'SELF_VAX', 'CHECKUP', 'CHILD', 'MONEY'])
 COPAY = re.compile(ROUTE_SRC['COPAY'])
 NASAL, NASAL_STOCK = (re.compile(ROUTE_SRC[n]) for n in ['NASAL', 'NASAL_STOCK'])
 LATE, CROSS, STOCK, COVID, HOLIDAY, SCHED_WORDS, HOURS_TOPIC, QUEUE, ADDRESS, PHONE = (re.compile(ROUTE_SRC[n]) for n in ['LATE', 'CROSS', 'STOCK', 'COVID', 'HOLIDAY', 'SCHED_WORDS', 'HOURS_TOPIC', 'QUEUE', 'ADDRESS', 'PHONE'])
+HESITATE, PRICEY = (re.compile(ROUTE_SRC[n]) for n in ['HESITATE', 'PRICEY'])
 # search.js 7 clarify buttons (verbatim)
 LATE_BUTTONS = ['預約遲到怎麼辦', '現場號過號怎麼辦']
 REGISTER_BUTTONS = ['網路預約怎麼約', '現場掛號幾點開始']
@@ -301,6 +309,8 @@ PINS = {
     'PIN_FLU_DOCS': ['打流感疫苗要預約嗎？可以直接現場掛號嗎？當天要帶什麼？', '國小到高中職學生要打公費流感疫苗，需要帶什麼？'],
     'PIN_FLU_DOCS_STUDENT': ['國小到高中職學生要打公費流感疫苗，需要帶什麼？', '打流感疫苗要預約嗎？可以直接現場掛號嗎？當天要帶什麼？'],
     'PIN_NASAL_SOLDOUT': ['鼻噴式流感疫苗還有嗎？能伏鼻售完了嗎？'],
+    'PIN_HESITATE': ['自費疫苗的適用對象與劑數怎麼確定？'],
+    'PIN_PRICEY': ['自費疫苗的適用對象與劑數怎麼確定？', '立欣診所有成人公費肺炎鏈球菌疫苗嗎？哪些人符合資格？'],
     'COPAY_TOPICS': ['慢箋|慢性處方|連續處方', '小孩|孩子|兒童|幾歲|寶寶|未滿', '醫院|醫學中心', '免', '為什麼|比上次|比較貴|比較多|不一樣', '藥費|藥品|藥|怎麼算|計算|級距|上限|最多'],   # 不是題目標題：部分負擔題的主題詞（search.js 同名）
 }
 BRAND_BUTTON = '流感疫苗資訊'   # rich-menu keyword answered by the official account backend (passthrough)
@@ -373,7 +383,8 @@ class Catalog:
 
     def money_route(self, text, today):
         """search.js 6-0a…6 money questions that no self-pay price rule answered: vaccine registration fee,
-        adult check-up, chronic prescription, fee table, then the generic no-data reply. Returns text or None."""
+        adult check-up, chronic prescription, fee table, 6-1 hesitation / too expensive (text message with buttons),
+        then the generic no-data reply. Returns text, a text message dict, or None."""
         q = normalize(text)
         r = self.replies
         asks_money = MONEY.search(re.sub(r'[公自]費', '', q)) or FEE.search(q)
@@ -401,6 +412,10 @@ class Catalog:
                 return row['answer']
         if FEE.search(q):
             return r['fee_table']
+        hes = ('hesitate', 'PIN_HESITATE') if HESITATE.search(q) else ('pricey', 'PIN_PRICEY') if PRICEY.search(q) else None
+        if hes:
+            return {'type': 'text', 'text': r[hes[0]],
+                    'buttons': [x['title'] for x in (self.by_title(t, today) for t in PINS[hes[1]]) if x]}
         if PRICE.search(q):
             return self.prices.no_data
         return None
@@ -575,11 +590,12 @@ def decide(text, pending, catalog, legacy, passthrough, today):
     if routed:
         return 'answer', routed
     price = catalog.prices.match(text)
-    if price:
-        return 'answer', {'type': 'text', 'text': price['reply']}
+    if price:   # related titles (director 2026-11-30) become quick-reply buttons
+        return 'answer', {'type': 'text', 'text': price['reply'],
+                          'buttons': [t for t in price.get('related', []) if catalog.by_title(t, today)]}
     money = catalog.money_route(text, today)
     if money:
-        return 'answer', {'type': 'text', 'text': money}
+        return 'answer', money if isinstance(money, dict) else {'type': 'text', 'text': money}
     tail = catalog.tail_route(text, today)
     if tail:
         return 'answer', tail

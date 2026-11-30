@@ -240,3 +240,30 @@ class CopayRouteTests(unittest.TestCase):
         action, payload = route('部分負擔多少', date(2026, 11, 20))
         self.assertIn('掛號費 150 元', payload['text'])
 
+class HesitateAndPriceButtonTests(unittest.TestCase):
+    """search.js 6-1 與價目相關題目（院長 2026-11-30）"""
+    DAY = date(2026, 11, 30)
+    def test_hesitate(self):
+        for q in ['我再想想', '好我考慮一下', '跟老公討論一下', '先不用了']:
+            action, msg = route(q, self.DAY)
+            self.assertEqual(action, 'answer', q)
+            self.assertTrue(msg['text'].startswith('好的，不用急著決定。'), q)
+            self.assertTrue(msg['text'].endswith('或輸入「專人服務」由專人回覆。'), q)
+            self.assertEqual(msg['buttons'], ['自費疫苗的適用對象與劑數怎麼確定？'], q)
+    def test_pricey(self):
+        for q in ['太貴了', '足貴', '可以便宜一點嗎', '有沒有折扣']:
+            action, msg = route(q, self.DAY)
+            self.assertTrue(msg['text'].startswith('了解，費用確實是需要考慮的事。'), q)
+            self.assertNotIn('優惠', msg['text'])
+            self.assertEqual(len(msg['buttons']), 2, q)
+    def test_hesitate_is_whole_message_only(self):
+        self.assertNotIn('不用急著決定', str(route('先不用吃藥嗎', self.DAY)[1]))
+    def test_price_reply_has_related_buttons(self):
+        action, msg = route('HPV疫苗多少錢', self.DAY)
+        self.assertIn('優惠價', msg['text'])   # LINE wording from prices_line.json is kept
+        self.assertEqual(msg['buttons'][-1], '立欣診所怎麼預約掛號？')
+        self.assertEqual(route('點滴多少錢', self.DAY)[1]['buttons'], [])
+    def test_taiwanese_fever_is_urgent(self):
+        self.assertEqual(route('2個月大的嬰仔咧燒', self.DAY)[0], 'urgent')
+    def test_nontext_mentions_voice(self):
+        self.assertIn('語音', CAT.replies['nontext'])
