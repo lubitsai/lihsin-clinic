@@ -129,6 +129,15 @@ def load_prices(root: Path) -> dict:
         if extra:
             raise KbError(f'自費價目 {r["id"]} 有未知欄位 {sorted(extra)}（LINE 專用文字不得進公開 JSON）')
         rules.append({k: r[k] for k in ('id', 'kind', 'all', 'not', 'reply') if k in r})
+    # 價目回覆後的相關題目（院長 2026-11-30）：以 FAQ 標題指定，標題是否存在在 build() 檢查
+    by_id = {r['id']: r for r in rules}
+    for g in src.get('related', []):
+        for rid in g['ids']:
+            if rid not in by_id:
+                raise KbError(f'自費價目 related 指到不存在的規則：{rid}')
+            if 'related' in by_id[rid]:
+                raise KbError(f'自費價目 {rid} 出現在兩組 related')
+            by_id[rid]['related'] = list(g['titles'])
     return {'reviewed_at': src['reviewed_at'], 'no_data': src['no_data'], 'rules': rules}
 
 
@@ -274,7 +283,7 @@ def build(root: Path, kb_path: Path) -> dict:
     except sync_schedule.ScheduleError as e:
         raise KbError(f'首頁門診時間表解析失敗：{e}')
 
-    return {
+    data = {
         '_comment': '由 internal/tools/build_assistant_kb.py 從 AI 客服知識庫正本與 index.html 產生，請勿手動編輯',
         'source': {'kb': kb_path.name, 'kb_sha256': hashlib.sha256(kb.encode()).hexdigest()},
         'reviewed_at': reviewed,
@@ -291,6 +300,12 @@ def build(root: Path, kb_path: Path) -> dict:
         'notices': notices,
         'faqs': faqs + supp + guides,
     }
+    known = {r['title'] for r in data['faqs']}
+    for r in data['prices']['rules']:
+        for t in r.get('related', []):
+            if t not in known:
+                raise KbError(f'自費價目 {r["id"]} 的相關題目找不到（標題改了？）：{t}')
+    return data
 
 
 def latest_kb(root: Path) -> Path:

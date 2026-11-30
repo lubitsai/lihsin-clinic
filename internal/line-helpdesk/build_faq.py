@@ -159,6 +159,9 @@ HOLIDAY_TAIL = '客服不會主動通知門診異動；已預約的時段若受�
 PAST_DATE = '這一天已經過去了，請輸入今天以後的日期。'
 # LINE only; 院長 2026-11-06 逐字核可（沒有有效門診異動公告時的回覆，後面接門診時間表 KEY01）
 NO_NOTICE = '目前沒有門診異動，各診次依常態門診時間看診。最新公告以官網首頁為準：https://lhpedclinic.com.tw/#clinic-notice'
+# search.js 6-1（院長 2026-11-30 逐字核可）：開頭官網與 LINE 相同，結尾 LINE 改指「專人服務」
+HESITATE_HEAD = '好的，不用急著決定。自費項目適不適合、需要幾次，都可以等看診時再和醫師討論；有任何疑問，'
+PRICEY_HEAD = '了解，費用確實是需要考慮的事。是否真的需要、有沒有符合公費資格的選項，可以請醫師評估後再決定。想確認細節，'
 VAX_CUTOFF_REPLY = '您好，因疫苗清點與申報作業，本院於每日最後一診結束前一小時暫停疫苗施打。若需接種疫苗，請於打烊前一小時前到院，謝謝您的配合！'
 BUTTONS = (("quick: ['預約遲到怎麼辦', '現場號過號怎麼辦']", core.LATE_BUTTONS), ("quick: ['網路預約怎麼約', '現場掛號幾點開始']", core.REGISTER_BUTTONS))
 
@@ -172,7 +175,7 @@ def check_regex_parity(js):
         if not m or re.findall(r"'([^']+)'", m.group(1)) != mine:
             raise SystemExit(f'✗ core.PINS[{name}] 與官網 search.js 不一致，請先同步 core.py')
     for literal in (CLINICAL, ACTION_TEXT, SELF_VAX_TAIL, LATE_CLARIFY, REGISTER_CLARIFY, STOCK_HEAD, HOLIDAY_NOTE,
-                    HOLIDAY_TAIL, PAST_DATE, HOURS_NOTE, COVID_NOTE, VAX_CUTOFF_REPLY,
+                    HOLIDAY_TAIL, PAST_DATE, HOURS_NOTE, COVID_NOTE, VAX_CUTOFF_REPLY, HESITATE_HEAD, PRICEY_HEAD,
                     "const STATUTORY_COPAY_PATH = '" + STATUTORY_COPAY_PATH + "';"):
         if literal not in js:
             raise SystemExit('✗ 固定回覆與官網 search.js 不一致：' + literal[:30])
@@ -241,7 +244,7 @@ def build(kb_bytes, aliases, overrides=None):
         'soon': kb['soon_reply'],
         'suggest_head': '以下是官網上的相關問答，請點選下方按鈕查看：',
         'unknown': '這部分我不確定，找不到足夠的資料。' + CONTACT,
-        'nontext': '小幫手目前只能讀文字訊息，請直接輸入問題；需要專人查看圖片或檔案，請輸入「專人服務」。',
+        'nontext': '小幫手目前只能讀文字，語音、圖片和檔案都還沒辦法辨識，請改用打字輸入問題；需要專人聽語音或查看圖片，請輸入「專人服務」。',   # 院長 2026-11-30 核可
         'resumed': '已結束專人服務，小幫手恢復回答。之後需要專人協助，請再輸入「專人服務」。',
         'not_pending': '目前沒有等待中的專人服務，可以直接輸入問題。',
         'thanks': '不客氣！還有其他問題，可以直接輸入。',
@@ -267,6 +270,8 @@ def build(kb_bytes, aliases, overrides=None):
         'past_date': PAST_DATE,
         'no_notice': NO_NOTICE,
         'vax_cutoff': VAX_CUTOFF_REPLY,
+        'hesitate': HESITATE_HEAD + '隨時在這裡輸入問題，或輸入「專人服務」由專人回覆。',
+        'pricey': PRICEY_HEAD + '請輸入「專人服務」。',
         'facts': {'address': f"地址：{fx['地址']}", 'phone': f"電話：{fx['電話']}", 'email': f"Email：{fx['Email']}",
                   'queue': f"看診進度查詢：{fx['看診進度查詢']}"},
         'greeting_reference': add_line('greeting', kb['greeting']),

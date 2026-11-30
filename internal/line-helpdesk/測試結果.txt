@@ -1,3 +1,7 @@
+2026-11-30 第二版 2.87（價格後附相關題目、「我再想想／太貴」固定回覆、台語口語同義字、語音訊息回覆；core.py 有改；取代未部署的 2.86）
+- LINE unittest 完整版（requirements.lock.txt）：114 項全過；sync_assistants.py：官網 375 項、一致性比對 533 句全部一致；validate_site 通過。
+- 未對真實 Google Cloud／LINE 執行；尚未部署。
+
 2026-11-29 第二版 2.86（題庫重產：腸胃炎喝奶補 1 歲以上才喝鮮奶；程式同 2.85；取代未部署的 2.85）
 - LINE unittest 完整版（requirements.lock.txt）：108 項全過；sync_assistants.py：官網 355 項、一致性比對 515 句全部一致；validate_site 通過。
 - 未對真實 Google Cloud／LINE 執行；尚未部署。
