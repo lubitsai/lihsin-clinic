@@ -132,6 +132,10 @@ const PREORDER = /預購|預定|預訂|訂了.{0,6}疫苗|先付.{0,4}錢/;
 // 先於預購規則與現貨分流；不含現貨字詞的鼻噴問題（費用、適合性、預購退費）照舊。下一季到貨時移除本條、NASAL_STOCK 與 PIN_NASAL_SOLDOUT。
 const NASAL = /鼻噴|噴鼻|能伏鼻|flumist/;
 const NASAL_STOCK = /現貨|庫存|有貨|沒貨|缺貨|剩幾|到貨|打得到|還有嗎|還有沒有|還有貨|售完|賣完|賣光|沒有了|補貨|進貨/;
+// 自費流感針劑還有沒有貨（院長 2026-12-01）：問品名＋現貨字詞（NASAL_STOCK）→ 直接回該品項價目句（價目內已寫庫存狀態，不新增文字）；
+// 只問廠商（東洋／GSK／賽諾菲）＋流感 → 回五款清單。庫存異動只改 AI客服_自費價目.json，本條不必動。
+const FLU_BRAND = /伏流感|fluarix|輔流威護|flucelvax|菲流達|vaxigrip|輔流禦|fluad/;
+const FLU_VENDOR = /東洋|gsk|葛蘭素|賽諾菲|sanofi/;
 // 「今天公費哪一牌」沒講流感／疫苗，但公費＋牌子在流感季只會是公費流感疫苗
 const PUBLIC_BRAND = /公費.{0,8}(?:品牌|牌子|廠牌|哪一?牌)/;
 // 疫苗最後施打時間（每日最後一診結束前 1 小時停打）；「疫苗打到幾點」原本會配到夜診題
@@ -215,6 +219,12 @@ export function createAssistant(kb) {
   const valid = (r, today) => !r.valid_until || r.valid_until >= today;
   const priceRules = (kb.prices?.rules || []).map((r) => ({ ...r, res: r.all.map((x) => new RegExp(x)), no: r.not ? new RegExp(r.not) : null }));
   // 由上而下第一條 all 全中、not 不中的規則；回 null 表示交給後面的既有分流
+  // 3-1b 用：不看是否問價錢，只找品名命中的自費流感疫苗規則
+  function fluStockRule(q) {
+    if (/公費/.test(q) || !NASAL_STOCK.test(q)) return null;
+    if (!FLU_BRAND.test(q) && !(FLU_VENDOR.test(q) && /流感/.test(q))) return null;
+    return priceRules.find((x) => x.kind === 'vaccine' && /^F(?:0\d|LU_VAX)$/.test(x.id) && x.res.every((re) => re.test(q)) && !(x.no && x.no.test(q))) || null;
+  }
   function priceRule(q) {
     if (/公費/.test(q) || !PRICE_ASK.test(q.replace(/[公自]費/g, ''))) return null;
     const r = priceRules.find((x) => x.res.every((re) => re.test(q)) && !(x.no && x.no.test(q)));
@@ -428,11 +438,22 @@ export function createAssistant(kb) {
       const fb = faqBlock(rows.map((row) => ({ row, score: 1 })));
       return reply('results', '', [{ ...fb, items: fb.items.map((it, i) => ({ ...it, open: i === 0 })) }]);
     };
+    // 價格後附相關題目（院長 2026-11-30）：題目在 knowledge.json prices.rules[].related，以標題指定
+    const priceItem = (pr) => {
+      const rel = (pr.related || []).map((t) => kb.faqs.find((r) => r.title === t && valid(r, today))).filter(Boolean);
+      return reply('price_item', pr.reply, [
+        ...(pr.kind === 'vaccine' ? [{ type: 'text', text: VACCINE_NOTE }] : []),
+        ...(rel.length ? [faqBlock(rel.map((row) => ({ row, score: 1 })))] : []),
+      ]);
+    };
     // 3-1a. 鼻噴售完：先於預購規則（「預購的第二劑鼻噴還有嗎」）與現貨分流（「鼻噴今年還打得到嗎」）
     if (NASAL.test(q) && NASAL_STOCK.test(q)) {
       const r = pinned(PIN_NASAL_SOLDOUT);
       if (r) return r;
     }
+    // 3-1b. 自費流感針劑還有沒有貨：回該品項價目句（含庫存狀態）；先於預購規則與現貨分流
+    const fs = fluStockRule(q);
+    if (fs) return priceItem(fs);
     // 3-1. 流感疫苗預購：先回預購規則卡（先於適合性與費用，「預購鼻噴不適合」「預購可以退費嗎」都走這裡）
     if (PREORDER.test(q)) {
       const rows = kb.faqs.filter((r) => /^流感疫苗預購規則/.test(r.title));
@@ -471,14 +492,7 @@ export function createAssistant(kb) {
     }
     // 5-1. 自費價目：只回答被問到的品項；疫苗類附四但書（第 11 條）
     const pr = priceRule(q);
-    if (pr) {
-      // 價格後附相關題目（院長 2026-11-30）：題目在 knowledge.json prices.rules[].related，以標題指定
-      const rel = (pr.related || []).map((t) => kb.faqs.find((r) => r.title === t && valid(r, today))).filter(Boolean);
-      return reply('price_item', pr.reply, [
-        ...(pr.kind === 'vaccine' ? [{ type: 'text', text: VACCINE_NOTE }] : []),
-        ...(rel.length ? [faqBlock(rel.map((row) => ({ row, score: 1 })))] : []),
-      ]);
-    }
+    if (pr) return priceItem(pr);
     // 6-0a. 單純接種公費疫苗的費用：只收掛號費（先於收費表與一般費用）
     const asksMoney = MONEY.test(q.replace(/[公自]費/g, '')) || FEE.test(q);
     // 自費疫苗：只說明不另收掛號費，疫苗金額仍轉人工；同時問公費與自費就兩條都給

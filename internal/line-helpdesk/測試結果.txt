@@ -1,3 +1,7 @@
+2026-12-01 第二版 2.90（自費流感針劑「還有嗎」固定回價目句＝search.js 3-1b；core.py 有改；取代未部署的 2.89）
+- LINE unittest 完整版（requirements.lock.txt）：120 項全過（新增 test_flu_brand_stock）；sync_assistants.py：官網 393 項、一致性比對 540 句全部一致；validate_site 通過。
+- 未對真實 Google Cloud／LINE 執行；尚未部署。
+
 2026-12-01 第二版 2.89（題庫重產：GSK 伏流感補貨、東洋輔流威護目前已售完；公告 7→6 則；程式同 2.88；取代未部署的 2.88）
 - LINE unittest 完整版（requirements.lock.txt）：119 項全過；sync_assistants.py：官網 375 項、一致性比對 537 句全部一致；validate_site 通過。
 - 未對真實 Google Cloud／LINE 執行；尚未部署。
