@@ -986,7 +986,8 @@ jobs:
           # 故第 1、2 條一律取**完整的 FAQ 題目**（只存在於 JSON-LD 的 name，舊版 0／新版 1）。
           fv=$(curl -s --max-time 20 "$BASE/health/child-fever.html" | grep -c '台南發燒診所推薦怎麼選？台南看發燒門診可以參考哪些條件？' || true)
           if [ "$fv" -ge 1 ]; then echo "OK    兒童發燒頁『發燒診所推薦怎麼選』FAQ 已上線"; else echo "FAIL  兒童發燒頁未見該 FAQ——三大急性主訴的推薦型問句框架疑遭 9/13 前舊版覆蓋"; fail=1; fi
-          gi=$(curl -s --max-time 20 "$BASE/health/infant-gastroenteritis.html" | grep -c '「腸胃型感冒」和腸胃炎是同一件事嗎？台南腸胃型感冒看哪科？' || true)
+          # 2026-12-01b：FAQ 題目已改為含「（感冒型腸胃炎）」，哨兵同步更新（舊字串自 11/24 後每次誤報 FAIL）。
+          gi=$(curl -s --max-time 20 "$BASE/health/infant-gastroenteritis.html" | grep -c '「腸胃型感冒」（感冒型腸胃炎）和腸胃炎是同一件事嗎？台南腸胃型感冒看哪科？' || true)
           if [ "$gi" -ge 1 ]; then echo "OK    腸胃炎頁『腸胃型感冒』釐清 FAQ 已上線"; else echo "FAIL  腸胃炎頁未見該 FAQ——收了『腸胃型感冒』一詞卻掉了『非流感』的釐清＝合規回退，不只是 SEO 回退"; fail=1; fi
           # 第 3 條盯 family-medicine 隱藏區的成人咳嗽段**標題**（H2 只在隱藏區出現一次）。
           # 這段是 09-13m 的核心缺口修補：咳嗽全站 369 處但成人那一欄整欄是 0。
