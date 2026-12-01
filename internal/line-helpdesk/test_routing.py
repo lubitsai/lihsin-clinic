@@ -70,6 +70,16 @@ class RoutingTests(unittest.TestCase):
             self.assertEqual(msg['text'], item['answer'], q)
         self.assertIn('1,600', route('能伏鼻多少錢', date(2026, 10, 17))[1]['text'])
 
+    def test_flu_brand_stock(self):
+        # search.js 3-1b (2026-12-01): self-pay flu brand + stock words -> that item's price reply (stock status lives there)
+        reply = {r['id']: r['reply'] for r in CAT.prices.rules}
+        for q, rid in [('伏流感還有嗎', 'F01'), ('Fluarix有現貨嗎', 'F01'), ('輔流威護還有嗎', 'F02'), ('輔流威護什麼時候補貨', 'F02'),
+                       ('菲流達賣完了嗎', 'F03'), ('輔流禦還有沒有', 'F04'), ('東洋的流感疫苗還有嗎', 'FLU_VAX'), ('GSK流感疫苗還有貨嗎', 'FLU_VAX')]:
+            action, msg = route(q, date(2026, 12, 1))
+            self.assertEqual(action, 'answer', q)
+            self.assertEqual(msg['text'], reply[rid], q)
+        self.assertNotEqual(route('公費流感疫苗還有嗎', date(2026, 12, 1))[1], {'type': 'text', 'text': reply['FLU_VAX']})
+
     def test_follow_up_button_answers(self):
         # Tapping the button sends the full title, which must hit the exact-match answer.
         for fid in ('Q198', 'Q202', 'Q524'):

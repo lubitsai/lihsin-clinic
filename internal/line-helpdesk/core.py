@@ -223,6 +223,16 @@ class PriceMatcher:
             return None
         return rule
 
+    def flu_stock(self, text):
+        """search.js fluStockRule (3-1b): self-pay flu brand + stock words, no price word needed."""
+        q = normalize(text)
+        if '公費' in q or not NASAL_STOCK.search(q):
+            return None
+        if not FLU_BRAND.search(q) and not (FLU_VENDOR.search(q) and '流感' in q):
+            return None
+        return next((r for r in self.rules if r['kind'] == 'vaccine' and FLU_STOCK_IDS.match(r['id'])
+                     and all(rx.search(q) for rx in r['res']) and not (r['no'] and r['no'].search(q))), None)
+
 # ── website front routing (search.js 3-0 / 4 / 5-0 / 5 / 5-0a / 6-0), regexes verbatim; build_faq.py --search-js checks parity ──
 ROUTE_SRC = {
     'PRICE': r'費用|價格|多少錢|價錢|折扣|收費|價位|要錢嗎|免費嗎|自費多少|掛號費|部分負擔|費多少',
@@ -246,6 +256,9 @@ ROUTE_SRC = {
     # 鼻噴（能伏鼻）本季已售完（院長 2026-10-17; search.js 3-1a）：下一季到貨時移除這兩條與 PIN_NASAL_SOLDOUT
     'NASAL': r'鼻噴|噴鼻|能伏鼻|flumist',
     'NASAL_STOCK': r'現貨|庫存|有貨|沒貨|缺貨|剩幾|到貨|打得到|還有嗎|還有沒有|還有貨|售完|賣完|賣光|沒有了|補貨|進貨',
+    # 自費流感針劑還有沒有貨（院長 2026-12-01; search.js 3-1b）：品名＋NASAL_STOCK → 回該品項價目句（含庫存狀態）
+    'FLU_BRAND': r'伏流感|fluarix|輔流威護|flucelvax|菲流達|vaxigrip|輔流禦|fluad',
+    'FLU_VENDOR': r'東洋|gsk|葛蘭素|賽諾菲|sanofi',
     # search.js 7–10 (ported 2026-10-08o): cross-session registration, late, stock, COVID, dates, holidays, hours, contact
     'LATE': r'遲到|沒趕上|來不及|趕不上',
     'CROSS': r'預掛|掛.{0,4}(?:下午|晚上|晚診|午診|早診|明天|明早|下一診)|(?:早上|下午|晚上|晚診|午診|早診|明天|明早)的號|跨診|當診次',
@@ -263,7 +276,8 @@ ROUTE_SRC = {
 }
 PRICE, PUBLIC_FLU, BRAND_ASK, PUBLIC_BRAND, VAX_CUTOFF, FLU_DOCS, STUDENT, DOSE, SUITABLE, QUOTA, ACTION, FEE, PUBLIC_VAX, SELF_VAX, CHECKUP, CHILD, MONEY = (re.compile(ROUTE_SRC[n]) for n in ['PRICE', 'PUBLIC_FLU', 'BRAND_ASK', 'PUBLIC_BRAND', 'VAX_CUTOFF', 'FLU_DOCS', 'STUDENT', 'DOSE', 'SUITABLE', 'QUOTA', 'ACTION', 'FEE', 'PUBLIC_VAX', 'SELF_VAX', 'CHECKUP', 'CHILD', 'MONEY'])
 COPAY = re.compile(ROUTE_SRC['COPAY'])
-NASAL, NASAL_STOCK = (re.compile(ROUTE_SRC[n]) for n in ['NASAL', 'NASAL_STOCK'])
+NASAL, NASAL_STOCK, FLU_BRAND, FLU_VENDOR = (re.compile(ROUTE_SRC[n]) for n in ['NASAL', 'NASAL_STOCK', 'FLU_BRAND', 'FLU_VENDOR'])
+FLU_STOCK_IDS = re.compile(r'^F(?:0\d|LU_VAX)$')
 LATE, CROSS, STOCK, COVID, HOLIDAY, SCHED_WORDS, HOURS_TOPIC, QUEUE, ADDRESS, PHONE = (re.compile(ROUTE_SRC[n]) for n in ['LATE', 'CROSS', 'STOCK', 'COVID', 'HOLIDAY', 'SCHED_WORDS', 'HOURS_TOPIC', 'QUEUE', 'ADDRESS', 'PHONE'])
 HESITATE, PRICEY = (re.compile(ROUTE_SRC[n]) for n in ['HESITATE', 'PRICEY'])
 # search.js 7 clarify buttons (verbatim)
@@ -357,6 +371,10 @@ class Catalog:
             first = self.by_title(PINS['PIN_NASAL_SOLDOUT'][0], today)
             if first:
                 return {'type': 'text', 'text': first['answer']}
+        # search.js 3-1b: self-pay flu brand in stock or sold out → that item's price reply (stock status lives there)
+        fs = self.prices.flu_stock(text)
+        if fs:
+            return {'type': 'text', 'text': fs['reply'], 'buttons': [t for t in fs.get('related', []) if self.by_title(t, today)]}
         if DOSE.search(q) or SUITABLE.search(q):
             return {'type': 'text', 'text': r['clinical']}
         if QUOTA.search(q):

@@ -302,6 +302,16 @@ for (const q of ['鼻噴疫苗今年還打得到嗎', '預購的第二劑鼻噴�
   n++; assert.equal(first(r)?.open, true);
 }
 kind('能伏鼻多少錢', 'price_item');
+// 3-1b 自費流感針劑還有沒有貨（院長 2026-12-01）：品名＋現貨字詞 → 該品項價目句（庫存狀態寫在價目裡，測試不綁售完與否）
+const priceReply = (id) => live.prices.rules.find((r) => r.id === id).reply;
+for (const [q, id] of [['伏流感還有嗎', 'F01'], ['Fluarix有現貨嗎', 'F01'], ['輔流威護還有嗎', 'F02'], ['輔流威護什麼時候補貨', 'F02'],
+  ['菲流達賣完了嗎', 'F03'], ['輔流禦還有沒有', 'F04'], ['東洋的流感疫苗還有嗎', 'FLU_VAX'], ['GSK流感疫苗還有貨嗎', 'FLU_VAX']]) {
+  const r = ask(q, '2026-12-01');
+  n++; assert.equal(r.kind, 'price_item', `「${q}」應回價目`);
+  n++; assert.equal(r.text, priceReply(id), `「${q}」應回 ${id}`);
+}
+n++; assert.notEqual(ask('鼻噴還有嗎', '2026-12-01').kind, 'price_item', '鼻噴仍走 3-1a');
+n++; assert.notEqual(ask('公費流感疫苗還有嗎', '2026-12-01').kind, 'price_item', '公費不走自費價目');
 n++; assert(/^流感疫苗預購規則/.test(first(ask('預購鼻噴不適合可以退嗎', '2026-10-17'))?.title || ''));
 n++; assert.notEqual(first(ask('鼻噴流感疫苗有什麼副作用', '2026-10-17'))?.title, T_NASAL);
 // 6-0b 健保部分負擔細節（院長 2026-11-19）：答部分負擔文 FAQ（法定數字放行，§4-12 例外限此頁），不給收費表；單問「部分負擔多少」照舊給收費表
