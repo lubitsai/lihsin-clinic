@@ -1,11 +1,15 @@
-# 立欣診所 LINE 問答＋人工接手（第二版 2.91）
+# 立欣診所 LINE 問答＋人工接手（第二版 2.92）
 
-2026-12-01 第二版 2.91｜部署準備包，尚未連線到您的 Google Cloud 或 LINE 帳號，尚未上線。
+2026-12-01 第二版 2.92｜部署準備包，尚未連線到您的 Google Cloud 或 LINE 帳號，尚未上線。
 
 > **🚀 要部署請看 `部署操作步驟.md`**（Cloud Shell 一鍵腳本 `deploy_cloudrun.sh`＋LINE 後台＋實測清單＋回退）。本 README 是技術細節與版本紀錄；第一～六步的手動做法仍適用於不想用腳本、改用 Cloud Run 主控台的情況。
 
 
 > **📍 正本位置（2026-10-06 起）**：本程式包的正本放在官網 repo `internal/line-helpdesk/`（`_redirects` 的 `/internal/*` 規則擋成 404，不會公開）。官網內容一改，Claude Code 的 hook 會自動重產 `faq.json`，`validate_site.py` 以 W-LINE 提醒不同步；流程見 `.claude/skills/assistant-sync/SKILL.md`。部署時把整個資料夾打包上傳 Cloud Run 即可，在 repo 外執行時 `build_faq.py` 會改讀官網線上的 knowledge.json／search.js。
+
+## 2.92 題庫重產：移除過期公告⑪（2026-12-01）
+
+院長 2026-12-01「把公告⑪刪掉」：官網首頁撤下公費流感第二階段公告（11/30 已到期），LINE 公告 6→5 則。程式同 2.91（`core.py`／`main.py` 有改、尚未部署）→ 部署走測試模式＋實測。取代未部署的 2.91（2.88～2.91 的改動都包含在內）。
 
 ## 2.91 題庫重產：併入過敏總覽頁鼻噴類固醇用語（2026-12-01）
 
