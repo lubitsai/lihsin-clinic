@@ -1,3 +1,7 @@
+2026-12-01 第二版 2.92（題庫重產：移除過期公告⑪，公告 6→5 則；程式同 2.91；取代未部署的 2.91）
+- LINE unittest 完整版（requirements.lock.txt）：120 項全過；sync_assistants.py：官網 393 項、一致性比對 540 句全部一致；validate_site 通過。
+- 未對真實 Google Cloud／LINE 執行；尚未部署。
+
 2026-12-01 第二版 2.91（題庫重產：併入 PR #654 過敏總覽頁用語；程式同 2.90；取代未部署的 2.90）
 - LINE unittest 完整版（requirements.lock.txt）：120 項全過；sync_assistants.py：官網 393 項、一致性比對 540 句全部一致；validate_site 通過。
 - 未對真實 Google Cloud／LINE 執行；尚未部署。
