@@ -134,6 +134,10 @@
  <p class="text-sm text-gray-700 font-chinese leading-relaxed">影片與教材僅供學員個人學習使用，請勿轉傳或公開分享。</p>
  <button id="logout" type="button" class="px-4 py-2 rounded-full bg-white border border-[#A8C69F] text-[#7C9A6E] font-chinese font-medium text-sm">登出</button>
  </div>
+ <section id="notice-box" class="bg-white rounded-2xl border border-[#A8C69F] shadow-sm p-5 md:p-6 mb-6" aria-labelledby="notice-h2" hidden>
+ <h2 id="notice-h2" class="text-lg font-bold text-[#7C9A6E] font-chinese mb-2">📢 公告</h2>
+ <ul id="notice-list" class="flex flex-col gap-2 text-sm text-gray-700 font-chinese leading-relaxed"></ul>
+ </section>
  <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 md:p-6 mb-6">
  <div class="flex flex-wrap items-center justify-between gap-3">
  <p id="progress-text" class="font-bold text-gray-800 font-chinese"></p>
@@ -247,7 +251,7 @@
  <p class="text-center text-xs text-gray-400 font-chinese">© 立欣診所 LiHsin Clinic｜台南市北區育德路467號｜06-2516086｜<a href="/privacy.html" style="color:inherit;text-decoration:underline;">隱私權政策</a></p>
 </footer>
 
-<script id="vault" type="application/json">{"kdf": "PBKDF2-SHA256", "iter": 600000, "salt": "Jtbx+y6R1lxNtK34DmBO8g==", "iv": "cU54rlkWj7pm1lo4", "ct": "z8f+4VAtdEPSFq4gCuMmb6oqQtUsnZNo6D3qIXMxb2QEFXbVIwzs5lmjqHFOHPKENj32L/U1aOFCG8hDg3yrwr1zCuesBSTqexW21vXS6dec43G1klrY6bzC0iK+NRASFVxZ9V5fkLxdHoYwqTe59XWob1/7ddullkgmyHZ/Hv5Knj3hjpWNB94x0PC1PHJhm5wyQXSfSUsFRDX2SMNZrkvqbb+a5VCuVMqJyFZxVVP5FXno8So3MdlQ01z5r+GzkmkEGj7RJkVNyN6bcTuQK3GrmpngDTUm0U0="}</script>
+<script id="vault" type="application/json">{"kdf": "PBKDF2-SHA256", "iter": 600000, "salt": "6j+4X6dCgse10KKaoHj5/A==", "iv": "ueycLxhl1LSTdSio", "ct": "7yViWPYsllQu0iPb565xGXzon2un6wcBAX3U5w9Uf5uyYSCkAcTJIFwhTNUM5b/qE/abWv54/sY4cFhgL+Dr3G1jBRsyFUzenMk957a8WKX/LOXK/koFmDU/oQwJWWi9Mf8uGvPfGa/60Gi9ZCTmh6i1sBUOJBZtKdAhNA9QRrIL9XrfliZpXkUmvGOThz6hCAt/xgmJ94Ob0k6GEl9vHX8tX2R1laiPBE5PE0jgn9B8ZsZ2k26bkpKW6fgsRb6/WOka5l7yJ6Zt+RzKKYOXQ17RLsaTBmuybDVtkKdI/U1DzgpuDNUho8SaudG0XiqZrFs96adrXOXuntPt+gU3AJreAkA2wJBathvyPkGoNU82YaW0DG9Z0w/kSKRV1miiSxE3Ny2U3QA17PvPF15W/Y3ZuIAD/WyWaL0GJM89btj7ZkpO+tWXziXcrrZlCgCDyo44nx2EVTY6exKRz3gnCeE1nebIZ/xH0E9ivovbllG1iGW1pWMep9zI5rKEjeFeLk9Aa+OaIKiNCF35sOlWfIWCok5BPh5KBb0nb3py9xoDuVJ1ed21nae35ef93yrc1fH0XUIMfGyO/TxlRa4uThmYlLdRUIiESjovHrgaZr3VRdR+cfMlLdq1MR+K1O+1i8rXOE0pcXgrkljmaHmecfUfY3d0jMUo0pe7kxnVhoXKwldHcbvPJX9f88dYQYwgvOhMkr3QQ0TOwUXy+rru56TQYolK9lYOslPbxJMGl0nD0zKpzMG8pwuYQ2la1OqC+jZHQxuqWUUeglxU7BZGcJwvG/AXpi3qK29psAhzYymu/bosrjCwYwFhTLsPiYk="}</script>
 <script>
 (() => {
   const LESSONS = [
@@ -470,13 +474,19 @@
     const next = LESSONS.findIndex((_, i) => !done[i + 1]);
     if (next >= 0) $(`lesson-${next + 1}`).open = true;
     $('weekly-log').replaceChildren(fileButton('w00', '📋', '一週飲食紀錄表', '一週飲食紀錄表.pdf'));
+    if (data.n && data.n.length) {
+      $('notice-list').replaceChildren(...data.n.map((t) => el('li', {}, `・${t}`)));
+      $('notice-box').hidden = false;
+    }
     $('extra-downloads').replaceChildren(
       fileButton('book', '📚', '練習單合訂本', '減重營養課練習單合訂本.pdf'),
       fileButton('card-portion', '📱', '份量速查小卡', '份量速查小卡.png', 'image/png'),
-      fileButton('card-eatout', '📱', '外食點餐小卡', '外食點餐小卡.png', 'image/png'));
+      fileButton('card-eatout', '📱', '外食點餐小卡', '外食點餐小卡.png', 'image/png'),
+      fileButton('p01', '🍽️', '211 餐盤餐墊（A3）', '211餐盤餐墊_A3.pdf'));
     const after = [fileButton('w09', '🌱', '結業後的維持練習', '結業後的維持練習.pdf'),
       fileButton('r01', '🍲', '減重家常餐盤', '減重家常餐盤.pdf'),
-      fileButton('f01', '👨‍👩‍👧', '給家人的支持指南', '給家人的支持指南.pdf')];
+      fileButton('f01', '👨‍👩‍👧', '給家人的支持指南', '給家人的支持指南.pdf'),
+      fileButton('h01', '🧧', '年節與聚餐飲食指南', '年節與聚餐飲食指南.pdf')];
     if (data.f) after.push(el('a', { href: data.f, target: '_blank', rel: 'noopener', class: BTN }, '📮 填寫課程回饋問卷'));
     $('after-buttons').replaceChildren(...after);
     updateProgress();
