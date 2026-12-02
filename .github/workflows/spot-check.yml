@@ -491,6 +491,7 @@ jobs:
           check /images/sugar-hyperactivity-infographic.jpg 200
           check /health/eczema-relapse.html 200
           check /health/dyshidrotic-eczema.html 200
+          check /images/dyshidrotic-eczema-infographic.jpg 200
           check /images/eczema-relapse-infographic.jpg 200
           check /health/gastroenteritis-milk.html 200
           check /images/gastroenteritis-milk-infographic.jpg 200
