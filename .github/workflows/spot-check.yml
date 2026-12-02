@@ -229,6 +229,7 @@ jobs:
           # 被舊版覆蓋回退時整頁會 404。下方「內容抽驗」兩條分別盯可見層的轉介界線句與
           # 服務頁的入連卡，這行盯「頁還在不在」，依 2026-08-14b 通則「兩者缺一不可」成對存在。
           check /health/child-language-development.html 200
+          check /health/child-development-milestones.html 200
           # 2026-09-10h 新增（院長對話交付 2 張衛教圖，走 infographic-upload）：
           # 這兩張是 health/child-language-development.html 的內文主圖與警訊圖，
           # 其中前者同時是該頁 og:image、MedicalWebPage.image 與 sitemap image:image 的標的。
@@ -457,6 +458,7 @@ jobs:
           check /health/child-emergency-signs.html 200
           check /images/child-emergency-signs-infographic.jpg 200
           check /health/high-allergen-foods.html 200
+          check /health/oral-food-challenge.html 200
           check /images/high-allergen-foods-infographic.jpg 200
           check /health/scarlet-fever.html 200
           check /images/scarlet-fever-infographic.jpg 200
@@ -1423,6 +1425,12 @@ jobs:
           # 2026-11-23：迷思大破解 #8 新頁哨兵（純中文、全站僅該頁命中；防呆 17：改寫時同批改本檢查）
           er1=$(curl -s --max-time 20 "$BASE/health/eczema-relapse.html" | grep -c '疹子退了，皮膚底下還在恢復' || true)
           if [ "$er1" -ge 1 ]; then echo "OK    迷思大破解 #8 已上線"; else echo "FAIL  /health/eczema-relapse.html 未見『疹子退了，皮膚底下還在恢復』——11-23 新頁內文疑未上線或已回退"; fail=1; fi
+          # 2026-12-03：破圈文「兒童發展里程碑」新頁的判讀段（純中文、全站僅該頁命中；防呆 17：改寫時同批改本檢查）
+          dm1=$(curl -s --max-time 20 "$BASE/health/child-development-milestones.html" | grep -c '不是考試的及格線' || true)
+          if [ "$dm1" -ge 1 ]; then echo "OK    兒童發展里程碑新頁已上線"; else echo "FAIL  /health/child-development-milestones.html 未見『不是考試的及格線』——12-03 新頁內文疑未上線或已回退"; fail=1; fi
+          # 2026-12-03：建立信任文「口服食物激發試驗」新頁的結果段（純中文、全站僅該頁命中；防呆 17：改寫時同批改本檢查）
+          of1=$(curl -s --max-time 20 "$BASE/health/oral-food-challenge.html" | grep -c '這次檢查並沒有白做' || true)
+          if [ "$of1" -ge 1 ]; then echo "OK    口服食物激發試驗新頁已上線"; else echo "FAIL  /health/oral-food-challenge.html 未見『這次檢查並沒有白做』——12-03 新頁內文疑未上線或已回退"; fail=1; fi
           # 2026-12-02：破圈文「汗皰疹」新頁的外觀段（純中文、全站僅該頁命中；防呆 17：改寫時同批改本檢查）
           de1=$(curl -s --max-time 20 "$BASE/health/dyshidrotic-eczema.html" | grep -c '摸起來像皮膚底下有一顆顆硬硬的小顆粒' || true)
           if [ "$de1" -ge 1 ]; then echo "OK    汗皰疹破圈文已上線"; else echo "FAIL  /health/dyshidrotic-eczema.html 未見『摸起來像皮膚底下有一顆顆硬硬的小顆粒』——12-02 新頁內文疑未上線或已回退"; fail=1; fi
