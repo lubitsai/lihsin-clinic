@@ -490,6 +490,7 @@ jobs:
           check /health/sugar-hyperactivity.html 200
           check /images/sugar-hyperactivity-infographic.jpg 200
           check /health/eczema-relapse.html 200
+          check /health/dyshidrotic-eczema.html 200
           check /images/eczema-relapse-infographic.jpg 200
           check /health/gastroenteritis-milk.html 200
           check /images/gastroenteritis-milk-infographic.jpg 200
@@ -1421,6 +1422,9 @@ jobs:
           # 2026-11-23：迷思大破解 #8 新頁哨兵（純中文、全站僅該頁命中；防呆 17：改寫時同批改本檢查）
           er1=$(curl -s --max-time 20 "$BASE/health/eczema-relapse.html" | grep -c '疹子退了，皮膚底下還在恢復' || true)
           if [ "$er1" -ge 1 ]; then echo "OK    迷思大破解 #8 已上線"; else echo "FAIL  /health/eczema-relapse.html 未見『疹子退了，皮膚底下還在恢復』——11-23 新頁內文疑未上線或已回退"; fail=1; fi
+          # 2026-12-02：破圈文「汗皰疹」新頁的外觀段（純中文、全站僅該頁命中；防呆 17：改寫時同批改本檢查）
+          de1=$(curl -s --max-time 20 "$BASE/health/dyshidrotic-eczema.html" | grep -c '摸起來像皮膚底下有一顆顆硬硬的小顆粒' || true)
+          if [ "$de1" -ge 1 ]; then echo "OK    汗皰疹破圈文已上線"; else echo "FAIL  /health/dyshidrotic-eczema.html 未見『摸起來像皮膚底下有一顆顆硬硬的小顆粒』——12-02 新頁內文疑未上線或已回退"; fail=1; fi
           # 2026-11-29：迷思大破解 #9 新頁哨兵（純中文、全站僅該頁命中；防呆 17：改寫時同批改本檢查）
           gm1=$(curl -s --max-time 20 "$BASE/health/gastroenteritis-milk.html" | grep -c '比較好的做法是換一種好消化的奶' || true)
           if [ "$gm1" -ge 1 ]; then echo "OK    迷思大破解 #9 已上線"; else echo "FAIL  /health/gastroenteritis-milk.html 未見『比較好的做法是換一種好消化的奶』——11-29 新頁內文疑未上線或已回退"; fail=1; fi
