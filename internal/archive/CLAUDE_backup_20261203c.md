@@ -19,7 +19,7 @@
 
 ## 這個 repo 的三個陷阱
 
-- **GitHub repo 本身是公開的。** 員工個資、薪資、出勤、人事事件（資遣／離職／疏失紀錄）**一律只放私人 repo `lhclinic-work`**，本 repo 任何分支都不得提交——`_redirects` 只擋 Netlify，擋不住 GitHub（2026-11-14 院長裁示；曾發生在未合併分支，已移除）。
+- **GitHub repo 本身是公開的。** 員工個資、薪資、出勤、人事事件（資遣／離職／疏失紀錄）**一律只放私人 repo `lhclinic-work`**，本 repo 任何分支都不得提交——`_redirects` 只擋 Netlify，擋不住 GitHub（2026-11-14 院長裁示；曾發生在未合併分支，已移除）。 <!-- staff-data-ok -->
 - **整棵樹由 Netlify 公開部署。** `internal/`、`.claude/`、`.codex/`、`CLAUDE.md`、`AGENTS.md`、`.mcp.json`、`booking-system/` 靠 `_redirects` 第 5 節強制 404 擋住；新增內部檔案時必須同步攔截規則。
 - **`booking-system/` 不是官網頁面。** 獨立的 Next.js＋PostgreSQL 應用，走 Docker 部署到獨立網域，改官網時不要動它。
   **唯一的例外是門診時間**：預約系統的班表以官網 `index.html` 的門診時間表為準，動到門診時間就要跑
