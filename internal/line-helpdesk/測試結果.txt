@@ -1,3 +1,8 @@
+2026-12-03 第二版 2.93（DOSE「吃多少」改為含「藥」才算藥量、食物份量問法走搜尋；TOPIC「怎麼吃不胖」→「怎麼吃」；含年節文章 7 題；取代未部署的 2.92）
+- sync_assistants.py：官網 397 項（新增 4 項）、LINE 題庫與價目 39 項、一致性比對全部一致（parity_queries +4 句）；validate_site 通過；check_channels 全一致。
+- --ask：「堅果一次可以吃多少」兩邊皆找到年節堅果題；「過年怎麼吃不胖」「過年吃不胖」找到年節題；「退燒藥要吃多少」仍回醫師評估。
+- 未對真實 Google Cloud／LINE 執行；尚未部署。
+
 2026-12-01 第二版 2.92（題庫重產：移除過期公告⑪，公告 6→5 則；程式同 2.91；取代未部署的 2.91）
 - LINE unittest 完整版（requirements.lock.txt）：120 項全過；sync_assistants.py：官網 393 項、一致性比對 540 句全部一致；validate_site 通過。
 - 未對真實 Google Cloud／LINE 執行；尚未部署。
