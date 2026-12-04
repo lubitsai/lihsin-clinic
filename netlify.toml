@@ -4,3 +4,6 @@
 # 本檔已由 _redirects §5 攔成 404，不對外提供。
 [build]
   ignore = "bash internal/tools/netlify_ignore.sh"
+
+# 2026-12-04：院長已在 Netlify 後台關閉 Post processing 的 Pretty URLs（健檢報告 12-04a）。
+# 開著時部署會把站內 .html 連結改寫成無副檔名網址，與 canonical 不一致；請勿再開啟。
