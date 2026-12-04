@@ -990,6 +990,8 @@
  <script src="/pwa-register.js" defer></script>
  <script src="/cta-track.js" defer></script>
  <script src="/clarity.js" defer></script>
+<link rel="preload" href="/notices/notices.json" as="fetch" crossorigin="anonymous">
+<script src="/notices/notice-banner.js" async></script>
 </head>
 <body>
 <div id="page-wrapper">
@@ -1428,6 +1430,5 @@ function trackCTA(label){ if(typeof gtag==='function'){ gtag('event','click',{'e
  if(menu)menu.querySelectorAll('a').forEach(function(l){ l.addEventListener('click',shut); });
 })();
 </script>
- <script src="/notices/notice-banner.js" defer></script>
 </body>
 </html>
