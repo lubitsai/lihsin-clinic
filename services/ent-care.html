@@ -334,6 +334,8 @@ body{padding-bottom:76px}
  <script src="/pwa-register.js" defer></script>
  <script src="/cta-track.js" defer></script>
  <script src="/clarity.js" defer></script>
+<link rel="preload" href="/notices/notices.json" as="fetch" crossorigin="anonymous">
+<script src="/notices/notice-banner.js" async></script>
 </head>
 <body class="bg-[#f8faf7]">
 
@@ -344,26 +346,26 @@ body{padding-bottom:76px}
  <a href="/" class="flex items-center gap-3">
  <img width="40" height="40" src="/images/logo.png" alt="立欣診所 LOGO" style="width:40px;height:40px;object-fit:contain" onerror="this.style.display='none'">
  <div>
- <div class="text-xl md:text-2xl font-bold text-[#7C9A6E] font-chinese">立欣診所</div>
+ <div class="text-xl md:text-2xl font-bold text-[#5E7A52] font-chinese">立欣診所</div>
  <p class="text-xs md:text-sm text-gray-600">LiHsin Clinic</p>
  </div>
  </a>
  <div class="hidden md:flex items-center gap-5">
- <a href="/#schedule" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium">門診時間</a>
- <a href="/#services" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium">服務項目</a>
- <a href="/#team" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium">醫療團隊</a>
- <a href="/#director-message" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium">認識立欣</a>
- <a href="/#health-tips" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium">衛教知識</a>
- <a href="https://www.mainpi.com/query?i=2935" target="_blank" rel="noopener" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium">看診進度</a>
- <a href="/#faq" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium">常見問題</a>
- <a href="/#contact" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium">聯絡我們</a>
- <a href="/growth.html" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium">📈生長評估</a>
- <a href="https://www.facebook.com/lhpedclinic" target="_blank" rel="noopener" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium flex items-center gap-1" aria-label="官方臉書">
+ <a href="/#schedule" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium">門診時間</a>
+ <a href="/#services" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium">服務項目</a>
+ <a href="/#team" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium">醫療團隊</a>
+ <a href="/#director-message" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium">認識立欣</a>
+ <a href="/#health-tips" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium">衛教知識</a>
+ <a href="https://www.mainpi.com/query?i=2935" target="_blank" rel="noopener" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium">看診進度</a>
+ <a href="/#faq" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium">常見問題</a>
+ <a href="/#contact" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium">聯絡我們</a>
+ <a href="/growth.html" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium">📈生長評估</a>
+ <a href="https://www.facebook.com/lhpedclinic" target="_blank" rel="noopener" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium flex items-center gap-1" aria-label="官方臉書">
  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg>
  </a>
  <a href="tel:062516086" class="px-5 py-2.5 rounded-full font-chinese font-medium text-white" style="background:linear-gradient(135deg,#7C9A6E,#A8C69F)">📞 06-2516086</a>
  </div>
- <button id="mobile-menu-btn" class="md:hidden text-3xl text-[#7C9A6E] min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="開啟選單">☰</button>
+ <button id="mobile-menu-btn" class="md:hidden text-3xl text-[#5E7A52] min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="開啟選單">☰</button>
  </div>
  </div>
 </nav>
@@ -373,16 +375,16 @@ body{padding-bottom:76px}
 <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-72 h-full bg-white shadow-2xl z-50 p-6 overflow-y-auto">
  <button id="mobile-menu-close" class="text-3xl text-gray-600 mb-8" style="min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;" aria-label="關閉選單">✕</button>
  <div class="flex flex-col gap-6">
- <a href="/#schedule" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium text-lg">門診時間</a>
- <a href="/#services" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium text-lg">服務項目</a>
- <a href="/#team" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium text-lg">醫療團隊</a>
- <a href="/#director-message" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium text-lg">認識立欣</a>
- <a href="/#health-tips" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium text-lg">衛教知識</a>
- <a href="https://www.mainpi.com/query?i=2935" target="_blank" rel="noopener" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium text-lg">看診進度</a>
- <a href="/#faq" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium text-lg">常見問題</a>
- <a href="/#contact" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium text-lg">聯絡我們</a>
- <a href="/growth.html" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium text-lg">📈生長評估</a>
- <a href="https://www.facebook.com/lhpedclinic" target="_blank" rel="noopener" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium text-lg">官方臉書</a>
+ <a href="/#schedule" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium text-lg">門診時間</a>
+ <a href="/#services" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium text-lg">服務項目</a>
+ <a href="/#team" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium text-lg">醫療團隊</a>
+ <a href="/#director-message" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium text-lg">認識立欣</a>
+ <a href="/#health-tips" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium text-lg">衛教知識</a>
+ <a href="https://www.mainpi.com/query?i=2935" target="_blank" rel="noopener" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium text-lg">看診進度</a>
+ <a href="/#faq" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium text-lg">常見問題</a>
+ <a href="/#contact" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium text-lg">聯絡我們</a>
+ <a href="/growth.html" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium text-lg">📈生長評估</a>
+ <a href="https://www.facebook.com/lhpedclinic" target="_blank" rel="noopener" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium text-lg">官方臉書</a>
  <a href="tel:062516086" class="px-6 py-3 rounded-full font-chinese font-medium text-center text-white" style="background:linear-gradient(135deg,#7C9A6E,#A8C69F)">📞 06-2516086</a>
  </div>
 </div>
@@ -390,9 +392,9 @@ body{padding-bottom:76px}
 
 <nav aria-label="breadcrumb" class="container mx-auto px-4 pt-5">
  <ol class="flex flex-wrap items-center gap-1 text-xs text-gray-500 font-chinese">
- <li><a href="/" class="hover:text-[#7C9A6E]">首頁</a></li>
+ <li><a href="/" class="hover:text-[#5E7A52]">首頁</a></li>
  <li class="text-gray-300">/</li>
- <li><a href="/services/" class="hover:text-[#7C9A6E]">服務項目</a></li>
+ <li><a href="/services/" class="hover:text-[#5E7A52]">服務項目</a></li>
  <li class="text-gray-300">/</li>
  <li class="text-gray-700">耳鼻喉相關症狀門診</li>
  </ol>
@@ -402,15 +404,15 @@ body{padding-bottom:76px}
 <article class="max-w-3xl mx-auto bg-white rounded-2xl border border-gray-100 shadow-sm p-6 md:p-10">
 
  <header class="mb-6">
- <span class="inline-block bg-[#f0f7ed] text-[#7C9A6E] border border-[#A8C69F] px-3 py-1 rounded-full text-xs font-chinese mb-3">服務項目・耳鼻喉相關症狀門診</span>
- <h1 class="text-2xl md:text-3xl font-bold text-[#7C9A6E] font-chinese leading-snug mb-3">台南耳鼻喉相關症狀門診（北區・鼻塞・中耳・耳垢清理）</h1>
- <p class="text-xs text-gray-400 font-chinese">由<a href="/team/dr-tsai.html" class="text-[#7C9A6E] underline hover:no-underline">蔡宗儒院長</a>審閱・更新：<time datetime="2026-09-28">2026年9月</time></p>
+ <span class="inline-block bg-[#f0f7ed] text-[#5E7A52] border border-[#A8C69F] px-3 py-1 rounded-full text-xs font-chinese mb-3">服務項目・耳鼻喉相關症狀門診</span>
+ <h1 class="text-2xl md:text-3xl font-bold text-[#5E7A52] font-chinese leading-snug mb-3">台南耳鼻喉相關症狀門診（北區・鼻塞・中耳・耳垢清理）</h1>
+ <p class="text-xs text-gray-500 font-chinese">由<a href="/team/dr-tsai.html" class="text-[#5E7A52] underline hover:no-underline">蔡宗儒院長</a>審閱・更新：<time datetime="2026-09-28">2026年9月</time></p>
  </header>
 
  <p class="text-gray-700 font-chinese text-sm md:text-base leading-relaxed mb-6">鼻塞、耳朵痛、耳垢卡住、淺層魚刺？這些常見狀況門診可以先評估處理；需要內視鏡或手術時，醫師會協助轉介耳鼻喉專科。</p>
 
  <div class="bg-[#f8faf7] border-l-4 border-[#7C9A6E] rounded-r-xl p-5 mb-8">
- <p class="font-bold text-[#7C9A6E] font-chinese mb-2">⚡ 服務速覽</p>
+ <p class="font-bold text-[#5E7A52] font-chinese mb-2">⚡ 服務速覽</p>
  <p class="speakable-summary text-gray-700 font-chinese text-sm md:text-base leading-relaxed">立欣診所是台南市北區的健保特約<strong>小兒科與家庭醫學診所</strong>（並非耳鼻喉專科），可評估與治療兒童及成人常見的耳鼻喉相關症狀：<strong>鼻塞、流鼻水、鼻涕倒流、流鼻血、鼻竇不適</strong>，<strong>耳朵痛、中耳炎、耳垢清理</strong>，以及<strong>喉嚨痛、扁桃腺發炎、聲音沙啞、口腔潰瘍、淺層魚刺</strong>。院內備有專業耳鼻喉治療台與超音波噴霧治療器，實際使用由醫師評估。看診隔天起算三天內（含第三天）回來抽吸鼻涕，不用重新掛號，也不另收費。需要鼻咽喉內視鏡、聽力或前庭功能檢查、手術評估者，協助轉介耳鼻喉專科。平日夜診至 21:30，週六、週日皆有門診。台南市北區育德路 467 號，電話 06-2516086。</p>
  </div>
 
@@ -469,13 +471,13 @@ body{padding-bottom:76px}
  <div>
  <h2 class="text-lg md:text-xl font-bold text-gray-800 mb-2 font-chinese">鼻塞、黃鼻涕與鼻竇炎</h2>
  <p class="mb-2">黃鼻涕本身不等於細菌感染，一般感冒到了中後期也常出現顏色較深的鼻涕。醫師會看的是<strong>病程</strong>：症狀超過十天沒有改善、原本好轉後又惡化、或一開始就高燒合併臉頰與眼周疼痛，才比較傾向鼻竇的細菌感染。</p>
- <p>鼻塞反覆發作、早晚打噴嚏、夜咳明顯的孩子，背後常是<a href="/health/allergic-rhinitis-treatment.html" class="text-[#7C9A6E] hover:underline">過敏性鼻炎</a>與<a href="/health/postnasal-drip.html" class="text-[#7C9A6E] hover:underline">鼻涕倒流</a>，這部分屬於院長的過敏氣喘照護範圍，可一併評估。久咳超過兩週的孩子，另有<a href="/health/child-chronic-cough.html" class="text-[#7C9A6E] hover:underline">慢性咳嗽的鑑別</a>與院內肺功能檢測可以協助釐清。</p>
+ <p>鼻塞反覆發作、早晚打噴嚏、夜咳明顯的孩子，背後常是<a href="/health/allergic-rhinitis-treatment.html" class="text-[#5E7A52] hover:underline">過敏性鼻炎</a>與<a href="/health/postnasal-drip.html" class="text-[#5E7A52] hover:underline">鼻涕倒流</a>，這部分屬於院長的過敏氣喘照護範圍，可一併評估。久咳超過兩週的孩子，另有<a href="/health/child-chronic-cough.html" class="text-[#5E7A52] hover:underline">慢性咳嗽的鑑別</a>與院內肺功能檢測可以協助釐清。</p>
  </div>
 
  <div>
  <h2 class="text-lg md:text-xl font-bold text-gray-800 mb-2 font-chinese">看診後想再吸一次鼻涕：隔天起三天內到櫃檯就好</h2>
  <p class="mb-2">鼻涕多的孩子，看完診回家一兩天常常又塞住。<strong>看診隔天起算三天內（含第三天）</strong>，可以直接帶孩子到櫃檯說要吸鼻涕，由院內人員以耳鼻喉治療台抽吸鼻腔分泌物，不用重新掛號，也不另收費。這項服務以兒童為主，成人有需要也可以在櫃檯提出。</p>
- <p class="mb-2">第一次吸的孩子多半會哭。機器聲音比較大、鼻子會癢癢濕濕的，不像打針那樣會痛。想讓孩子先有心理準備，可以陪他玩一次<a href="/game/" class="text-[#7C9A6E] hover:underline">小鹿醫師 3D 看診趣</a>，第 5 關就是吸鼻涕。</p>
+ <p class="mb-2">第一次吸的孩子多半會哭。機器聲音比較大、鼻子會癢癢濕濕的，不像打針那樣會痛。想讓孩子先有心理準備，可以陪他玩一次<a href="/game/" class="text-[#5E7A52] hover:underline">小鹿醫師 3D 看診趣</a>，第 5 關就是吸鼻涕。</p>
  <p>超過三天，或孩子開始發燒、喊耳朵痛、呼吸變喘、活動力變差，請重新掛號讓醫師評估，不要只做抽吸。</p>
  </div>
 
@@ -558,7 +560,7 @@ body{padding-bottom:76px}
 
  <div>
  <h2 class="text-lg md:text-xl font-bold text-gray-800 mb-2 font-chinese">台南北區耳鼻喉相關症狀門診資訊</h2>
- <p>立欣診所位於<strong>台南市北區育德路 467 號</strong>，鄰近成大醫院、台南公園與長榮中學。平日上午 08:00–12:00、下午 14:30–18:00、夜診 18:30–21:30，週六、週日皆有門診，上班族與上學的孩子在夜間或週末都能就診。建議先以<a href="https://lhpedclinic.booknow.com.tw/" target="_blank" rel="noopener" class="text-[#7C9A6E] hover:underline">網路預約系統</a>選時段，或門診時間來電 06-2516086，並可搭配<a href="https://www.mainpi.com/query?i=2935" target="_blank" rel="noopener" class="text-[#7C9A6E] hover:underline">即時看診進度查詢</a>減少候診等待。</p>
+ <p>立欣診所位於<strong>台南市北區育德路 467 號</strong>，鄰近成大醫院、台南公園與長榮中學。平日上午 08:00–12:00、下午 14:30–18:00、夜診 18:30–21:30，週六、週日皆有門診，上班族與上學的孩子在夜間或週末都能就診。建議先以<a href="https://lhpedclinic.booknow.com.tw/" target="_blank" rel="noopener" class="text-[#5E7A52] hover:underline">網路預約系統</a>選時段，或門診時間來電 06-2516086，並可搭配<a href="https://www.mainpi.com/query?i=2935" target="_blank" rel="noopener" class="text-[#5E7A52] hover:underline">即時看診進度查詢</a>減少候診等待。</p>
  </div>
 
  </div>
@@ -566,35 +568,35 @@ body{padding-bottom:76px}
  <div class="mt-10 bg-gradient-to-r from-[#7C9A6E] to-[#A8C69F] rounded-2xl p-6 text-center text-white">
  <p class="font-chinese mb-4">鼻塞、耳朵不舒服或喉嚨痛？平日夜診與週末都有門診</p>
  <div class="flex flex-col sm:flex-row gap-3 justify-center">
- <a href="https://lhpedclinic.booknow.com.tw/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-white text-[#7C9A6E] px-6 py-3 rounded-full font-chinese font-bold hover:-translate-y-0.5 transition">📅 前往網路預約</a>
- <a href="tel:062516086" class="inline-flex items-center justify-center gap-2 bg-white text-[#7C9A6E] px-6 py-3 rounded-full font-chinese font-bold hover:-translate-y-0.5 transition">📞 06-2516086</a>
+ <a href="https://lhpedclinic.booknow.com.tw/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-white text-[#5E7A52] px-6 py-3 rounded-full font-chinese font-bold hover:-translate-y-0.5 transition">📅 前往網路預約</a>
+ <a href="tel:062516086" class="inline-flex items-center justify-center gap-2 bg-white text-[#5E7A52] px-6 py-3 rounded-full font-chinese font-bold hover:-translate-y-0.5 transition">📞 06-2516086</a>
  </div>
  </div>
 
- <p class="text-xs text-gray-400 font-chinese text-center mt-6 leading-relaxed">本頁由立欣診所蔡宗儒院長審閱，僅供一般衛教與服務說明參考，不構成醫療診斷建議。立欣診所為健保特約之小兒科與家庭醫學診所，非耳鼻喉專科；實際診斷與處置需由醫師面診後判斷，需專科進一步處置者協助轉介。本診所為一般門診、非急診機構。參考來源：台灣兒童感染症醫學會兒童急性中耳炎之診治建議。醫療廣告警語：醫療機構廣告，詳情請洽診所。</p>
+ <p class="text-xs text-gray-500 font-chinese text-center mt-6 leading-relaxed">本頁由立欣診所蔡宗儒院長審閱，僅供一般衛教與服務說明參考，不構成醫療診斷建議。立欣診所為健保特約之小兒科與家庭醫學診所，非耳鼻喉專科；實際診斷與處置需由醫師面診後判斷，需專科進一步處置者協助轉介。本診所為一般門診、非急診機構。參考來源：台灣兒童感染症醫學會兒童急性中耳炎之診治建議。醫療廣告警語：醫療機構廣告，詳情請洽診所。</p>
 
  <div class="mt-10 pt-6 border-t border-gray-100">
   <h2 class="text-base font-bold text-gray-700 font-chinese mb-4">📚 相關門診與衛教</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.75rem;">
-   <a href="/health/otitis-media.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#7C9A6E] font-chinese">延伸閱讀</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">中耳炎：症狀、抗生素使用時機與耳垢的正確處理</p></a>
-   <a href="/health/bppv.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#7C9A6E] font-chinese">延伸閱讀</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">起床翻身就天旋地轉，是耳石脫落嗎？症狀、耳石復位與就醫時機</p></a>
-   <a href="/health/allergic-rhinitis-treatment.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#7C9A6E] font-chinese">延伸閱讀</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">過敏性鼻炎：鼻塞與噴嚏的長期控制與用藥</p></a>
-   <a href="/health/postnasal-drip.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#7C9A6E] font-chinese">延伸閱讀</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">鼻涕倒流：夜咳、清喉嚨與久咳的關聯</p></a>
-   <a href="/services/pediatric-allergy-asthma.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#7C9A6E] font-chinese">服務項目</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">兒童過敏氣喘門診：肺功能檢測與久咳評估</p></a>
-   <a href="/services/weekend-pediatrics.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#7C9A6E] font-chinese">服務項目</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">假日兒科門診：週六、週日與夜診時段一覽</p></a>
-   <a href="/visit-guide.html#booking-rules" class="block bg-[#f0f7ed] rounded-xl border border-[#A8C69F] hover:border-[#7C9A6E] hover:shadow-sm transition p-4"><span class="text-xs text-[#7C9A6E] font-chinese">🧭 就診指南</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">網路預約規則：開放時間、報到、取消改期與名額上限</p></a>
+   <a href="/health/otitis-media.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#5E7A52] font-chinese">延伸閱讀</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">中耳炎：症狀、抗生素使用時機與耳垢的正確處理</p></a>
+   <a href="/health/bppv.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#5E7A52] font-chinese">延伸閱讀</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">起床翻身就天旋地轉，是耳石脫落嗎？症狀、耳石復位與就醫時機</p></a>
+   <a href="/health/allergic-rhinitis-treatment.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#5E7A52] font-chinese">延伸閱讀</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">過敏性鼻炎：鼻塞與噴嚏的長期控制與用藥</p></a>
+   <a href="/health/postnasal-drip.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#5E7A52] font-chinese">延伸閱讀</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">鼻涕倒流：夜咳、清喉嚨與久咳的關聯</p></a>
+   <a href="/services/pediatric-allergy-asthma.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#5E7A52] font-chinese">服務項目</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">兒童過敏氣喘門診：肺功能檢測與久咳評估</p></a>
+   <a href="/services/weekend-pediatrics.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#5E7A52] font-chinese">服務項目</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">假日兒科門診：週六、週日與夜診時段一覽</p></a>
+   <a href="/visit-guide.html#booking-rules" class="block bg-[#f0f7ed] rounded-xl border border-[#A8C69F] hover:border-[#7C9A6E] hover:shadow-sm transition p-4"><span class="text-xs text-[#5E7A52] font-chinese">🧭 就診指南</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">網路預約規則：開放時間、報到、取消改期與名額上限</p></a>
   </div>
  </div>
 
  <div class="text-center mt-6">
- <a href="/#services" class="text-sm font-chinese text-[#7C9A6E] hover:underline">← 返回服務項目</a>
+ <a href="/#services" class="text-sm font-chinese text-[#5E7A52] hover:underline">← 返回服務項目</a>
  </div>
 
 </article>
 </main>
 
 <footer class="bg-white border-t border-gray-100 py-6 mt-8">
- <p class="text-center text-xs text-gray-400 font-chinese">© 立欣診所 LiHsin Clinic｜台南市北區育德路467號｜06-2516086｜<a href="/privacy.html" style="color:inherit;text-decoration:underline;">隱私權政策</a></p>
+ <p class="text-center text-xs text-gray-500 font-chinese">© 立欣診所 LiHsin Clinic｜台南市北區育德路467號｜06-2516086｜<a href="/privacy.html" style="color:inherit;text-decoration:underline;">隱私權政策</a></p>
 </footer>
 
 <!-- 右下角浮動按鈕 -->
@@ -655,6 +657,5 @@ body{padding-bottom:76px}
  <span>LINE 預約</span>
  </a>
  </div>
- <script src="/notices/notice-banner.js" defer></script>
 </body>
 </html>

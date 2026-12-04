@@ -267,6 +267,8 @@ body{padding-bottom:76px}
  <script src="/pwa-register.js" defer></script>
  <script src="/cta-track.js" defer></script>
  <script src="/clarity.js" defer></script>
+<link rel="preload" href="/notices/notices.json" as="fetch" crossorigin="anonymous">
+<script src="/notices/notice-banner.js" async></script>
 </head>
 <body class="bg-[#f8faf7]">
 
@@ -277,26 +279,26 @@ body{padding-bottom:76px}
  <a href="/" class="flex items-center gap-3">
  <img width="40" height="40" src="/images/logo.png" alt="立欣診所 LOGO" style="width:40px;height:40px;object-fit:contain" onerror="this.style.display='none'">
  <div>
- <div class="text-xl md:text-2xl font-bold text-[#7C9A6E] font-chinese">立欣診所</div>
+ <div class="text-xl md:text-2xl font-bold text-[#5E7A52] font-chinese">立欣診所</div>
  <p class="text-xs md:text-sm text-gray-600">LiHsin Clinic</p>
  </div>
  </a>
  <div class="hidden md:flex items-center gap-5">
- <a href="/#schedule" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium">門診時間</a>
- <a href="/#services" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium">服務項目</a>
- <a href="/#team" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium">醫療團隊</a>
- <a href="/#director-message" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium">認識立欣</a>
- <a href="/#health-tips" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium">衛教知識</a>
- <a href="https://www.mainpi.com/query?i=2935" target="_blank" rel="noopener" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium">看診進度</a>
- <a href="/#faq" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium">常見問題</a>
- <a href="/#contact" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium">聯絡我們</a>
- <a href="/growth.html" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium">📈生長評估</a>
- <a href="https://www.facebook.com/lhpedclinic" target="_blank" rel="noopener" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium flex items-center gap-1" aria-label="官方臉書">
+ <a href="/#schedule" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium">門診時間</a>
+ <a href="/#services" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium">服務項目</a>
+ <a href="/#team" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium">醫療團隊</a>
+ <a href="/#director-message" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium">認識立欣</a>
+ <a href="/#health-tips" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium">衛教知識</a>
+ <a href="https://www.mainpi.com/query?i=2935" target="_blank" rel="noopener" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium">看診進度</a>
+ <a href="/#faq" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium">常見問題</a>
+ <a href="/#contact" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium">聯絡我們</a>
+ <a href="/growth.html" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium">📈生長評估</a>
+ <a href="https://www.facebook.com/lhpedclinic" target="_blank" rel="noopener" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium flex items-center gap-1" aria-label="官方臉書">
  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg>
  </a>
  <a href="tel:062516086" class="px-5 py-2.5 rounded-full font-chinese font-medium text-white" style="background:linear-gradient(135deg,#7C9A6E,#A8C69F)">📞 06-2516086</a>
  </div>
- <button id="mobile-menu-btn" class="md:hidden text-3xl text-[#7C9A6E] min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="開啟選單">☰</button>
+ <button id="mobile-menu-btn" class="md:hidden text-3xl text-[#5E7A52] min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="開啟選單">☰</button>
  </div>
  </div>
 </nav>
@@ -306,16 +308,16 @@ body{padding-bottom:76px}
 <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-72 h-full bg-white shadow-2xl z-50 p-6 overflow-y-auto">
  <button id="mobile-menu-close" class="text-3xl text-gray-600 mb-8" style="min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;" aria-label="關閉選單">✕</button>
  <div class="flex flex-col gap-6">
- <a href="/#schedule" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium text-lg">門診時間</a>
- <a href="/#services" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium text-lg">服務項目</a>
- <a href="/#team" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium text-lg">醫療團隊</a>
- <a href="/#director-message" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium text-lg">認識立欣</a>
- <a href="/#health-tips" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium text-lg">衛教知識</a>
- <a href="https://www.mainpi.com/query?i=2935" target="_blank" rel="noopener" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium text-lg">看診進度</a>
- <a href="/#faq" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium text-lg">常見問題</a>
- <a href="/#contact" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium text-lg">聯絡我們</a>
- <a href="/growth.html" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium text-lg">📈生長評估</a>
- <a href="https://www.facebook.com/lhpedclinic" target="_blank" rel="noopener" class="text-gray-700 hover:text-[#7C9A6E] transition font-chinese font-medium text-lg">官方臉書</a>
+ <a href="/#schedule" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium text-lg">門診時間</a>
+ <a href="/#services" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium text-lg">服務項目</a>
+ <a href="/#team" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium text-lg">醫療團隊</a>
+ <a href="/#director-message" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium text-lg">認識立欣</a>
+ <a href="/#health-tips" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium text-lg">衛教知識</a>
+ <a href="https://www.mainpi.com/query?i=2935" target="_blank" rel="noopener" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium text-lg">看診進度</a>
+ <a href="/#faq" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium text-lg">常見問題</a>
+ <a href="/#contact" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium text-lg">聯絡我們</a>
+ <a href="/growth.html" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium text-lg">📈生長評估</a>
+ <a href="https://www.facebook.com/lhpedclinic" target="_blank" rel="noopener" class="text-gray-700 hover:text-[#5E7A52] transition font-chinese font-medium text-lg">官方臉書</a>
  <a href="tel:062516086" class="px-6 py-3 rounded-full font-chinese font-medium text-center text-white" style="background:linear-gradient(135deg,#7C9A6E,#A8C69F)">📞 06-2516086</a>
  </div>
 </div>
@@ -323,9 +325,9 @@ body{padding-bottom:76px}
 
 <nav aria-label="breadcrumb" class="container mx-auto px-4 pt-5">
  <ol class="flex flex-wrap items-center gap-1 text-xs text-gray-500 font-chinese">
- <li><a href="/" class="hover:text-[#7C9A6E]">首頁</a></li>
+ <li><a href="/" class="hover:text-[#5E7A52]">首頁</a></li>
  <li class="text-gray-300">/</li>
- <li><a href="/services/" class="hover:text-[#7C9A6E]">服務項目</a></li>
+ <li><a href="/services/" class="hover:text-[#5E7A52]">服務項目</a></li>
  <li class="text-gray-300">/</li>
  <li class="text-gray-700">幼兒專責醫師</li>
  </ol>
@@ -335,9 +337,9 @@ body{padding-bottom:76px}
 <article class="max-w-3xl mx-auto bg-white rounded-2xl border border-gray-100 shadow-sm p-6 md:p-10">
 
  <header class="mb-6">
- <span class="inline-block bg-[#f0f7ed] text-[#7C9A6E] border border-[#A8C69F] px-3 py-1 rounded-full text-xs font-chinese mb-3">服務項目・幼兒專責醫師</span>
- <h1 class="text-2xl md:text-3xl font-bold text-[#7C9A6E] font-chinese leading-snug mb-3">台南幼兒專責醫師（未滿 3 歲健康管理）｜立欣診所・北區育德路</h1>
- <p class="text-xs text-gray-400 font-chinese">由<a href="/team/dr-tsai.html" class="text-[#7C9A6E] underline hover:no-underline">蔡宗儒院長</a>審閱・更新：<time datetime="2026-09-25">2026年9月</time></p>
+ <span class="inline-block bg-[#f0f7ed] text-[#5E7A52] border border-[#A8C69F] px-3 py-1 rounded-full text-xs font-chinese mb-3">服務項目・幼兒專責醫師</span>
+ <h1 class="text-2xl md:text-3xl font-bold text-[#5E7A52] font-chinese leading-snug mb-3">台南幼兒專責醫師（未滿 3 歲健康管理）｜立欣診所・北區育德路</h1>
+ <p class="text-xs text-gray-500 font-chinese">由<a href="/team/dr-tsai.html" class="text-[#5E7A52] underline hover:no-underline">蔡宗儒院長</a>審閱・更新：<time datetime="2026-09-25">2026年9月</time></p>
  </header>
 
  <p class="text-gray-700 font-chinese text-sm md:text-base leading-relaxed mb-6">健兒門診、疫苗、塗氟的時間總是記不住？未滿 3 歲的孩子可以指定一位固定醫師，時間到了會主動提醒。</p>
@@ -347,10 +349,10 @@ body{padding-bottom:76px}
  <source type="image/webp" srcset="/images/child-designated-physician-infographic-768.webp 768w, /images/child-designated-physician-infographic.webp 1254w" sizes="(max-width: 767px) 82vw, 700px">
  <img src="/images/child-designated-physician-infographic.jpg" width="1254" height="1254" fetchpriority="high" decoding="async" alt="立欣診所幼兒專責醫師懶人包：未滿 3 歲寶寶適用，以預防保健與發展追蹤為核心，幫助家長掌握孩子的健康成長。三大項目——①預防保健追蹤：疫苗時程、大便卡、牙齒塗氟轉介；②發展篩檢：動作、語言、認知，需要時協助早期轉介；③育兒衛教：健康照護、成長諮詢，提供家長安心指引。常見迷思：幼兒專責醫師不是 24 小時線上待命，高燒不退或突發急症請至門診或急診當面評估。平時預防交給專責醫師，急性症狀交給門診或急診。立欣診所小鹿醫師團隊，電話 06-2516086，LINE @lhpedclinic。" class="w-full max-w-2xl mx-auto rounded-2xl shadow-md">
  </picture>
- <figcaption class="text-xs text-gray-400 text-center mt-2 font-chinese">圖｜立欣診所幼兒專責醫師懶人包（三大服務項目、常見迷思與就醫分工）。圖中發展篩檢列的「動作、語言、認知」為簡要說法，公費兒童發展篩檢的完整四大面向為粗大動作、精細動作、語言認知與社會發展，詳見<a href="/services/child-development-screening.html" class="text-[#7C9A6E] hover:underline">兒童發展篩檢門診</a>。牙齒塗氟由牙醫師執行，專責醫師負責時程提醒與轉介。本圖為一般衛教與服務資訊，制度的適用對象、服務內容與作業方式依衛生福利部公告為準。</figcaption>
+ <figcaption class="text-xs text-gray-500 text-center mt-2 font-chinese">圖｜立欣診所幼兒專責醫師懶人包（三大服務項目、常見迷思與就醫分工）。圖中發展篩檢列的「動作、語言、認知」為簡要說法，公費兒童發展篩檢的完整四大面向為粗大動作、精細動作、語言認知與社會發展，詳見<a href="/services/child-development-screening.html" class="text-[#5E7A52] hover:underline">兒童發展篩檢門診</a>。牙齒塗氟由牙醫師執行，專責醫師負責時程提醒與轉介。本圖為一般衛教與服務資訊，制度的適用對象、服務內容與作業方式依衛生福利部公告為準。</figcaption>
  </figure>
  <div class="bg-[#f8faf7] border-l-4 border-[#7C9A6E] rounded-r-xl p-5 mb-8">
- <p class="font-bold text-[#7C9A6E] font-chinese mb-2">⚡ 服務速覽</p>
+ <p class="font-bold text-[#5E7A52] font-chinese mb-2">⚡ 服務速覽</p>
  <p class="speakable-summary text-gray-700 font-chinese text-sm md:text-base leading-relaxed">立欣診所參與衛生福利部「<strong>幼兒專責醫師制度</strong>」。<strong>未滿 3 歲</strong>的孩子可以指定一位固定的醫師，由這位醫師持續追蹤兒童預防保健、疫苗與牙齒塗氟的時程，在該做的時間點主動提醒，需要時協助轉介。<strong>蔡宗儒院長與李佳玲醫師都是本院的幼兒專責醫師</strong>，兩位皆可指定；帶著<strong>兒童健康手冊與健保卡</strong>來門診、填一份同意書就完成加入，制度本身不另外收費。加入之後孩子要去哪裡看病不受限制。台南市北區育德路 467 號，電話 06-2516086。</p>
  </div>
 
@@ -360,7 +362,7 @@ body{padding-bottom:76px}
  <h2 class="text-lg md:text-xl font-bold text-gray-800 mb-2 font-chinese">幼兒專責醫師是什麼？</h2>
  <p class="mb-2">幼兒專責醫師制度是衛生福利部推動的幼兒健康管理制度：未滿 3 歲的孩子，由家長指定一位固定的醫師，用<strong>個案管理</strong>的方式持續追蹤這個孩子的健康狀況。</p>
  <p class="mb-2">它要解決的問題很具體。0 到 3 歲該做的事情不少——各階段的兒童預防保健、一劑接一劑的疫苗、牙齒塗氟、發展有沒有跟上，而且分散在不同的月齡。這些時程家長不容易全部記住；孩子今天在這裡看、下次在那裡看，前面的紀錄也未必接得上。有一位醫師從頭跟到尾，漏掉的機會就小很多。</p>
- <p>加入之後，孩子原本的就醫方式不用改變。它多出來的是提醒與追蹤，不會取代平常的門診。制度內容以<a href="https://docforkids.mohw.gov.tw/" target="_blank" rel="noopener" class="text-[#7C9A6E] hover:underline">衛生福利部「幼兒專責醫師制度」</a>公告為準。</p>
+ <p>加入之後，孩子原本的就醫方式不用改變。它多出來的是提醒與追蹤，不會取代平常的門診。制度內容以<a href="https://docforkids.mohw.gov.tw/" target="_blank" rel="noopener" class="text-[#5E7A52] hover:underline">衛生福利部「幼兒專責醫師制度」</a>公告為準。</p>
  </div>
 
  <div>
@@ -369,7 +371,7 @@ body{padding-bottom:76px}
  <p class="mb-1">・<strong>照護諮詢</strong>：餵食、睡眠、生長、發展、常見感染這些日常照顧上的疑問，都可以在門診問。</p>
  <p class="mb-1">・<strong>持續追蹤</strong>：健檢結果、疫苗紀錄、發展狀況集中在同一位醫師手上，前後看得到變化。</p>
  <p class="mb-2">・<strong>需要時協助轉介</strong>：有特殊醫療需求時協助轉介合適的醫療院所；制度也納入必要時的訪視安排，實際是否安排依個案狀況與醫師評估。</p>
- <p>疫苗的部分，實際可接種的項目與時程<strong>依疫苗仿單並經醫師評估</strong>，公費資格依疾病管制署公告；自費疫苗請先來電確認當日現貨；發燒或急性感染期間，醫師會評估是否延後接種。完整說明見<a href="/services/vaccination.html" class="text-[#7C9A6E] hover:underline">疫苗接種服務頁</a>。</p>
+ <p>疫苗的部分，實際可接種的項目與時程<strong>依疫苗仿單並經醫師評估</strong>，公費資格依疾病管制署公告；自費疫苗請先來電確認當日現貨；發燒或急性感染期間，醫師會評估是否延後接種。完整說明見<a href="/services/vaccination.html" class="text-[#5E7A52] hover:underline">疫苗接種服務頁</a>。</p>
  </div>
 
  <div>
@@ -393,10 +395,10 @@ body{padding-bottom:76px}
  <source type="image/webp" srcset="/images/child-preventive-care-schedule-infographic-768.webp 768w, /images/child-preventive-care-schedule-infographic.webp 1254w" sizes="(max-width: 767px) 82vw, 700px">
  <img src="/images/child-preventive-care-schedule-infographic.jpg" width="1254" height="1254" loading="lazy" decoding="async" alt="立欣診所兒童預防保健 9 次時程一次看：115 年 7 月 1 日起，未滿 7 歲補助 7+2 次。九次時程依序為第 1 次 2 週至 2 個月、第 2 次 2 至 4 個月、第 3 次 4 至 6 個月、第 4 次 6 至 12 個月、第 5 次 12 至 18 個月、第 6 次 1 歲 6 個月至 2 歲、第 7 次 2 至 3 歲、第 8 次 3 至 5 歲、第 9 次 5 至未滿 7 歲。每次一起關心生長評估、身體檢查與發展評估，並由醫師一對一提供家長衛教。就診記得帶健保卡與兒童健康手冊。實際補助次數、時程與資格依國民健康署公告。" class="w-full max-w-2xl mx-auto rounded-2xl shadow-md">
  </picture>
- <figcaption class="text-xs text-gray-400 text-center mt-2 font-chinese">圖｜兒童預防保健 9 次時程一次看（115 年 7 月 1 日起）｜立欣診所．資料來源：<a href="https://www.hpa.gov.tw/Pages/List.aspx?nodeid=1595" target="_blank" rel="noopener" class="text-[#7C9A6E] hover:underline">衛生福利部國民健康署〈兒童預防保健〉</a>。實際補助次數、時程與適用資格以國民健康署公告為準。</figcaption>
+ <figcaption class="text-xs text-gray-500 text-center mt-2 font-chinese">圖｜兒童預防保健 9 次時程一次看（115 年 7 月 1 日起）｜立欣診所．資料來源：<a href="https://www.hpa.gov.tw/Pages/List.aspx?nodeid=1595" target="_blank" rel="noopener" class="text-[#5E7A52] hover:underline">衛生福利部國民健康署〈兒童預防保健〉</a>。實際補助次數、時程與適用資格以國民健康署公告為準。</figcaption>
  </figure>
  <p class="mt-3 mb-2">檢查項目包含生長評估（身高、體重、頭圍）、身體檢查（聽力、眼睛、口腔）與發展評估（粗動作、精細動作、語言表達），並由醫師一對一提供家長衛教指導。4 至 12 個月這段的重點是生長發育的連續監測、營養與副食品指導、事故傷害預防；3 歲至未滿 7 歲的重點是身高體重 BMI 監測、健康檢查與問診、口腔與視力保健。</p>
- <p>來做的時候請攜帶<strong>健保卡與兒童健康手冊</strong>。實際補助次數、時程與適用資格依<a href="https://www.hpa.gov.tw/Pages/List.aspx?nodeid=1595" target="_blank" rel="noopener" class="text-[#7C9A6E] hover:underline">國民健康署公告</a>為準。</p>
+ <p>來做的時候請攜帶<strong>健保卡與兒童健康手冊</strong>。實際補助次數、時程與適用資格依<a href="https://www.hpa.gov.tw/Pages/List.aspx?nodeid=1595" target="_blank" rel="noopener" class="text-[#5E7A52] hover:underline">國民健康署公告</a>為準。</p>
  </div>
 
  <div>
@@ -415,8 +417,8 @@ body{padding-bottom:76px}
  <div>
  <h2 class="text-lg md:text-xl font-bold text-gray-800 mb-2 font-chinese">在立欣診所加入的話</h2>
  <p class="mb-2">本院<strong>蔡宗儒院長與李佳玲醫師都是幼兒專責醫師</strong>，家長可以指定其中一位。加入不必另外掛一次號：帶著孩子的兒童健康手冊與健保卡，看診時跟醫師或櫃檯說一聲，填完同意書就完成了。</p>
- <p class="mb-2">加入之後，孩子的<a href="/services/child-development-screening.html" class="text-[#7C9A6E] hover:underline">兒童發展篩檢</a>、預防保健與疫苗可以盡量安排在同一次就診做完，少跑幾趟。門診時間也可以來電 <a href="tel:062516086" class="text-[#7C9A6E] hover:underline">06-2516086</a> 由櫃檯先幫你確認要帶的東西。</p>
- <p>本院平日有上午、下午、夜診三個時段，<a href="/services/weekend-pediatrics.html" class="text-[#7C9A6E] hover:underline">週六與週日也有門診</a>。這件事對這個年紀的孩子特別實際——不舒服的時間不會挑上班日。</p>
+ <p class="mb-2">加入之後，孩子的<a href="/services/child-development-screening.html" class="text-[#5E7A52] hover:underline">兒童發展篩檢</a>、預防保健與疫苗可以盡量安排在同一次就診做完，少跑幾趟。門診時間也可以來電 <a href="tel:062516086" class="text-[#5E7A52] hover:underline">06-2516086</a> 由櫃檯先幫你確認要帶的東西。</p>
+ <p>本院平日有上午、下午、夜診三個時段，<a href="/services/weekend-pediatrics.html" class="text-[#5E7A52] hover:underline">週六與週日也有門診</a>。這件事對這個年紀的孩子特別實際——不舒服的時間不會挑上班日。</p>
  </div>
 
  <div>
@@ -492,42 +494,42 @@ body{padding-bottom:76px}
 
  <div>
  <h2 class="text-lg md:text-xl font-bold text-gray-800 mb-2 font-chinese">台南北區幼兒專責醫師門診資訊</h2>
- <p>立欣診所位於<strong>台南市北區育德路 467 號</strong>，鄰近成大醫院、台南公園與長榮中學，為健保特約之小兒科與家庭醫學診所，參與衛生福利部「幼兒專責醫師制度」，蔡宗儒院長與李佳玲醫師皆為本院幼兒專責醫師。門診預約請至<a href="https://lhpedclinic.booknow.com.tw/" target="_blank" rel="noopener" class="text-[#7C9A6E] hover:underline">網路預約系統</a>，或門診時間來電 06-2516086；完整預約規則見<a href="/visit-guide.html#booking-rules" class="text-[#7C9A6E] hover:underline">就診指南</a>。</p>
+ <p>立欣診所位於<strong>台南市北區育德路 467 號</strong>，鄰近成大醫院、台南公園與長榮中學，為健保特約之小兒科與家庭醫學診所，參與衛生福利部「幼兒專責醫師制度」，蔡宗儒院長與李佳玲醫師皆為本院幼兒專責醫師。門診預約請至<a href="https://lhpedclinic.booknow.com.tw/" target="_blank" rel="noopener" class="text-[#5E7A52] hover:underline">網路預約系統</a>，或門診時間來電 06-2516086；完整預約規則見<a href="/visit-guide.html#booking-rules" class="text-[#5E7A52] hover:underline">就診指南</a>。</p>
  </div>
  </div>
 
  <div class="mt-10 bg-gradient-to-r from-[#7C9A6E] to-[#A8C69F] rounded-2xl p-6 text-center text-white">
  <p class="font-chinese mb-4">想幫未滿 3 歲的孩子指定專責醫師？門診填一份同意書就可以</p>
  <div class="flex flex-col sm:flex-row gap-3 justify-center">
- <a href="https://lhpedclinic.booknow.com.tw/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-white text-[#7C9A6E] px-6 py-3 rounded-full font-chinese font-bold hover:-translate-y-0.5 transition">📅 前往網路預約</a>
- <a href="tel:062516086" class="inline-flex items-center justify-center gap-2 bg-white text-[#7C9A6E] px-6 py-3 rounded-full font-chinese font-bold hover:-translate-y-0.5 transition">📞 06-2516086</a>
+ <a href="https://lhpedclinic.booknow.com.tw/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-white text-[#5E7A52] px-6 py-3 rounded-full font-chinese font-bold hover:-translate-y-0.5 transition">📅 前往網路預約</a>
+ <a href="tel:062516086" class="inline-flex items-center justify-center gap-2 bg-white text-[#5E7A52] px-6 py-3 rounded-full font-chinese font-bold hover:-translate-y-0.5 transition">📞 06-2516086</a>
  </div>
  </div>
 
- <p class="text-xs text-gray-400 font-chinese text-center mt-6 leading-relaxed">本頁由立欣診所蔡宗儒院長審閱，僅供一般衛教與服務說明參考，不構成醫療診斷建議。幼兒專責醫師制度的適用對象、服務內容、加入與更換方式依衛生福利部公告為準；疫苗接種項目與時程依疫苗仿單並經醫師評估。參考來源：衛生福利部「幼兒專責醫師制度」。醫療廣告警語：醫療機構廣告，詳情請洽診所。</p>
+ <p class="text-xs text-gray-500 font-chinese text-center mt-6 leading-relaxed">本頁由立欣診所蔡宗儒院長審閱，僅供一般衛教與服務說明參考，不構成醫療診斷建議。幼兒專責醫師制度的適用對象、服務內容、加入與更換方式依衛生福利部公告為準；疫苗接種項目與時程依疫苗仿單並經醫師評估。參考來源：衛生福利部「幼兒專責醫師制度」。醫療廣告警語：醫療機構廣告，詳情請洽診所。</p>
 
  <div class="mt-10 pt-6 border-t border-gray-100">
   <h2 class="text-base font-bold text-gray-700 font-chinese mb-4">📚 幼兒健康管理相關服務與資訊</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.75rem;">
-   <a href="/services/child-development-screening.html" class="block bg-[#f0f7ed] rounded-xl border border-[#A8C69F] hover:border-[#7C9A6E] hover:shadow-sm transition p-4"><span class="text-xs text-[#7C9A6E] font-chinese">服務項目</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">兒童發展篩檢門診：未滿 7 歲 6 次公費篩檢與轉介流程</p></a>
-   <a href="/services/vaccination.html" class="block bg-[#f0f7ed] rounded-xl border border-[#A8C69F] hover:border-[#7C9A6E] hover:shadow-sm transition p-4"><span class="text-xs text-[#7C9A6E] font-chinese">服務項目</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">疫苗接種：公費與自費疫苗、接種時程與現貨查詢</p></a>
-   <a href="/health/preventive-care-vs-development-screening.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#7C9A6E] font-chinese">延伸閱讀</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">兒童預防保健和兒童發展篩檢差在哪？黃卡綠卡怎麼用</p></a>
-   <a href="/services/newborn-care.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#7C9A6E] font-chinese">服務項目</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">新生兒照護門診：黃疸追蹤、餵食與生長發展評估</p></a>
-   <a href="/growth.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#7C9A6E] font-chinese">🔧 互動工具</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">兒童生長曲線評估：線上計算百分位（支援早產兒矯正年齡）</p></a>
-   <a href="/team/dr-tsai.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#7C9A6E] font-chinese">醫療團隊</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">蔡宗儒院長：學經歷、專長與衛教文章</p></a>
-   <a href="/team/dr-lee.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#7C9A6E] font-chinese">醫療團隊</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">李佳玲醫師：學經歷、新生兒照護專長與衛教文章</p></a>
+   <a href="/services/child-development-screening.html" class="block bg-[#f0f7ed] rounded-xl border border-[#A8C69F] hover:border-[#7C9A6E] hover:shadow-sm transition p-4"><span class="text-xs text-[#5E7A52] font-chinese">服務項目</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">兒童發展篩檢門診：未滿 7 歲 6 次公費篩檢與轉介流程</p></a>
+   <a href="/services/vaccination.html" class="block bg-[#f0f7ed] rounded-xl border border-[#A8C69F] hover:border-[#7C9A6E] hover:shadow-sm transition p-4"><span class="text-xs text-[#5E7A52] font-chinese">服務項目</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">疫苗接種：公費與自費疫苗、接種時程與現貨查詢</p></a>
+   <a href="/health/preventive-care-vs-development-screening.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#5E7A52] font-chinese">延伸閱讀</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">兒童預防保健和兒童發展篩檢差在哪？黃卡綠卡怎麼用</p></a>
+   <a href="/services/newborn-care.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#5E7A52] font-chinese">服務項目</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">新生兒照護門診：黃疸追蹤、餵食與生長發展評估</p></a>
+   <a href="/growth.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#5E7A52] font-chinese">🔧 互動工具</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">兒童生長曲線評估：線上計算百分位（支援早產兒矯正年齡）</p></a>
+   <a href="/team/dr-tsai.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#5E7A52] font-chinese">醫療團隊</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">蔡宗儒院長：學經歷、專長與衛教文章</p></a>
+   <a href="/team/dr-lee.html" class="block bg-[#f8faf7] rounded-xl border border-gray-100 hover:border-[#A8C69F] hover:shadow-sm transition p-4"><span class="text-xs text-[#5E7A52] font-chinese">醫療團隊</span><p class="text-sm font-bold text-gray-800 font-chinese mt-1 leading-snug">李佳玲醫師：學經歷、新生兒照護專長與衛教文章</p></a>
   </div>
  </div>
 
  <div class="text-center mt-6">
- <a href="/#services" class="text-sm font-chinese text-[#7C9A6E] hover:underline">← 返回服務項目</a>
+ <a href="/#services" class="text-sm font-chinese text-[#5E7A52] hover:underline">← 返回服務項目</a>
  </div>
 
 </article>
 </main>
 
 <footer class="bg-white border-t border-gray-100 py-6 mt-8">
- <p class="text-center text-xs text-gray-400 font-chinese">© 立欣診所 LiHsin Clinic｜台南市北區育德路467號｜06-2516086｜<a href="/privacy.html" style="color:inherit;text-decoration:underline;">隱私權政策</a></p>
+ <p class="text-center text-xs text-gray-500 font-chinese">© 立欣診所 LiHsin Clinic｜台南市北區育德路467號｜06-2516086｜<a href="/privacy.html" style="color:inherit;text-decoration:underline;">隱私權政策</a></p>
 </footer>
 
 <!-- 右下角浮動按鈕 -->
@@ -586,6 +588,5 @@ body{padding-bottom:76px}
  <span>LINE 預約</span>
  </a>
  </div>
- <script src="/notices/notice-banner.js" defer></script>
 </body>
 </html>
