@@ -15,7 +15,7 @@ const SAFE_LINK = /^(https:\/\/(lhpedclinic\.com\.tw|lhpedclinic\.booknow\.com\.
 const URL_IN_TEXT = /(https:\/\/[^\s）)」，。；、]+)/g;
 
 const CSS = `
-:host{all:initial;font-family:'Noto Sans TC',system-ui,-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;color:#2f3f29;font-size:15px;line-height:1.7;
+:host{all:initial;font-family:'PingFang TC','Microsoft JhengHei','Noto Sans TC',system-ui,-apple-system,sans-serif;color:#2f3f29;font-size:15px;line-height:1.7;
   --green:#5f7a52;--green-d:#3f5136;--green-l:#f0f7ed;--line:#dcead2;--cream:#fffdf8}
 *{box-sizing:border-box}
 button,input,a{font:inherit}
