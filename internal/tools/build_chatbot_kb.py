@@ -167,7 +167,7 @@ def build(best, n_nodes, n_dup):
     return '\n'.join(stats), '\n'.join(qa_lines).strip('\n')
 
 
-NOTICE_SECTIONS = (('clinic-notice', '門診異動'), ('flu-vaccine-notice', '流感疫苗'))
+NOTICE_SECTIONS = (('clinic-notice', '門診異動'), ('flu-vaccine-notice', '疫苗資訊'))
 
 
 def notices_table():
