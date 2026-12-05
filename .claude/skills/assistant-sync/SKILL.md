@@ -1,6 +1,6 @@
 ---
 name: assistant-sync
-description: 立欣診所「官網線上小幫手＋LINE 線上小幫手」同步更新的標準流程。凡院長說「依目前網頁內容更新到最新版」「小幫手同步」「LINE 小幫手更新」「重新打包 LINE」、交付新的自費價目或要小幫手回答某類問題、或改動 clinic-assistant/search.js、internal/AI客服_自費價目.json、internal/line-helpdesk/ 任一檔——一律先載入本 Skill。也適用於審查別人交來的 LINE 程式包新版本。
+description: 立欣診所「官網線上小幫手＋LINE 線上小幫手」同步更新的標準流程。凡院長說「整合更新」（＝LINE、iOS App、線上預約系統三系統同步更新到最新版、稍後部署，院長 2026-12-05 裁示）、「依目前網頁內容更新到最新版」「小幫手同步」「LINE 小幫手更新」「重新打包 LINE」、交付新的自費價目或要小幫手回答某類問題、或改動 clinic-assistant/search.js、internal/AI客服_自費價目.json、internal/line-helpdesk/ 任一檔——一律先載入本 Skill。也適用於審查別人交來的 LINE 程式包新版本。
 ---
 
 # 官網＋LINE 小幫手同步
@@ -64,6 +64,8 @@ internal/line-helpdesk/aliases.json、prices_line.json ── build_faq.py ─�
 逐檔 diff 對照 `internal/line-helpdesk/`；覆蓋進 repo 後跑 `sync_assistants.py --check`（外部版本常因手上沒有官網檔而略過比對測試）；特別看：緊急判斷有沒有被放寬、分流順序是否仍與 search.js 一致（SOON 先於前置規則）、有沒有用 Q 編號、有沒有新文字未經核可。採用後覆蓋進 `internal/line-helpdesk/` 並登錄 00。
 
 ## 跨系統對照表（官網 ↔ LINE ↔ iOS App ↔ 預約系統）
+
+**院長說「整合更新」**（2026-12-05 裁示）＝三系統一起更新到最新版、**不部署**：①兩 repo 同步最新 `main` ②`check_channels.py --booking-tests`（起測試用 PostgreSQL）＋`booking-system` `npm audit` ③落後就補：LINE 題庫自上次打包後有變 → 升版打包交 zip（沒變就說明現有版本即最新）；App 內附資料落後 → 重產開 PR、iOS build 綠燈後合併；App 預約切換分支 `claude/charming-knuth-66v6lv` 併 `main`；預約系統套件通報 → 非破壞性修補並跑 Vitest／`tsc`／`next build` ④記 `00`／`01`。官網可見文字照舊需院長核可，不在此指令範圍內。
 
 官網是唯一事實來源。**交付前跑 `python3 internal/tools/check_channels.py`**（只檢查、不寫檔；App repo 預設找 `../lihsin-app`，沒 clone 就略過並在交付說明寫明；`--booking-tests` 加跑預約系統 Vitest）。哪一項 ✗ 就照下表處理：
 

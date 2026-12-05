@@ -17,6 +17,7 @@
 - **交付時列出本批新增或更新頁面的網址**：PR 階段給 Deploy Preview 網址，合併後給正式站完整網址（`https://lhpedclinic.com.tw/...`），可點即開，方便院長直接確認（院長 2026-12-03 裁示）。
 - **網頁有改的批次，merge 後直接送 IndexNow，不必再問**：範圍限本批動到的頁面（`submit_indexnow.py --only <URL...>`，先 `--dry` 核對），確認正式站已部署再送，結果寫進交付說明與 00 紀錄（院長 2026-12-03 裁示）。
 - 官網改動會連動 LINE、iOS App（`lubitsai/lihsin-app`）、預約系統的批次，另跑 `python3 internal/tools/check_channels.py`；哪一項不同步該跑什麼，見 `assistant-sync` skill〈跨系統對照表〉。
+- **院長說「整合更新」＝三系統同步更新到最新版、稍後部署**（院長 2026-12-05 裁示）：LINE 官方帳號與 AI 客服、iOS App、線上預約系統一起對齊現行官網——跑 `check_channels.py --booking-tests`＋`booking-system` 的 `npm audit`，落後的補上（LINE 題庫有變就升版打包、App 內附資料與預約切換分支併 `main`、預約系統套件修補），**不部署**；流程見 `assistant-sync` skill〈跨系統對照表〉。
 - **不是每批都該開 PR**（院長 2026-09-06 裁示）：**三條判準有任一成立才開 PR**——①影響患者體驗（可見文字／版面／CTA／公告／圖片）②影響搜尋收錄（schema／meta／`sitemap.xml`／`llms` 雙檔／`_redirects`／canonical）③影響轉換率（預約入口／GA4 事件／追蹤腳本）。**三條都不成立就直接 commit 進 `main`、不開 PR**（PR 會產生 Netlify Deploy Preview，對正式站零影響的變更不值得那次 build）。典型不開 PR：`internal/**`、`.claude/skills/**`、`internal/tools/*.py`、`.github/workflows/*.yml`。⚠️ **不開 PR ≠ 不進 main**——`00`／`01` 是跨 session 的單一事實來源，延後進 main 的代價是下一棒讀到過期文件。詳見 `00` §8-7。
 
 ## 這個 repo 的三個陷阱

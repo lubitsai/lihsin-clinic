@@ -16,6 +16,7 @@
 - 改 `00`／`01` 前先備份至 **`internal/archive/`**（院長 2026-09-01 裁示的唯一備份目錄；repo 根 `archive/` 只讀不寫），合規規則與待決狀態需院長核可（`00` §8）。
 - 任何批次交付前跑 `python3 internal/tools/validate_site.py --root . --stage deploy`，**ERROR 清零才 push**，WARN 逐條判讀寫進交付說明。
 - **不是每批都該開 PR**（院長 2026-09-06 裁示）：**三條判準有任一成立才開 PR**——①影響患者體驗（可見文字／版面／CTA／公告／圖片）②影響搜尋收錄（schema／meta／`sitemap.xml`／`llms` 雙檔／`_redirects`／canonical）③影響轉換率（預約入口／GA4 事件／追蹤腳本）。**三條都不成立就直接 commit 進 `main`、不開 PR**（PR 會產生 Netlify Deploy Preview，對正式站零影響的變更不值得那次 build）。典型不開 PR：`internal/**`、`.claude/skills/**`、`internal/tools/*.py`、`.github/workflows/*.yml`。⚠️ **不開 PR ≠ 不進 main**——`00`／`01` 是跨 session 的單一事實來源，延後進 main 的代價是下一棒讀到過期文件。詳見 `00` §8-7。
+- **院長說「整合更新」＝LINE 官方帳號與 AI 客服、iOS App、線上預約系統三系統同步更新到最新版、稍後部署**（院長 2026-12-05 裁示）：跑 `python3 internal/tools/check_channels.py --booking-tests` 與 `booking-system` 的 `npm audit`，落後的補上、不部署；步驟見 `.claude/skills/assistant-sync/SKILL.md`〈跨系統對照表〉。
 
 ## 這個 repo 的兩個陷阱
 
