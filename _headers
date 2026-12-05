@@ -36,3 +36,7 @@
 # 學員專區 youtube-nocookie iframe 與 blob: 音檔／結業卡圖。草案與來源依據見
 # repo 根目錄 /_headers_proposed.txt（已由 _redirects 第 5 節攔成 404、不對外）。
 # 新增任何第三方 script／iframe／API 都要同步改兩檔，否則上線後會被靜默擋掉。
+
+# ── security.txt（2026-12-05，RFC 9116）：確保純文字 ──
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8

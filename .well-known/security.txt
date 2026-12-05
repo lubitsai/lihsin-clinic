@@ -1,0 +1,7 @@
+# 立欣診所官網 安全性問題回報（RFC 9116）
+# 發現本網站的安全性漏洞，請寄信告知，我們會盡快處理。
+Contact: mailto:lhpedclinic@gmail.com
+Expires: 2027-12-04T00:00:00.000Z
+Preferred-Languages: zh-TW, en
+Canonical: https://lhpedclinic.com.tw/.well-known/security.txt
+Policy: https://lhpedclinic.com.tw/privacy.html
