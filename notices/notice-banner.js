@@ -26,7 +26,7 @@
   }
   var BOX = 'display:block;border:2px solid #E8A23A;background:#FFF8EC;color:#5B4A2E;' +
     'border-radius:1rem;padding:.75rem 1rem;line-height:1.7;font-size:.95rem;text-decoration:none;';
-  var LINK = 'color:#5E7A52;font-weight:700;text-decoration:underline;white-space:nowrap;';
+  var LINK = 'color:#587449;font-weight:700;text-decoration:underline;white-space:nowrap;';
 
   function render(items) {
     var slots = document.querySelectorAll('[data-notice-slot]');

@@ -16,7 +16,7 @@ const URL_IN_TEXT = /(https:\/\/[^\s）)」，。；、]+)/g;
 
 const CSS = `
 :host{all:initial;font-family:'PingFang TC','Microsoft JhengHei','Noto Sans TC',system-ui,-apple-system,sans-serif;color:#2f3f29;font-size:15px;line-height:1.7;
-  --green:#5f7a52;--green-d:#3f5136;--green-l:#f0f7ed;--line:#dcead2;--cream:#fffdf8}
+  --green:#587449;--green-d:#3f5136;--green-l:#f0f7ed;--line:#dcead2;--cream:#fffdf8}
 *{box-sizing:border-box}
 button,input,a{font:inherit}
 button{cursor:pointer}
