@@ -494,6 +494,7 @@ jobs:
           check /health/eczema-relapse.html 200
           check /health/dyshidrotic-eczema.html 200
           check /health/microcytic-anemia.html 200
+          check /health/yellow-mucus-antibiotics.html 200
           check /images/dyshidrotic-eczema-infographic.jpg 200
           check /images/eczema-relapse-infographic.jpg 200
           check /health/gastroenteritis-milk.html 200
@@ -1438,6 +1439,9 @@ jobs:
           # 2026-12-06：衛教文「小球性貧血」新頁的速覽句（純中文；防呆 17：改寫時同批改本檢查）
           ma1=$(curl -s --max-time 20 "$BASE/health/microcytic-anemia.html" | grep -c '紅血球天生比較小，吃鐵劑也不會變大' || true)
           if [ "$ma1" -ge 1 ]; then echo "OK    小球性貧血衛教文已上線"; else echo "FAIL  /health/microcytic-anemia.html 未見『紅血球天生比較小，吃鐵劑也不會變大』——12-06 新頁內文疑未上線或已回退"; fail=1; fi
+          # 2026-12-06：迷思大破解 #10 新頁哨兵（純中文、全站僅該頁命中；防呆 17：改寫時同批改本檢查）
+          ym1=$(curl -s --max-time 20 "$BASE/health/yellow-mucus-antibiotics.html" | grep -c '指引允許醫師和家長討論後，再觀察 3 天' || true)
+          if [ "$ym1" -ge 1 ]; then echo "OK    黃鼻涕抗生素迷思文已上線"; else echo "FAIL  /health/yellow-mucus-antibiotics.html 未見『指引允許醫師和家長討論後，再觀察 3 天』——12-06 新頁內文疑未上線或已回退"; fail=1; fi
           # 2026-11-29：迷思大破解 #9 新頁哨兵（純中文、全站僅該頁命中；防呆 17：改寫時同批改本檢查）
           gm1=$(curl -s --max-time 20 "$BASE/health/gastroenteritis-milk.html" | grep -c '比較好的做法是換一種好消化的奶' || true)
           if [ "$gm1" -ge 1 ]; then echo "OK    迷思大破解 #9 已上線"; else echo "FAIL  /health/gastroenteritis-milk.html 未見『比較好的做法是換一種好消化的奶』——11-29 新頁內文疑未上線或已回退"; fail=1; fi
