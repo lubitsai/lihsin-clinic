@@ -2,9 +2,9 @@
  "meta": {
   "source": {
    "kb": "AI客服知識庫_立欣診所_正本_20260924.md",
-   "kb_sha256": "c4189e73db4ff0a4b5cd60191a5e8ce2d4ac466676b32402ecb7b58375ca0081"
+   "kb_sha256": "59c0d9bc7fb5c555da990d2f09ec5f19ab4769891cce686ba71290a47bedb650"
   },
-  "knowledge_sha256": "f8afd553ad3c1805beb49ff0e46eba5e9b7ed94066fab6cbc636fc6078a7c1b8",
+  "knowledge_sha256": "d3b2de4ec6f276b84dfb55e4d43704820b84b06cf23c5d950faa1853a47b4e9e",
   "reviewed_at": "2026-09-24",
   "site": "https://lhpedclinic.com.tw",
   "counts": {
@@ -14367,8 +14367,8 @@
    "questions": [
     "立欣診所可以驗血紅素電泳嗎？"
    ],
-   "answer": "可以，屬自費檢查，由醫師評估後抽血送驗。費用與報告時間請來電 06-2516086 或在此聊天室輸入「專人服務」詢問。",
-   "kb_answer": "可以，屬自費檢查，由醫師評估後抽血送驗。費用與報告時間請來電 06-2516086 或 LINE @lhpedclinic 詢問。",
+   "answer": "可以，屬自費檢查，沒有年齡限制，也可以一起自費加驗鐵蛋白。由醫師評估後抽血送驗，合作檢驗所固定每週六做電泳，報告時間依抽血日而定。費用請來電 06-2516086 或在此聊天室輸入「專人服務」詢問。",
+   "kb_answer": "可以，屬自費檢查，沒有年齡限制，也可以一起自費加驗鐵蛋白。由醫師評估後抽血送驗，合作檢驗所固定每週六做電泳，報告時間依抽血日而定。費用請來電 06-2516086 或 LINE @lhpedclinic 詢問。",
    "page": "小球性貧血是缺鐵還是地中海型貧血？MCV 偏低先別急著補鐵",
    "source_url": "https://lhpedclinic.com.tw/health/microcytic-anemia.html",
    "core": false,
