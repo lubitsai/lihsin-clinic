@@ -79,17 +79,24 @@ jobs:
           # 院長裁示改做實體列表頁後,判準跟著改,**不是把哨兵刪掉**。
           # 成對原則(防呆 17)三件一起驗,少任何一件都會有假性通過的路徑:
           #   ① 帶斜線 = 200(實體檔在;檔案被刪或改名 → 掉回 404/301 會抓到)
-          #   ② 無斜線 = 301(§7 四行還在;規則被刪 → 變 200 或 404 會抓到)
+          #   ② 無斜線 = 200 且 canonical 指向帶斜線版(2026-12-07t 改,見下)
           #   ③ 兩種形式跟隨轉址後都 = 200(真的自我循環的話 curl 失敗 → FAIL)
-          echo "=== 內容目錄列表頁(帶斜線應 200、無斜線應 301)==="
+          echo "=== 內容目錄列表頁(帶斜線應 200、無斜線應 200＋canonical 指向帶斜線版)==="
           check /health/    200
           check /news/      200
           check /services/  200
           check /team/      200
-          check /health     301
-          check /news       301
-          check /services   301
-          check /team       301
+          # 2026-12-07t:12-04d 院長在 Netlify 後台關閉 Pretty URLs 後,無斜線 /health 等
+          # 改由 Netlify 直接服務 health/index.html(200),_redirects §7 的非強制 301 不再觸發,
+          # 本區原本的「無斜線 = 301」自 12-04 f37931a 起每輪誤報(56 次)。⛔ 不可把 §7 改成 301! 強制:
+          # Netlify 比對規則不分尾斜線,強制會讓 /health/ 也被攔 → 自我循環。
+          # 無斜線 200 無害的前提是 canonical 指向帶斜線版(同 09-25r /services/vaccination 判準),
+          # 所以改驗 200＋canonical;若 Pretty URLs 被重新打開(回到 301),這裡會叫——那正是要提醒的事。
+          for d in health news services team; do
+            check "/$d" 200
+            cs=$(curl -s --max-time 20 "$BASE/$d" | grep -cE "rel=.?canonical[^>]*lhpedclinic\.com\.tw/$d/" || true)
+            if [ "$cs" -ge 1 ]; then echo "OK    無斜線 /$d 的 canonical 指向 /$d/"; else echo "FAIL  無斜線 /$d 未見指向 /$d/ 的 canonical——雙版本收斂前提失效"; fail=1; fi
+          done
           check_final_200() {  # $1=path 跟隨轉址後須為 200(兼作迴圈偵測)
             code=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 20 "$BASE$1")
             if [ "$code" = "200" ]; then mark="OK  "; else mark="FAIL"; fail=1; fi
