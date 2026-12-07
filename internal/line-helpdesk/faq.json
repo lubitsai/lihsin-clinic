@@ -2,9 +2,9 @@
  "meta": {
   "source": {
    "kb": "AI客服知識庫_立欣診所_正本_20260924.md",
-   "kb_sha256": "166b4b049d577d851334edafd1c6af1db2552b4ec6ec3d04086396e451014f27"
+   "kb_sha256": "046e3f7d4cd57553d6202e4676d1c11b0cae44e9fcdc0e0c1924a932a848faad"
   },
-  "knowledge_sha256": "847178544b656ebf11427af9f2f5076191bbe2697655e4f6fcdd41b24fec4686",
+  "knowledge_sha256": "bc8a4dcc586f1d3d98f4b43a402fd520c6eacc362e815ab971e92456992ce322",
   "reviewed_at": "2026-09-24",
   "site": "https://lhpedclinic.com.tw",
   "counts": {
@@ -15525,12 +15525,12 @@
   {
    "id": "Q1036",
    "kind": "faq",
-   "title": "一定要點抗生素眼藥水嗎？",
+   "title": "一定要點抗生素眼藥水或眼藥膏嗎？",
    "questions": [
-    "一定要點抗生素眼藥水嗎？"
+    "一定要點抗生素眼藥水或眼藥膏嗎？"
    ],
-   "answer": "不一定。只有分泌物很多或眼白發紅、懷疑感染時，醫師才會開。眼藥水不會打通鼻淚管，按摩要繼續做。",
-   "kb_answer": "不一定。只有分泌物很多或眼白發紅、懷疑感染時，醫師才會開。眼藥水不會打通鼻淚管，按摩要繼續做。",
+   "answer": "不一定。只有分泌物很多或眼白發紅、懷疑感染時，醫師才會開。眼藥水和眼藥膏都不會打通鼻淚管，按摩要繼續做。",
+   "kb_answer": "不一定。只有分泌物很多或眼白發紅、懷疑感染時，醫師才會開。眼藥水和眼藥膏都不會打通鼻淚管，按摩要繼續做。",
    "page": "寶寶一直流眼淚、眼屎多？鼻淚管阻塞大多 1 歲前會自己通",
    "source_url": "https://lhpedclinic.com.tw/health/nasolacrimal-duct-obstruction.html",
    "core": false,
