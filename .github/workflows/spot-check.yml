@@ -495,6 +495,7 @@ jobs:
           check /health/eczema-relapse.html 200
           check /health/dyshidrotic-eczema.html 200
           check /health/microcytic-anemia.html 200
+          check /health/nasolacrimal-duct-obstruction.html 200
           check /health/yellow-mucus-antibiotics.html 200
           check /images/dyshidrotic-eczema-infographic.jpg 200
           check /images/eczema-relapse-infographic.jpg 200
@@ -1437,6 +1438,9 @@ jobs:
           # 2026-12-02：破圈文「汗皰疹」新頁的外觀段（純中文、全站僅該頁命中；防呆 17：改寫時同批改本檢查）
           de1=$(curl -s --max-time 20 "$BASE/health/dyshidrotic-eczema.html" | grep -c '摸起來像皮膚底下有一顆顆硬硬的小顆粒' || true)
           if [ "$de1" -ge 1 ]; then echo "OK    汗皰疹破圈文已上線"; else echo "FAIL  /health/dyshidrotic-eczema.html 未見『摸起來像皮膚底下有一顆顆硬硬的小顆粒』——12-02 新頁內文疑未上線或已回退"; fail=1; fi
+          # 2026-12-07：衛教文「鼻淚管阻塞」新頁的速覽句（純中文；防呆 17：改寫時同批改本檢查）
+          nl1=$(curl -s --max-time 20 "$BASE/health/nasolacrimal-duct-obstruction.html" | grep -c '睡醒眼屎黏住睫毛，但眼白不紅' || true)
+          if [ "$nl1" -ge 1 ]; then echo "OK    鼻淚管阻塞衛教文已上線"; else echo "FAIL  /health/nasolacrimal-duct-obstruction.html 未見『睡醒眼屎黏住睫毛，但眼白不紅』——12-07 新頁內文疑未上線或已回退"; fail=1; fi
           # 2026-12-06：衛教文「小球性貧血」新頁的速覽句（純中文；防呆 17：改寫時同批改本檢查）
           ma1=$(curl -s --max-time 20 "$BASE/health/microcytic-anemia.html" | grep -c '紅血球天生比較小，吃鐵劑也不會變大' || true)
           if [ "$ma1" -ge 1 ]; then echo "OK    小球性貧血衛教文已上線"; else echo "FAIL  /health/microcytic-anemia.html 未見『紅血球天生比較小，吃鐵劑也不會變大』——12-06 新頁內文疑未上線或已回退"; fail=1; fi
