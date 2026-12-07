@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-validate_site.py — 立欣診所全站驗證器 v1.3（2026-10-14g；v1.0＝2026-07-07）
+validate_site.py — 立欣診所全站驗證器 v1.4（2026-12-07s；v1.0＝2026-07-07）
     v1.0.1（07-10）：W-SITEMAP 首頁 loc「/」對映修正（院長核可待決⑨），無其他變更。
     v1.2（09-25j）：新增 W-LDREF（懸空 @id 引用）與 W-LASTMOD（sitemap lastmod 落後
       dateModified）兩項一致性 WARN，站內現況皆 0 命中；不動 FORBIDDEN_TERMS。
     v1.3（10-14g，院長選 A）：新增 W-FAQDUP（全站 FAQ 問句逐字重複）。各批手動做
       「全站零撞題」掃描，但工具沒擋，08-28 後回流 9 組；已裁示維持的組別放
       `FAQ_DUP_ALLOWLIST`。
+    v1.4（12-07s，院長「加 validate WARN」）：新增 W-IMGBACKLOG（`health/`／`services/`
+      缺圖頁與 00 §6 排圖分批表的一致性）。11-01d 立的「新頁無圖補登、掛圖標 ✅」
+      收尾規則靠記憶執行，11-03／11-25／12-03／12-06／12-07 共漏 5 次，皆由「重新整理」補救。
     v1.1（08-02b，院長核可 P5）：新增 **W-HSELF／W-HFORBID＝隱藏 #ai-knowledge-block
       禁語掃描**＋`HIDDEN_EXTRA_ALLOWLIST`／`HIDDEN_SELF_PROMO_PATTERNS` 兩張表。
       補的是 v1.0 起就存在的治理死角：可見禁語掃描依歷批協議**刻意排除**該區
@@ -79,6 +82,9 @@ validate_site.py — 立欣診所全站驗證器 v1.3（2026-10-14g；v1.0＝202
               一頁；已裁示維持者列 FAQ_DUP_ALLOWLIST）             ｜10-14g 稽核查獲 9 組
   W-HEALTHSEARCH health/search-index.json 須與各篇 keywords 同步
               （新增文章或改 keywords 後重跑 build_health_search.py）｜11-13 衛教總覽搜尋
+  W-IMGBACKLOG health/、services/ 文章頁與 00 §6 排圖分批表要一致：
+              沒有內文圖卻不在表上（新頁漏登）、已掛圖卻未標 ✅（掛圖批
+              漏標）、標了 ✅ 卻沒圖（圖被拿掉）                    ｜11-01d 規則，12-07s 程式化
 
 已知設計取捨（弱模型請勿「修正」這些行為）
 ------------------------------------------
@@ -893,6 +899,41 @@ def check_site_level(root: Path, html_files: dict, rep: Report, partial: bool):
         if hs_json.read_text(encoding="utf-8") != bhs.build(root):
             rep.warn("health/search-index.json", "W-HEALTHSEARCH",
                      "與衛教文章 keywords／總覽卡片不同步 → python3 internal/tools/build_health_search.py")
+
+    # W-IMGBACKLOG（2026-12-07s）：缺圖頁 vs 00 §6 排圖分批表。
+    # 只看表格第 3 欄（頁面欄）的 `slug`／✅`slug`；服務頁寫成 `services/<slug>`。
+    # 「有圖」＝內文有指向 /images/ 且非 logo 的 <img>（og:image 不算：og 可以是共用圖）。
+    # 00 不在（測試樹、--partial）就跳過，不報。
+    idx00 = root / "internal" / "00_專案總覽索引.md"
+    if idx00.exists() and not partial:
+        listed = {}   # slug -> done?
+        for line in idx00.read_text(encoding="utf-8").splitlines():
+            if not re.match(r"^\| \*\*[A-Z]+\*\* \|", line):
+                continue
+            cols = line.split("|")
+            if len(cols) < 4:
+                continue
+            for done, slug in re.findall(r"(✅)?`((?:services/)?[a-z0-9][a-z0-9-]*)`", cols[3]):
+                listed[slug] = listed.get(slug, False) or bool(done)
+        img_re = re.compile(r'<img\b[^>]*\bsrc="/images/([^"]+)"', re.I)
+        for sub in ("health", "services"):
+            for f in sorted((root / sub).glob("*.html")):
+                if f.name == "index.html":
+                    continue
+                html = f.read_text(encoding="utf-8", errors="replace")
+                has_img = any(not re.search(r"logo|favicon|icon", m, re.I)
+                              for m in img_re.findall(html))
+                slug = f.stem if sub == "health" else f"services/{f.stem}"
+                rel = f"{sub}/{f.name}"
+                if not has_img and slug not in listed:
+                    rep.warn(rel, "W-IMGBACKLOG",
+                             "沒有衛教圖，也不在 00 §6 排圖分批表 → 補登（新頁預設 J 列），待補數字 +1")
+                elif has_img and slug in listed and not listed[slug]:
+                    rep.warn(rel, "W-IMGBACKLOG",
+                             "已掛圖，但 00 §6 排圖分批表未標 ✅ → 補標並把待補數字 −1")
+                elif not has_img and listed.get(slug):
+                    rep.warn(rel, "W-IMGBACKLOG",
+                             "00 §6 排圖分批表標了 ✅，頁面卻沒有內文圖 → 查圖是否被拿掉")
 
     # 線上小幫手資料檔（2026-09-24 起取代 Chatbase）：與知識庫正本＋首頁門診時間表不同步＝ERROR。
     # 為何是 ERROR：它會直接對家長說「9/26 全日休診」或「今天有看診」，改了 EXCEPTIONS 或公告卻沒重產，
