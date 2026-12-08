@@ -237,6 +237,7 @@ jobs:
           # 服務頁的入連卡，這行盯「頁還在不在」，依 2026-08-14b 通則「兩者缺一不可」成對存在。
           check /health/child-language-development.html 200
           check /health/child-development-milestones.html 200
+          check /images/child-development-milestones-infographic.jpg 200
           # 2026-09-10h 新增（院長對話交付 2 張衛教圖，走 infographic-upload）：
           # 這兩張是 health/child-language-development.html 的內文主圖與警訊圖，
           # 其中前者同時是該頁 og:image、MedicalWebPage.image 與 sitemap image:image 的標的。
