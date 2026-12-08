@@ -23,6 +23,13 @@ internal/line-helpdesk/aliases.json、prices_line.json ── build_faq.py ─�
 - **小幫手只認得 FAQ**：只寫在頁面可見區、沒進該頁 FAQ schema 的事實，兩個小幫手都答不出來（2026-10-06 醫師專科資格就是這樣漏的）。新增可見事實時，問一句「家長會不會問小幫手這件事？」會的話同步補進 FAQ（可見文字，需院長逐字核可）。
 - **搜尋以題目標題為主**：答案裡有、標題沒有的關鍵字，口語問法常常找不到。
 
+## 自動同步（2026-12-08 起，院長「LINE 小幫手與官網小幫手未來自動同步」）
+
+- **改檔當下**：Claude Code 的 PostToolUse hook（`.claude/hooks/auto-sync-derived.py`）重產兩邊題庫。
+- **進 main 之後**：GitHub Actions `.github/workflows/assistant-sync.yml` 每次 push 到 main 都跑 `sync_schedule.py`＋`sync_assistants.py`（含 LINE 完整 unittest、一致性比對、validate），**全部通過且有變更**才以 `github-actions[bot]` 提交回 main（不會再觸發 workflow，不會循環）。涵蓋 Codex、GitHub 網頁等 hook 碰不到的改法。**紅燈＝某項測試或比對失敗、未提交**，下一個 session 照本 skill 處理（常見：search.js 改了而 `core.py` 沒跟上）。
+- **LINE 正式上線那一段**仍要等院長部署 LINE＋設好 Cloud Build 題庫自動部署（《部署操作步驟》第九步）；設好之後鏈條是「官網進 main → bot 提交 faq.json → Cloud Build 自動部署」，只改題庫不必再打包 zip。在那之前，題庫有變照舊升版打包。
+- bot 只同步**衍生檔**，不會改官網頁面、不會改 LINE 程式、不會升 README 版號。
+
 ## 標準流程（一鍵）
 
 1. **同步 main**：`git fetch origin main && git merge origin/main`，看自上次以來改了什麼：
