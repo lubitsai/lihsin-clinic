@@ -1051,7 +1051,8 @@
   </url>
   <url>
     <loc>https://lhpedclinic.com.tw/health/microcytic-anemia.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <image:image><image:loc>https://lhpedclinic.com.tw/images/microcytic-anemia-infographic.jpg</image:loc></image:image>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
