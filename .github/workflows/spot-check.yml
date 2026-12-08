@@ -504,6 +504,7 @@ jobs:
           check /health/microcytic-anemia.html 200
           check /health/school-health-exam.html 200
           check /health/acanthosis-nigricans.html 200
+          check /health/swallowing-pills.html 200
           check /health/nasolacrimal-duct-obstruction.html 200
           check /health/yellow-mucus-antibiotics.html 200
           check /images/dyshidrotic-eczema-infographic.jpg 200
@@ -1459,6 +1460,9 @@ jobs:
           # 2026-12-08：衛教文「黑色棘皮症」新頁的速覽句（純中文；防呆 17：改寫時同批改本檢查）
           an1=$(curl -s --max-time 20 "$BASE/health/acanthosis-nigricans.html" | grep -c '跟有沒有洗乾淨無關' || true)
           if [ "$an1" -ge 1 ]; then echo "OK    黑色棘皮症衛教文已上線"; else echo "FAIL  /health/acanthosis-nigricans.html 未見『跟有沒有洗乾淨無關』——12-08 新頁內文疑未上線或已回退"; fail=1; fi
+          # 2026-12-08：衛教文「孩子學吞藥」新頁的速覽句（純中文；防呆 17：改寫時同批改本檢查）
+          sp1=$(curl -s --max-time 20 "$BASE/health/swallowing-pills.html" | grep -c '膠囊會往喉嚨方向浮' || true)
+          if [ "$sp1" -ge 1 ]; then echo "OK    孩子學吞藥衛教文已上線"; else echo "FAIL  /health/swallowing-pills.html 未見『膠囊會往喉嚨方向浮』——12-08 新頁內文疑未上線或已回退"; fail=1; fi
           # 2026-12-06：迷思大破解 #10 新頁哨兵（純中文、全站僅該頁命中；防呆 17：改寫時同批改本檢查）
           ym1=$(curl -s --max-time 20 "$BASE/health/yellow-mucus-antibiotics.html" | grep -c '指引允許醫師和家長討論後，再觀察 3 天' || true)
           if [ "$ym1" -ge 1 ]; then echo "OK    黃鼻涕抗生素迷思文已上線"; else echo "FAIL  /health/yellow-mucus-antibiotics.html 未見『指引允許醫師和家長討論後，再觀察 3 天』——12-06 新頁內文疑未上線或已回退"; fail=1; fi
