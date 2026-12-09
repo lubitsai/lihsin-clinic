@@ -509,6 +509,8 @@ jobs:
           check /images/school-health-exam-infographic.jpg 200
           check /images/school-health-exam-items-infographic.jpg 200
           check /health/acanthosis-nigricans.html 200
+          check /images/acanthosis-nigricans-infographic.jpg 200
+          check /images/childhood-obesity-infographic.jpg 200
           check /health/swallowing-pills.html 200
           check /images/swallowing-pills-infographic.jpg 200
           check /health/nasolacrimal-duct-obstruction.html 200
