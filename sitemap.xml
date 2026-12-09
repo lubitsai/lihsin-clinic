@@ -887,6 +887,8 @@
   </url>
   <url>
     <loc>https://lhpedclinic.com.tw/health/school-health-exam.html</loc>
+    <image:image><image:loc>https://lhpedclinic.com.tw/images/school-health-exam-infographic.jpg</image:loc></image:image>
+    <image:image><image:loc>https://lhpedclinic.com.tw/images/school-health-exam-items-infographic.jpg</image:loc></image:image>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -899,6 +901,7 @@
   </url>
   <url>
     <loc>https://lhpedclinic.com.tw/health/nasolacrimal-duct-obstruction.html</loc>
+    <image:image><image:loc>https://lhpedclinic.com.tw/images/nasolacrimal-duct-obstruction-infographic.jpg</image:loc></image:image>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
