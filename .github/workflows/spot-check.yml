@@ -504,6 +504,7 @@ jobs:
           check /health/dyshidrotic-eczema.html 200
           check /health/microcytic-anemia.html 200
           check /images/microcytic-anemia-infographic.jpg 200
+          check /images/microcytic-anemia-overview-infographic.jpg 200
           check /health/school-health-exam.html 200
           check /health/acanthosis-nigricans.html 200
           check /health/swallowing-pills.html 200
