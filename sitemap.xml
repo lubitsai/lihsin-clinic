@@ -177,6 +177,7 @@
 
   <url>
     <loc>https://lhpedclinic.com.tw/health/allergy-headache.html</loc>
+    <image:image><image:loc>https://lhpedclinic.com.tw/images/allergy-headache-infographic.jpg</image:loc></image:image>
     <lastmod>2026-09-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
