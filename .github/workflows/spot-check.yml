@@ -506,6 +506,8 @@ jobs:
           check /images/microcytic-anemia-infographic.jpg 200
           check /images/microcytic-anemia-overview-infographic.jpg 200
           check /health/school-health-exam.html 200
+          check /images/school-health-exam-infographic.jpg 200
+          check /images/school-health-exam-items-infographic.jpg 200
           check /health/acanthosis-nigricans.html 200
           check /health/swallowing-pills.html 200
           check /health/nasolacrimal-duct-obstruction.html 200
