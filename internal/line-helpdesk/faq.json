@@ -4,7 +4,7 @@
    "kb": "AI客服知識庫_立欣診所_正本_20260924.md",
    "kb_sha256": "2a013e22972cb5fd3140d7552e825caa4dcc885cb2c6be48b2d99922393ee202"
   },
-  "knowledge_sha256": "8f93fa31b21516d0961046718ee3ff92d5be893cc43ee2fadad41422839c13d7",
+  "knowledge_sha256": "8e8653dc1489a003f46689ceca2b3f9757465984388ea3870edc46dc5efa004b",
   "reviewed_at": "2026-09-24",
   "site": "https://lhpedclinic.com.tw",
   "counts": {
@@ -63,9 +63,19 @@
   ]
  },
  "prices": {
-  "reviewed_at": "2026-10-29",
+  "reviewed_at": "2026-12-10",
   "no_data": "目前這份價目資料沒有您詢問項目的費用，請來電 06-2516086 或在此聊天室輸入「專人服務」詢問。",
   "rules": [
+   {
+    "id": "D04",
+    "kind": "other",
+    "all": [
+     "疫苗|接種|免疫|注射|打針",
+     "證明"
+    ],
+    "not": "診斷",
+    "reply": "您好，疫苗注射暨免疫證明書（中英文雙語）每份 100 元，請洽櫃檯申請。"
+   },
    {
     "id": "ALLERGY_TEST",
     "kind": "test",
