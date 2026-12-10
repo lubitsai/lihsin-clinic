@@ -152,6 +152,122 @@ def usage_report(month):
     lines.append('「查無答案」已依設定轉給櫃檯；要補哪些常見問答，請參考櫃檯回覆的案件主題。官網小幫手請看 GA4 assistant_query。')
     return '\n'.join(lines)
 
+# 提醒訂閱（分眾標籤，院長 2026-12-10「直接做第 0＋1 期、6 個標籤照用」）
+# 只記家長自己勾選的主題，不連結病歷、不由程式推測；家長封鎖帳號即刪除。
+SEGMENTS = [   # (key, 卡片按鈕文字, 員工指令簡稱)
+    ('age_0_1', '孩子 0～1 歲', '0-1歲'), ('age_1_6', '孩子 1～6 歲', '1-6歲'), ('age_school', '孩子學齡', '學齡'),
+    ('vaccine', '疫苗與流感提醒', '疫苗'), ('allergy', '過敏氣喘', '過敏'), ('weight', '減重營養', '減重')]
+SEGMENT_LABEL = {k: label for k, label, _ in SEGMENTS}
+SEGMENT_ALIAS = {**{k: k for k, _, _ in SEGMENTS}, **{a: k for k, _, a in SEGMENTS}, **{l.replace(' ', ''): k for k, l, _ in SEGMENTS}}
+SUBSCRIBE_WORDS = {'提醒訂閱', '訂閱提醒', '我的提醒', '取消提醒', '取消訂閱'}
+SEG_COLOR = '#7C9A6E'
+
+def subscribe_enabled(uid):
+    """SUBSCRIBE_MODE: bot（預設，跟 BOT_MODE／測試名單走）、all（測試模式期間也開放所有人訂閱）、off。"""
+    mode = os.getenv('SUBSCRIBE_MODE', 'bot').strip().lower()
+    if mode == 'off':
+        return False
+    return mode == 'all' or enabled_for(uid)
+
+def subscription_ref(uid):
+    return collection('subscriptions').document(uid)
+
+def subscribed_tags(uid):
+    tags = (subscription_ref(uid).get().to_dict() or {}).get('tags') or []
+    return [k for k, _, _ in SEGMENTS if k in tags]   # 固定順序，忽略已停用的標籤
+
+def apply_segment(uid, data):
+    """Postback data 帶「要變成的狀態」（seg:on:x／seg:off:x／seg:clear），重送同一事件結果相同。"""
+    parts = data.split(':')
+    ref = subscription_ref(uid)
+    if parts[1:] == ['clear']:
+        ref.delete()
+    elif len(parts) == 3 and parts[1] in ('on', 'off') and parts[2] in SEGMENT_LABEL:
+        op = firestore.ArrayUnion if parts[1] == 'on' else firestore.ArrayRemove
+        ref.set({'tags': op([parts[2]]), 'updated_at': now()}, merge=True)
+    return subscribed_tags(uid)
+
+def segment_card(tags):
+    def button(key):
+        on = key in tags
+        return {'type':'button', 'height':'sm', 'style':'primary' if on else 'secondary',
+                'color':SEG_COLOR if on else '#EEF2EC',
+                'action':{'type':'postback', 'label':('✓ ' if on else '') + SEGMENT_LABEL[key],
+                          'data':'seg:' + ('off' if on else 'on') + ':' + key}}
+    def section(title, keys):
+        return [{'type':'text','text':title,'size':'sm','weight':'bold','color':'#4d6b43','margin':'lg'},
+                {'type':'box','layout':'vertical','spacing':'sm','margin':'sm','contents':[button(k) for k in keys]}]
+    status = ('目前訂閱：' + '、'.join(SEGMENT_LABEL[k] for k in tags)) if tags else '目前尚未訂閱任何提醒'
+    body = [{'type':'text','text':'◆ 提醒訂閱','weight':'bold','color':'#4d6b43','size':'lg'},
+            {'type':'text','text':'點選想收到的提醒，可以複選，隨時可以回來修改。','size':'sm','wrap':True,'margin':'md','color':'#555555'},
+            *section('孩子年齡', ['age_0_1', 'age_1_6', 'age_school']),
+            *section('想收到的主題', ['vaccine', 'allergy', 'weight']),
+            {'type':'text','text':status,'size':'sm','wrap':True,'margin':'lg','weight':'bold'},
+            {'type':'text','text':'這裡只記錄您點選的項目，不連結病歷或看診紀錄；封鎖本帳號時一併刪除。門診異動等重要公告仍會傳給所有好友。',
+             'size':'xs','wrap':True,'margin':'md','color':'#888888'}]
+    footer = [{'type':'button','height':'sm','style':'link','color':'#888888',
+               'action':{'type':'postback','label':'全部取消','data':'seg:clear'}}] if tags else []
+    bubble = {'type':'bubble','body':{'type':'box','layout':'vertical','contents':body}}
+    if footer:
+        bubble['footer'] = {'type':'box','layout':'vertical','contents':footer}
+    return {'type':'flex','altText':'提醒訂閱：' + status,'contents':bubble}
+
+def line_api_json(path, payload, method='POST'):
+    req = Request('https://api.line.me/v2/bot/' + path,
+        data=json.dumps(payload, ensure_ascii=False).encode(),
+        headers={'Authorization': 'Bearer ' + os.environ['LINE_CHANNEL_ACCESS_TOKEN'],
+                 'Content-Type': 'application/json'}, method=method)
+    with urlopen(req, timeout=30) as response:
+        return json.loads(response.read() or b'{}')
+
+AUDIENCE_CHUNK = 10000   # Messaging API：JSON 上傳每次最多 10,000 個 ID
+
+def segment_counts():
+    counts = {k: 0 for k, _, _ in SEGMENTS}
+    people = 0
+    for row in collection('subscriptions').stream():
+        tags = (row.to_dict() or {}).get('tags') or []
+        people += bool(tags)
+        for t in tags:
+            if t in counts:
+                counts[t] += 1
+    return people, counts
+
+def build_audience(key):
+    ids = [row.id for row in collection('subscriptions').where(
+        filter=firestore.FieldFilter('tags', 'array_contains', key)).stream()]
+    if not ids:
+        return None, 0
+    name = '小幫手訂閱_' + SEGMENT_LABEL[key].replace(' ', '') + '_' + now().astimezone(TAIPEI).strftime('%Y%m%d_%H%M')
+    first = line_api_json('audienceGroup/upload', {'description':name, 'isIfaAudience':False,
+                          'audiences':[{'id':u} for u in ids[:AUDIENCE_CHUNK]]})
+    gid = first['audienceGroupId']
+    for i in range(AUDIENCE_CHUNK, len(ids), AUDIENCE_CHUNK):
+        line_api_json('audienceGroup/upload', {'audienceGroupId':gid,
+                      'audiences':[{'id':u} for u in ids[i:i+AUDIENCE_CHUNK]]}, method='PUT')
+    return name, len(ids)
+
+def segment_command(args):
+    if len(args) == 2:
+        people, counts = segment_counts()
+        lines = [f'提醒訂閱人數（只有人數；共 {people} 人至少訂閱一項）']
+        lines += [f'{alias}｜{label}：{counts[k]} 人' for k, label, alias in SEGMENTS]
+        lines.append('建立受眾：/客服 分眾 受眾 疫苗（簡稱：' + '、'.join(a for _, _, a in SEGMENTS) + '）')
+        return '\n'.join(lines)
+    if len(args) == 4 and args[2] == '受眾' and args[3] in SEGMENT_ALIAS:
+        key = SEGMENT_ALIAS[args[3]]
+        try:
+            name, n = build_audience(key)
+        except HTTPError as exc:
+            logging.error('helpdesk_audience_failed status=%s', exc.code)
+            return f'建立受眾失敗（LINE 回應 {exc.code}），名單未上傳。請稍後再試或改用官方帳號後台手動處理。'
+        if not name:
+            return SEGMENT_LABEL[key] + '目前沒有人訂閱，未建立受眾。'
+        return (f'已建立受眾「{name}」，共 {n} 人。\n約 10～30 分鐘後可在官方帳號後台「群發訊息 → 篩選 → 受眾」選用。'
+                '\n名單是此刻的快照：之後新訂閱或取消的人不會自動更新，下次推播前請重新建立。'
+                '\n人數太少時 LINE 可能不會送出。')
+    return '用法：/客服 分眾（看人數）或 /客服 分眾 受眾 疫苗'
+
 def handoff_message(case):
     return message('您好，我是立欣診所小鹿客服。這個問題需要由專人確認，已登記待處理（案件編號：' + case + '）。\n機器人將暫停回覆，請留下您的問題，由診所人員於服務時間查看後回覆；此處非即時醫療諮詢。\n若需即時聯繫，請致電 06-2516086；不需要專人協助了，可輸入「結束專人服務」。')
 
@@ -252,6 +368,8 @@ def admin_command(uid, text):
             parts.append('下一頁：/客服 待處理 ' + rows[9].id)
         parts.append('請先在官方帳號聊天室回覆民眾，完成後輸入：/客服 結案 案件編號')
         return '\n\n'.join(parts)
+    if len(args) >= 2 and args[1] == '分眾':
+        return segment_command(args)
     if len(args) in (2, 3) and args[1] == '統計':
         month = args[2] if len(args) == 3 else now().astimezone(TAIPEI).strftime('%Y-%m')
         if not re.fullmatch(r'20\d\d-(0[1-9]|1[0-2])', month):
@@ -264,7 +382,7 @@ def admin_command(uid, text):
             return '找不到唯一案件，未變更。請核對案件編號。'
         ok = close_case(database().transaction(), rows[0].reference, case, uid)
         return '已結案；此民眾的下一則訊息恢復機器人回答。' if ok else '案件已結案或已變更，未再次修改。'
-    return '員工指令：\n/客服 待處理\n/客服 結案 案件編號\n/客服 統計（本月）或 /客服 統計 2026-12\n請先在官方帳號後台人工回答，再結案。'
+    return '員工指令：\n/客服 待處理\n/客服 結案 案件編號\n/客服 統計（本月）或 /客服 統計 2026-12\n/客服 分眾（提醒訂閱人數）\n/客服 分眾 受眾 疫苗（建立群發受眾）\n請先在官方帳號後台人工回答，再結案。'
 
 def process_event(event):
     source = event.get('source', {})
@@ -272,6 +390,14 @@ def process_event(event):
     if event.get('mode') == 'standby':
         return
     if source.get('type') != 'user' or not uid:
+        return
+    if event.get('type') == 'unfollow':
+        subscription_ref(uid).delete()   # 封鎖即刪除訂閱（隱私權政策承諾）；SUBSCRIBE_MODE=off 也照刪
+        return
+    if event.get('type') == 'postback':
+        data = (event.get('postback') or {}).get('data', '')
+        if data.startswith('seg:') and subscribe_enabled(uid):
+            reply(event.get('replyToken'), [segment_card(apply_segment(uid, data))])
         return
     if event.get('type') != 'message':
         return
@@ -287,6 +413,9 @@ def process_event(event):
         return
     if text.startswith('/客服'):
         reply(token, [message(admin_command(uid, text))])
+        return
+    if text in SUBSCRIBE_WORDS and subscribe_enabled(uid):
+        reply(token, [segment_card(subscribed_tags(uid))])
         return
     if not enabled_for(uid):
         # Pilot/off preserve original menu behavior for non-pilot users.

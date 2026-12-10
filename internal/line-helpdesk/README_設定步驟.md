@@ -1,11 +1,22 @@
-# 立欣診所 LINE 問答＋人工接手（第二版 2.96）
+# 立欣診所 LINE 問答＋人工接手（第二版 2.97）
 
-2026-12-10 第二版 2.96｜部署準備包，尚未連線到您的 Google Cloud 或 LINE 帳號，尚未上線。
+2026-12-10 第二版 2.97｜部署準備包，尚未連線到您的 Google Cloud 或 LINE 帳號，尚未上線。
 
 > **🚀 要部署請看 `部署操作步驟.md`**（Cloud Shell 一鍵腳本 `deploy_cloudrun.sh`＋LINE 後台＋實測清單＋回退）。本 README 是技術細節與版本紀錄；第一～六步的手動做法仍適用於不想用腳本、改用 Cloud Run 主控台的情況。
 
 
 > **📍 正本位置（2026-10-06 起）**：本程式包的正本放在官網 repo `internal/line-helpdesk/`（`_redirects` 的 `/internal/*` 規則擋成 404，不會公開）。官網內容一改，Claude Code 的 hook 會自動重產 `faq.json`，`validate_site.py` 以 W-LINE 提醒不同步；流程見 `.claude/skills/assistant-sync/SKILL.md`。部署時把整個資料夾打包上傳 Cloud Run 即可，在 repo 外執行時 `build_faq.py` 會改讀官網線上的 knowledge.json／search.js。
+
+## 2.97 提醒訂閱（分眾標籤）（2026-12-10）
+
+院長 2026-12-10「直接做第 0＋1 期、6 個標籤照用」。**程式有改（`main.py`；`core.py`、題庫與 2.96 相同）**：
+- 家長輸入「提醒訂閱」（或「訂閱提醒」「我的提醒」「取消提醒」「取消訂閱」）→ 回一張勾選卡片：孩子年齡（0～1 歲／1～6 歲／學齡）、主題（疫苗與流感提醒／過敏氣喘／減重營養），可複選。按鈕走 postback，資料帶「要變成的狀態」（`seg:on:vaccine`／`seg:off:vaccine`／`seg:clear`），LINE 重送同一事件結果相同。
+- Firestore 新集合 `<前綴>subscriptions/<LINE 使用者 ID>`：只存 `tags`（標籤代碼）與 `updated_at`；不存問句、不連結病歷。家長**封鎖帳號（unfollow）即刪除**。
+- 員工指令：`/客服 分眾`（各標籤人數，不列 ID）、`/客服 分眾 受眾 疫苗`（把訂閱名單用 Messaging API 上傳成受眾，名稱「小幫手訂閱_疫苗與流感提醒_日期時間」，之後在官方帳號後台群發時選用；超過 1 萬人自動分批）。
+- 新環境變數 `SUBSCRIBE_MODE`：`bot`（預設，跟 BOT_MODE／測試名單）、`all`（問答仍在測試模式也開放所有人訂閱）、`off`。
+- 卡片文字是新的可見文字，**待院長逐字核可**（擬稿見 `internal/line-oa/分眾標籤_操作說明.md`）；隱私權政策第 5 點需補一句（擬稿見 `隱私權政策_LINE客服段落.md`），**官網改好之前不要把 `SUBSCRIBE_MODE` 設成 `all`**。
+- 測試：`test_helpdesk.SegmentTests` 8 項（6 個標籤、卡片狀態與 LINE 長度上限、開關、pilot 期間 all 模式、postback 目標狀態與拒收未知標籤、封鎖刪除、員工人數與受眾上傳、超過上限分批）。
+- main.py 有改 → 部署走測試模式＋實測（`部署操作步驟.md` 第四步新增兩項、第十步開放）。取代未部署的 2.96。
 
 ## 2.96 題庫重產：首頁流感公告縮減＋停打句（2026-12-10）
 

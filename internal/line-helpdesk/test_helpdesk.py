@@ -230,5 +230,102 @@ class UsageStatsTests(unittest.TestCase):
         with patch.dict(os.environ,{'ADMIN_USER_IDS':'owner'}):
             self.assertIn('僅供', main.admin_command('stranger','/客服 統計'))
 
+class SegmentTests(unittest.TestCase):
+    """提醒訂閱（院長 2026-12-10）：家長自選 6 個標籤；postback 帶目標狀態，重送結果相同；封鎖即刪除。"""
+    def ev(self, kind, uid='Upatient', **kw):
+        return dict({'type':kind,'source':{'type':'user','userId':uid},'replyToken':'t','webhookEventId':'e1'}, **kw)
+    def test_six_tags_and_aliases(self):
+        self.assertEqual([k for k,_,_ in main.SEGMENTS], ['age_0_1','age_1_6','age_school','vaccine','allergy','weight'])
+        for alias in ('疫苗','過敏','減重','0-1歲','1-6歲','學齡','vaccine','疫苗與流感提醒'):
+            self.assertIn(alias, main.SEGMENT_ALIAS)
+    def test_card_reflects_state_and_fits_limits(self):
+        card = main.segment_card(['vaccine'])
+        flat = json.dumps(card, ensure_ascii=False)
+        self.assertIn('目前訂閱：疫苗與流感提醒', flat)
+        self.assertIn('seg:off:vaccine', flat); self.assertIn('seg:on:allergy', flat); self.assertIn('seg:clear', flat)
+        self.assertNotIn('seg:clear', json.dumps(main.segment_card([]), ensure_ascii=False))
+        def buttons(node):
+            if isinstance(node, dict):
+                if node.get('type') == 'button': yield node
+                for v in node.values(): yield from buttons(v)
+            elif isinstance(node, list):
+                for v in node: yield from buttons(v)
+        bs = list(buttons(card))
+        self.assertEqual(len(bs), 7)
+        for b in bs:
+            self.assertLessEqual(len(b['action']['label']), 40); self.assertLessEqual(len(b['action']['data']), 300)
+        self.assertLessEqual(len(card['altText']), 400)
+    def test_gate(self):
+        with patch.dict(os.environ,{'BOT_MODE':'pilot','PILOT_USER_IDS':'Utester'}):
+            os.environ.pop('SUBSCRIBE_MODE', None)
+            self.assertTrue(main.subscribe_enabled('Utester')); self.assertFalse(main.subscribe_enabled('Upatient'))
+            with patch.dict(os.environ,{'SUBSCRIBE_MODE':'all'}):
+                self.assertTrue(main.subscribe_enabled('Upatient'))
+        with patch.dict(os.environ,{'BOT_MODE':'live','SUBSCRIBE_MODE':'off'}):
+            self.assertFalse(main.subscribe_enabled('Upatient'))
+    def test_keyword_shows_card_even_in_pilot_when_all(self):
+        with patch('main.subscription_ref') as ref, patch('main.reply') as rep, patch.dict(os.environ,{'BOT_MODE':'pilot','SUBSCRIBE_MODE':'all'}):
+            ref.return_value.get.return_value.to_dict.return_value = {'tags':['allergy','retired_tag']}
+            main.process_event(self.ev('message', message={'type':'text','text':'提醒訂閱'}))
+            msg = rep.call_args.args[1][0]
+            self.assertEqual(msg['type'], 'flex'); self.assertIn('目前訂閱：過敏氣喘', msg['altText'])
+            self.assertNotIn('retired_tag', json.dumps(msg))
+        with patch('main.subscription_ref') as ref, patch('main.reply') as rep, patch.dict(os.environ,{'BOT_MODE':'pilot','SUBSCRIBE_MODE':'bot'}):
+            main.process_event(self.ev('message', message={'type':'text','text':'提醒訂閱'}))
+            ref.assert_not_called(); rep.assert_not_called()
+    def test_postback_sets_target_state(self):
+        with patch('main.subscription_ref') as ref, patch('main.reply') as rep, patch.dict(os.environ,{'SUBSCRIBE_MODE':'all'}):
+            ref.return_value.get.return_value.to_dict.return_value = {'tags':['vaccine']}
+            main.process_event(self.ev('postback', postback={'data':'seg:on:vaccine'}))
+            written = ref.return_value.set.call_args
+            self.assertEqual(written.kwargs, {'merge':True})
+            self.assertEqual(set(written.args[0]), {'tags','updated_at'})
+            self.assertIn('Upatient', ref.call_args.args)
+            self.assertIn('目前訂閱：疫苗與流感提醒', rep.call_args.args[1][0]['altText'])
+            ref.reset_mock()
+            main.process_event(self.ev('postback', postback={'data':'seg:clear'}))
+            ref.return_value.delete.assert_called_once()
+            ref.reset_mock()
+            for bad in ('seg:on:diagnosis_asthma', 'seg:on', 'seg:maybe:vaccine'):
+                main.process_event(self.ev('postback', postback={'data':bad}))
+            ref.return_value.set.assert_not_called(); ref.return_value.delete.assert_not_called()
+            ref.reset_mock()
+            main.process_event(self.ev('postback', postback={'data':'other:thing'}))
+            ref.assert_not_called()
+    def test_unfollow_deletes(self):
+        with patch('main.subscription_ref') as ref, patch('main.reply') as rep:
+            main.process_event(self.ev('unfollow'))
+            ref.assert_called_once_with('Upatient'); ref.return_value.delete.assert_called_once(); rep.assert_not_called()
+    def test_admin_counts_and_audience(self):
+        rows = [MagicMock(id='U1'), MagicMock(id='U2'), MagicMock(id='U3')]
+        rows[0].to_dict.return_value = {'tags':['vaccine','age_0_1']}
+        rows[1].to_dict.return_value = {'tags':['vaccine']}
+        rows[2].to_dict.return_value = {'tags':[]}
+        with patch('main.collection') as col, patch.dict(os.environ,{'ADMIN_USER_IDS':'owner'}):
+            col.return_value.stream.return_value = rows
+            text = main.admin_command('owner','/客服 分眾')
+            self.assertIn('共 2 人', text); self.assertIn('疫苗｜疫苗與流感提醒：2 人', text); self.assertIn('0-1歲｜孩子 0～1 歲：1 人', text)
+            self.assertNotIn('U1', text)
+            self.assertIn('僅供', main.admin_command('stranger','/客服 分眾'))
+            col.return_value.where.return_value.stream.return_value = rows[:2]
+            with patch('main.line_api_json', return_value={'audienceGroupId':123}) as api:
+                text = main.admin_command('owner','/客服 分眾 受眾 疫苗')
+                path, payload = api.call_args.args
+                self.assertEqual(path, 'audienceGroup/upload')
+                self.assertEqual(payload['audiences'], [{'id':'U1'},{'id':'U2'}])
+                self.assertTrue(payload['description'].startswith('小幫手訂閱_疫苗與流感提醒_'))
+                self.assertLessEqual(len(payload['description']), 120)
+            self.assertIn('共 2 人', text)
+            col.return_value.where.return_value.stream.return_value = []
+            self.assertIn('沒有人訂閱', main.admin_command('owner','/客服 分眾 受眾 過敏'))
+            self.assertIn('用法', main.admin_command('owner','/客服 分眾 受眾 氣喘病人'))
+    def test_audience_chunks_over_limit(self):
+        with patch('main.collection') as col, patch('main.line_api_json', return_value={'audienceGroupId':9}) as api, patch.object(main,'AUDIENCE_CHUNK',2):
+            col.return_value.where.return_value.stream.return_value = [MagicMock(id=f'U{i}') for i in range(5)]
+            self.assertEqual(main.build_audience('vaccine')[1], 5)
+            self.assertEqual(api.call_count, 3)
+            self.assertEqual(api.call_args_list[1].kwargs, {'method':'PUT'})
+            self.assertEqual(api.call_args_list[2].args[1], {'audienceGroupId':9,'audiences':[{'id':'U4'}]})
+
 if __name__ == '__main__':
     unittest.main()

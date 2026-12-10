@@ -1,3 +1,8 @@
+2026-12-10 第二版 2.97（提醒訂閱／分眾標籤：家長自選 6 個標籤、封鎖即刪除、員工 /客服 分眾 看人數與建立受眾；SUBSCRIBE_MODE；main.py 有改；取代未部署的 2.96）
+- LINE unittest 完整版（requirements.lock.txt）：128 項全過（新增 SegmentTests 8 項）。
+- sync_assistants.py --check：官網 409 assertions 全過；LINE 128 項全過；一致性比對 573 句全部一致；validate_site 通過（core.py 與題庫未改）。
+- 卡片文字、隱私權政策句待院長核可；Messaging API 受眾上傳只在單元測試以假回應驗證，未對真實 LINE 執行；尚未部署。
+
 2026-12-10 第二版 2.96（題庫重產：首頁流感公告縮減為摘要＋停打句；LINE_RULES 新增摘要句改寫；程式同 2.95；取代未部署的 2.95）
 - LINE unittest 完整版（requirements.lock.txt）：120 項全過；sync_assistants.py：官網 409 assertions、一致性比對全部一致；validate_site 通過。
 - --ask「今天公費哪一牌」「公費流感可以指定品牌嗎」：LINE 回摘要、含「點選選單的「流感疫苗資訊」」、不含「加入「立欣診所」LINE」。
