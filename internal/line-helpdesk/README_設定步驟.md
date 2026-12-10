@@ -14,7 +14,7 @@
 - Firestore 新集合 `<前綴>subscriptions/<LINE 使用者 ID>`：只存 `tags`（標籤代碼）與 `updated_at`；不存問句、不連結病歷。家長**封鎖帳號（unfollow）即刪除**。
 - 員工指令：`/客服 分眾`（各標籤人數，不列 ID）、`/客服 分眾 受眾 疫苗`（把訂閱名單用 Messaging API 上傳成受眾，名稱「小幫手訂閱_疫苗與流感提醒_日期時間」，之後在官方帳號後台群發時選用；超過 1 萬人自動分批）。
 - 新環境變數 `SUBSCRIBE_MODE`：`bot`（預設，跟 BOT_MODE／測試名單）、`all`（問答仍在測試模式也開放所有人訂閱）、`off`。
-- 卡片文字是新的可見文字，**待院長逐字核可**（擬稿見 `internal/line-oa/分眾標籤_操作說明.md`）；隱私權政策第 5 點需補一句（擬稿見 `隱私權政策_LINE客服段落.md`），**官網改好之前不要把 `SUBSCRIBE_MODE` 設成 `all`**。
+- 卡片文字院長 2026-12-10 逐字核可（擬稿見 `internal/line-oa/分眾標籤_操作說明.md`）；隱私權政策第 5 點補充句已核可，PR #715 改 `privacy.html`，**官網改好之前不要把 `SUBSCRIBE_MODE` 設成 `all`**。
 - 測試：`test_helpdesk.SegmentTests` 8 項（6 個標籤、卡片狀態與 LINE 長度上限、開關、pilot 期間 all 模式、postback 目標狀態與拒收未知標籤、封鎖刪除、員工人數與受眾上傳、超過上限分批）。
 - main.py 有改 → 部署走測試模式＋實測（`部署操作步驟.md` 第四步新增兩項、第十步開放）。取代未部署的 2.96。
 

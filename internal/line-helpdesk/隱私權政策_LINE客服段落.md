@@ -15,7 +15,7 @@
 現行：第三方服務（Google、Microsoft、LINE）之保存依其各自政策。
 不需修改（Google 已涵蓋 Google Cloud）。
 
-## 2026-12-10 提醒訂閱（LINE 2.97）擬稿：⏳ 待院長逐字核可
+## 2026-12-10 提醒訂閱（LINE 2.97）✅ 院長 2026-12-10 逐字核可，PR [#715](https://github.com/lubitsai/lihsin-clinic/pull/715)（⏳ merge）
 
 第 5 點末句「請勿在 LINE 對話中輸入身分證字號、病歷號等個人資料。」**之前**插入：
 
