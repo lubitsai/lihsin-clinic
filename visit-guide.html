@@ -143,6 +143,15 @@
  background: linear-gradient(135deg, #06C755 0%, #00B900 100%);
  box-shadow: 0 4px 12px rgba(6, 199, 85, 0.4);
  }
+ #mobile-cta-bar .mobile-cta-book {
+  background: linear-gradient(135deg, #9a6b1e 0%, #7d5716 100%);
+  box-shadow: 0 4px 12px rgba(154, 107, 30, 0.4);
+ }
+ /* 三顆鈕：小螢幕（<390px）縮字與圖示避免擠出 */
+ @media (max-width: 389px) {
+  #mobile-cta-bar .mobile-cta { font-size: 0.85rem; gap: 0.25rem; padding: 0.85rem 0.3rem; }
+  #mobile-cta-bar .mobile-cta svg { width: 18px; height: 18px; }
+ }
 
  /* 因為底部固定 CTA bar 約 68px，body 加底部 padding 避免內容被遮擋 */
  body {
@@ -1408,11 +1417,15 @@
  </svg>
  <span>撥打電話</span>
  </a>
- <a href="https://line.me/R/ti/p/@lhpedclinic" target="_blank" rel="noopener" onclick="trackCTA('Sticky_LINE')" class="mobile-cta mobile-cta-line" aria-label="加入 LINE 預約">
+ <a href="https://line.me/R/ti/p/@lhpedclinic" target="_blank" rel="noopener" onclick="trackCTA('Sticky_LINE')" class="mobile-cta mobile-cta-line" aria-label="加入 LINE 洽詢">
  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
  <path d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
  </svg>
- <span>LINE 預約</span>
+ <span>LINE 洽詢</span>
+ </a>
+ <a href="https://lhpedclinic.booknow.com.tw/" target="_blank" rel="noopener" onclick="trackCTA('Sticky_Booking')" class="mobile-cta mobile-cta-book" aria-label="線上預約掛號（另開 BookNow 預約頁）">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>
+  <span>線上預約</span>
  </a>
  </div>
 
