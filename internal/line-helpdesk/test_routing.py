@@ -26,10 +26,10 @@ class RoutingTests(unittest.TestCase):
             action, msg = route(q)
             self.assertEqual(action, 'answer', q)
             self.assertIn('流感疫苗資訊', msg['text'], q)
-            self.assertIn('無法指定品牌', msg['text'], q)
+            self.assertIn('無法指定', msg['text'], q)   # 2026-12-10o 摘要：「恕無法指定」
             self.assertEqual(msg['buttons'], ['流感疫苗資訊'], q)
-            self.assertIn('您也可以點選選單的「流感疫苗資訊」查詢。', msg['text'], q)   # director 2026-10-05
-            self.assertNotIn('加入「立欣診所」LINE官方帳號', msg['text'], q)
+            self.assertIn('點選選單的「流感疫苗資訊」查詢', msg['text'], q)   # director 2026-10-05; wording per 2026-12-10o summary
+            self.assertNotRegex(msg['text'], r'加入「立欣診所」LINE\s*官方帳號', q)
 
     def test_brand_button_only_when_backend_answers_it(self):
         action, msg = route('今天公費哪一牌', passthrough=set())
