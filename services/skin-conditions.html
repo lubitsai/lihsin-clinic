@@ -251,7 +251,7 @@
 #mobile-cta-bar .mobile-cta{flex:1;display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.85rem .5rem;border-radius:9999px;font-family:'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif;font-weight:700;font-size:.95rem;text-decoration:none;color:#fff;min-height:48px;transition:transform .15s,box-shadow .15s}
 #mobile-cta-bar .mobile-cta:active{transform:scale(.97)}
 #mobile-cta-bar .mobile-cta-phone{background:linear-gradient(135deg,#7C9A6E 0%,#5a7a50 100%);box-shadow:0 4px 12px rgba(124,154,110,.4)}
-#mobile-cta-bar .mobile-cta-line{background:linear-gradient(135deg,#06C755 0%,#00B900 100%);box-shadow:0 4px 12px rgba(6,199,85,.4)}
+#mobile-cta-bar .mobile-cta-line{background:linear-gradient(135deg,#06C755 0%,#00B900 100%);box-shadow:0 4px 12px rgba(6,199,85,.4)}#mobile-cta-bar .mobile-cta-book{background:linear-gradient(135deg,#9a6b1e 0%,#7d5716 100%);box-shadow:0 4px 12px rgba(154,107,30,.4)}@media (max-width:389px){#mobile-cta-bar .mobile-cta{font-size:.85rem;gap:.25rem;padding:.85rem .3rem}#mobile-cta-bar .mobile-cta svg{width:18px;height:18px}}
 body{padding-bottom:76px}
 #fab-group{bottom:88px!important}
 }
@@ -342,6 +342,26 @@ body{padding-bottom:76px}
  <p class="speakable-summary text-gray-700 font-chinese text-sm md:text-base leading-relaxed">立欣診所是台南市北區的健保特約<strong>小兒科與家庭醫學診所</strong>（並非皮膚專科），兒童與成人常見的皮膚問題皆可於門診評估與治療：<strong>皮膚過敏與紅疹、濕疹與異位性皮膚炎、蕁麻疹、黴菌感染（香港腳與各種癬）、單純疱疹與唇疱疹、毛囊炎與膿痂疹</strong>。蔡宗儒院長具馬偕兒童過敏氣喘免疫風濕科訓練背景，異位性皮膚炎方面師承新光醫院王怜人醫師。需要切片、雷射或專科長期追蹤的病灶協助轉介。平日夜診至 21:30，週六、週日皆有門診。台南市北區育德路 467 號，電話 06-2516086。</p>
  </div>
 
+ <!-- 看診前四點摘要（2026-12-10：服務頁標準化，內容取自本頁既有段落；卡片內容改動時須與下方原段落一致） -->
+ <div data-svc-glance class="grid sm:grid-cols-2 gap-3 mb-8" role="group" aria-label="看診前先看這四點">
+ <div class="bg-white border border-[#A8C69F] rounded-xl p-4">
+ <p class="text-xs font-bold text-[#587449] mb-1">適合誰</p>
+ <p class="text-sm text-gray-700 leading-relaxed">兒童與成人的濕疹、異位性皮膚炎、蕁麻疹、黴菌感染、疱疹、毛囊炎等常見皮膚問題。</p>
+ </div>
+ <div class="bg-white border border-[#A8C69F] rounded-xl p-4">
+ <p class="text-xs font-bold text-[#587449] mb-1">看診內容</p>
+ <p class="text-sm text-gray-700 leading-relaxed">門診評估與治療，說明藥膏怎麼擦。本院並非皮膚專科，需要切片、雷射或長期專科追蹤時協助轉介。</p>
+ </div>
+ <div class="bg-white border border-[#A8C69F] rounded-xl p-4">
+ <p class="text-xs font-bold text-[#587449] mb-1">流程</p>
+ <p class="text-sm text-gray-700 leading-relaxed">出門前拍下疹子發作時的樣子，帶著正在用的藥膏和藥袋。到診時不要先擦掉藥膏或遮蓋，醫師看過病灶再決定用藥。<a href="#visit-flow" class="text-[#587449] underline">流程細節</a></p>
+ </div>
+ <div class="bg-[#fdeeee] border border-[#f5c6c6] rounded-xl p-4">
+ <p class="text-xs font-bold text-[#c0392b] mb-1">急症提醒</p>
+ <p class="text-sm text-gray-700 leading-relaxed">皮疹合併嘴唇腫脹或呼吸困難、紅腫範圍快速擴大合併高燒、大片水泡脫皮，請直接前往急診或撥打 119。<a href="#red-flags" class="text-[#c0392b] underline">完整清單</a></p>
+ </div>
+ </div>
+
  <div class="space-y-7 text-gray-700 font-chinese leading-relaxed text-sm md:text-base">
 
 
@@ -396,7 +416,7 @@ body{padding-bottom:76px}
  </div>
 
  <div>
- <h2 class="text-lg md:text-xl font-bold text-gray-800 mb-2 font-chinese">看診前可以先做的三件事</h2>
+ <h2 id="visit-flow" class="text-lg md:text-xl font-bold text-gray-800 mb-2 font-chinese" style="scroll-margin-top:80px">看診前可以先做的三件事</h2>
  <p class="mb-2">疹子常常一陣一陣的，到了診間不一定還看得到。出門前準備好這三樣，醫師比較好判斷：</p>
  <div class="bg-[#f0f7ed] border border-[#A8C69F] rounded-xl p-5">
   <ul class="list-disc pl-4 space-y-2">
@@ -408,7 +428,7 @@ body{padding-bottom:76px}
  </div>
 
 <div class="bg-[#fdeeee] border border-[#f5c6c6] rounded-xl p-5">
- <h2 class="text-lg md:text-xl font-bold text-[#c0392b] mb-2 font-chinese">⚠️ 這些情況請儘快就醫或前往急診</h2>
+ <h2 id="red-flags" class="text-lg md:text-xl font-bold text-[#c0392b] mb-2 font-chinese" style="scroll-margin-top:80px">⚠️ 這些情況請儘快就醫或前往急診</h2>
  <p class="mb-1">・皮疹合併<strong>嘴唇腫脹、呼吸困難、喘鳴、頭暈、意識改變</strong>，可能是嚴重過敏反應，請撥打 119。</p>
  <p class="mb-1">・紅腫熱痛範圍快速擴大，合併高燒或畏寒。</p>
  <p class="mb-1">・皮膚出現大片水泡、脫皮，或口腔、眼睛、生殖器黏膜同時破損。</p>
@@ -550,11 +570,15 @@ body{padding-bottom:76px}
  </svg>
  <span>撥打電話</span>
  </a>
- <a href="https://line.me/R/ti/p/@lhpedclinic" target="_blank" rel="noopener" class="mobile-cta mobile-cta-line" aria-label="加入 LINE 預約">
+ <a href="https://line.me/R/ti/p/@lhpedclinic" target="_blank" rel="noopener" class="mobile-cta mobile-cta-line" aria-label="加入 LINE 洽詢">
  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
  <path d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
  </svg>
- <span>LINE 預約</span>
+ <span>LINE 洽詢</span>
+ </a>
+ <a href="https://lhpedclinic.booknow.com.tw/" target="_blank" rel="noopener" class="mobile-cta mobile-cta-book" aria-label="線上預約掛號（另開 BookNow 預約頁）">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>
+  <span>線上預約</span>
  </a>
  </div>
 </body>

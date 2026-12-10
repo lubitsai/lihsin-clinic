@@ -267,7 +267,7 @@
 #mobile-cta-bar .mobile-cta{flex:1;display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.85rem .5rem;border-radius:9999px;font-family:'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif;font-weight:700;font-size:.95rem;text-decoration:none;color:#fff;min-height:48px;transition:transform .15s,box-shadow .15s}
 #mobile-cta-bar .mobile-cta:active{transform:scale(.97)}
 #mobile-cta-bar .mobile-cta-phone{background:linear-gradient(135deg,#7C9A6E 0%,#5a7a50 100%);box-shadow:0 4px 12px rgba(124,154,110,.4)}
-#mobile-cta-bar .mobile-cta-line{background:linear-gradient(135deg,#06C755 0%,#00B900 100%);box-shadow:0 4px 12px rgba(6,199,85,.4)}
+#mobile-cta-bar .mobile-cta-line{background:linear-gradient(135deg,#06C755 0%,#00B900 100%);box-shadow:0 4px 12px rgba(6,199,85,.4)}#mobile-cta-bar .mobile-cta-book{background:linear-gradient(135deg,#9a6b1e 0%,#7d5716 100%);box-shadow:0 4px 12px rgba(154,107,30,.4)}@media (max-width:389px){#mobile-cta-bar .mobile-cta{font-size:.85rem;gap:.25rem;padding:.85rem .3rem}#mobile-cta-bar .mobile-cta svg{width:18px;height:18px}}
 body{padding-bottom:76px}
 #fab-group{bottom:88px!important}
 }
@@ -372,6 +372,26 @@ body{padding-bottom:76px}
  <p class="speakable-summary text-gray-700 font-chinese text-sm md:text-base leading-relaxed">立欣診所兒童過敏氣喘門診位於台南市北區，由具<strong>台北馬偕兒童過敏氣喘免疫風濕科研究醫師</strong>訓練的蔡宗儒院長評估，處理兒童氣喘、過敏性鼻炎、異位性皮膚炎與反覆久咳。院內備有<strong>肺功能檢測儀</strong>可客觀評估氣流，並提供<strong>自費過敏原檢測（IgE／IgG）</strong>（經醫師評估後抽血）。治療著重個人化控制與環境保養，目標是穩定控制、減少發作。平日夜診至 21:30、週六、週日皆有門診。電話 06-2516086、LINE @lhpedclinic。</p>
  </div>
 
+ <!-- 看診前四點摘要（2026-12-10：服務頁標準化，內容取自本頁既有段落；卡片內容改動時須與下方原段落一致） -->
+ <div data-svc-glance class="grid sm:grid-cols-2 gap-3 mb-8" role="group" aria-label="看診前先看這四點">
+ <div class="bg-white border border-[#A8C69F] rounded-xl p-4">
+ <p class="text-xs font-bold text-[#587449] mb-1">適合誰</p>
+ <p class="text-sm text-gray-700 leading-relaxed">反覆久咳、夜咳、運動後咳喘，或有氣喘、過敏性鼻炎、異位性皮膚炎的孩子。</p>
+ </div>
+ <div class="bg-white border border-[#A8C69F] rounded-xl p-4">
+ <p class="text-xs font-bold text-[#587449] mb-1">看診內容</p>
+ <p class="text-sm text-gray-700 leading-relaxed">蔡宗儒院長問診評估，視需要安排院內肺功能檢查與自費過敏原檢測，再訂個人化控制計畫。</p>
+ </div>
+ <div class="bg-white border border-[#A8C69F] rounded-xl p-4">
+ <p class="text-xs font-bold text-[#587449] mb-1">流程</p>
+ <p class="text-sm text-gray-700 leading-relaxed">第一次看診評估是否懷疑氣喘；確認後第二次回診收案，安排肺功能檢查（本院安排 6 歲以上施測，約 5～10 分鐘）。<a href="#visit-flow" class="text-[#587449] underline">流程細節</a></p>
+ </div>
+ <div class="bg-[#fdeeee] border border-[#f5c6c6] rounded-xl p-4">
+ <p class="text-xs font-bold text-[#c0392b] mb-1">急症提醒</p>
+ <p class="text-sm text-gray-700 leading-relaxed">呼吸困難、明顯喘鳴、嘴唇發紫、胸口凹陷，或氣喘發作時平常用藥無法緩解，請直接就醫或急診。<a href="#red-flags" class="text-[#c0392b] underline">完整清單</a></p>
+ </div>
+ </div>
+
  <div class="space-y-7 text-gray-700 font-chinese leading-relaxed text-sm md:text-base">
 
  <div>
@@ -402,7 +422,7 @@ body{padding-bottom:76px}
  </div>
 
  <div>
- <h2 class="text-lg md:text-xl font-bold text-gray-800 mb-2 font-chinese">在立欣做肺功能檢查：看診流程與當天怎麼做</h2>
+ <h2 id="visit-flow" class="text-lg md:text-xl font-bold text-gray-800 mb-2 font-chinese" style="scroll-margin-top:80px">在立欣做肺功能檢查：看診流程與當天怎麼做</h2>
  <p class="mb-1">1. <strong>第一次看診</strong>：醫師依咳嗽、喘的症狀與病史，評估是否懷疑氣喘。</p>
  <p class="mb-2">2. <strong>確認是氣喘後，第二次回診收案</strong>：納入氣喘長期追蹤，並安排肺功能檢查。</p>
  <p class="mb-2">・<strong>領藥天數</strong>：氣喘噴劑、鼻過敏噴劑與過敏口服藥，本院最多開 28 天，無法開立慢性病連續處方箋。</p>
@@ -419,7 +439,7 @@ body{padding-bottom:76px}
  </div>
 
  <div class="bg-[#fdeeee] border border-[#f5c6c6] rounded-xl p-5">
- <h2 class="text-lg md:text-xl font-bold text-[#c0392b] mb-2 font-chinese">⚠️ 出現這些情況，請盡快就醫</h2>
+ <h2 id="red-flags" class="text-lg md:text-xl font-bold text-[#c0392b] mb-2 font-chinese" style="scroll-margin-top:80px">⚠️ 出現這些情況，請盡快就醫</h2>
  <p class="mb-1">・<strong>呼吸困難、明顯喘鳴、嘴唇發紫、胸口凹陷</strong></p>
  <p class="mb-1">・氣喘急性發作、平常用藥無法緩解</p>
  <p>・高燒不退、活力明顯變差。這些情況請直接就醫或急診，不要等待。</p>
@@ -490,7 +510,7 @@ body{padding-bottom:76px}
  <div class="flex flex-col sm:flex-row gap-3 justify-center">
  <a href="https://lhpedclinic.booknow.com.tw/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-white text-[#587449] px-6 py-3 rounded-full font-chinese font-bold hover:-translate-y-0.5 transition">📅 前往網路預約</a>
  <a href="tel:062516086" class="inline-flex items-center justify-center gap-2 bg-white text-[#587449] px-6 py-3 rounded-full font-chinese font-bold hover:-translate-y-0.5 transition">📞 06-2516086</a>
- <a href="https://line.me/R/ti/p/@lhpedclinic" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-[#06C755] text-white px-6 py-3 rounded-full font-chinese font-bold hover:-translate-y-0.5 transition">LINE 預約 @lhpedclinic</a>
+ <a href="https://line.me/R/ti/p/@lhpedclinic" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-[#06C755] text-white px-6 py-3 rounded-full font-chinese font-bold hover:-translate-y-0.5 transition">LINE 洽詢 @lhpedclinic</a>
  </div>
  </div>
 
@@ -590,11 +610,15 @@ body{padding-bottom:76px}
  </svg>
  <span>撥打電話</span>
  </a>
- <a href="https://line.me/R/ti/p/@lhpedclinic" target="_blank" rel="noopener" class="mobile-cta mobile-cta-line" aria-label="加入 LINE 預約">
+ <a href="https://line.me/R/ti/p/@lhpedclinic" target="_blank" rel="noopener" class="mobile-cta mobile-cta-line" aria-label="加入 LINE 洽詢">
  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
  <path d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
  </svg>
- <span>LINE 預約</span>
+ <span>LINE 洽詢</span>
+ </a>
+ <a href="https://lhpedclinic.booknow.com.tw/" target="_blank" rel="noopener" class="mobile-cta mobile-cta-book" aria-label="線上預約掛號（另開 BookNow 預約頁）">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>
+  <span>線上預約</span>
  </a>
  </div>
 </body>

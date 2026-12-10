@@ -249,7 +249,7 @@
 #mobile-cta-bar .mobile-cta{flex:1;display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.85rem .5rem;border-radius:9999px;font-family:'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif;font-weight:700;font-size:.95rem;text-decoration:none;color:#fff;min-height:48px;transition:transform .15s,box-shadow .15s}
 #mobile-cta-bar .mobile-cta:active{transform:scale(.97)}
 #mobile-cta-bar .mobile-cta-phone{background:linear-gradient(135deg,#7C9A6E 0%,#5a7a50 100%);box-shadow:0 4px 12px rgba(124,154,110,.4)}
-#mobile-cta-bar .mobile-cta-line{background:linear-gradient(135deg,#06C755 0%,#00B900 100%);box-shadow:0 4px 12px rgba(6,199,85,.4)}
+#mobile-cta-bar .mobile-cta-line{background:linear-gradient(135deg,#06C755 0%,#00B900 100%);box-shadow:0 4px 12px rgba(6,199,85,.4)}#mobile-cta-bar .mobile-cta-book{background:linear-gradient(135deg,#9a6b1e 0%,#7d5716 100%);box-shadow:0 4px 12px rgba(154,107,30,.4)}@media (max-width:389px){#mobile-cta-bar .mobile-cta{font-size:.85rem;gap:.25rem;padding:.85rem .3rem}#mobile-cta-bar .mobile-cta svg{width:18px;height:18px}}
 body{padding-bottom:76px}
 #fab-group{bottom:88px!important}
 }
@@ -348,6 +348,26 @@ body{padding-bottom:76px}
  <p class="speakable-summary text-gray-700 font-chinese text-sm md:text-base leading-relaxed">立欣診所配合國民健康署「<strong>兒童發展篩檢服務</strong>」，為<strong>未滿 7 歲</strong>兒童提供<strong>6 次公費發展篩檢</strong>，檢視<strong>粗大動作、精細動作、語言認知、社會發展</strong>四大面向。由<strong>接受過標準化篩檢工具訓練的醫師</strong>施測，約 <strong>10–15 分鐘</strong>，當天請帶<strong>健保卡與兒童健康手冊</strong>（缺一即無法施測），每個時段只安排 1 位兒童。篩檢結果需要進一步評估時，本院協助<strong>轉介大醫院兒童發展聯合評估中心</strong>。台南市北區育德路 467 號，電話 06-2516086。</p>
  </div>
 
+ <!-- 看診前四點摘要（2026-12-10：服務頁標準化，內容取自本頁既有段落；卡片內容改動時須與下方原段落一致） -->
+ <div data-svc-glance class="grid sm:grid-cols-2 gap-3 mb-8" role="group" aria-label="看診前先看這四點">
+ <div class="bg-white border border-[#A8C69F] rounded-xl p-4">
+ <p class="text-xs font-bold text-[#587449] mb-1">適合誰</p>
+ <p class="text-sm text-gray-700 leading-relaxed">未滿 7 歲、具健保身分的兒童，6 個時程各有 1 次公費篩檢。</p>
+ </div>
+ <div class="bg-white border border-[#A8C69F] rounded-xl p-4">
+ <p class="text-xs font-bold text-[#587449] mb-1">看診內容</p>
+ <p class="text-sm text-gray-700 leading-relaxed">醫師用標準化篩檢工具，看粗大動作、精細動作、語言認知、社會發展四個面向。篩檢結果不是診斷。</p>
+ </div>
+ <div class="bg-white border border-[#A8C69F] rounded-xl p-4">
+ <p class="text-xs font-bold text-[#587449] mb-1">流程</p>
+ <p class="text-sm text-gray-700 leading-relaxed">預約施測時段（每個時段只安排 1 位兒童），當天帶健保卡與兒童健康手冊，施測約 10–15 分鐘。需要進一步評估時協助轉介。<a href="#visit-flow" class="text-[#587449] underline">流程細節</a></p>
+ </div>
+ <div class="bg-[#fdeeee] border border-[#f5c6c6] rounded-xl p-4">
+ <p class="text-xs font-bold text-[#c0392b] mb-1">急症提醒</p>
+ <p class="text-sm text-gray-700 leading-relaxed">呼吸困難、抽搐、意識改變或活力明顯變差，請直接告知櫃檯；情況危急請撥打 119 或前往急診。<a href="#red-flags" class="text-[#c0392b] underline">完整清單</a></p>
+ </div>
+ </div>
+
  <div class="space-y-7 text-gray-700 font-chinese leading-relaxed text-sm md:text-base">
 
  <div>
@@ -374,7 +394,7 @@ body{padding-bottom:76px}
  </div>
 
  <div>
- <h2 class="text-lg md:text-xl font-bold text-gray-800 mb-2 font-chinese">篩檢當天怎麼進行？</h2>
+ <h2 id="visit-flow" class="text-lg md:text-xl font-bold text-gray-800 mb-2 font-chinese" style="scroll-margin-top:80px">篩檢當天怎麼進行？</h2>
  <p class="mb-1">・<strong>施測時間約 10–15 分鐘</strong>，由<strong>接受過標準化篩檢工具訓練的醫師</strong>依工具與孩子互動、觀察表現，並詢問家長平常在家的觀察。</p>
  <p class="mb-1">・當天請帶<strong>健保卡</strong>與<strong>兒童健康手冊</strong>，<strong>兩樣都要帶，缺一即無法施測</strong>。</p>
  <p class="mb-1">・因為施測需要孩子配合操作，<strong>每個時段只安排 1 位兒童</strong>；家中有 2 位兒童要施測，請分別預約 2 個時段。</p>
@@ -405,7 +425,7 @@ body{padding-bottom:76px}
  </div>
 
  <div class="bg-[#fdeeee] border border-[#f5c6c6] rounded-xl p-5">
- <h2 class="text-lg md:text-xl font-bold text-[#c0392b] mb-2 font-chinese">⚠️ 這些情況不要等到下一次篩檢時程</h2>
+ <h2 id="red-flags" class="text-lg md:text-xl font-bold text-[#c0392b] mb-2 font-chinese" style="scroll-margin-top:80px">⚠️ 這些情況不要等到下一次篩檢時程</h2>
  <p class="mb-1">・兒童健康手冊各分齡「家長紀錄事項」中以<strong>紅色 ※ 標示的發展警訊題項</strong>，只要有做不到的。</p>
  <p class="mb-1">・孩子<strong>原本會的能力退步</strong>（本來會說的詞不說了、本來會走變得不走）。</p>
  <p class="mb-2">・和同齡孩子相比，你明顯覺得「哪裡不太一樣」——家長的直覺值得被認真看待，帶來門診說給醫師聽。</p>
@@ -556,11 +576,15 @@ body{padding-bottom:76px}
  </svg>
  <span>撥打電話</span>
  </a>
- <a href="https://line.me/R/ti/p/@lhpedclinic" target="_blank" rel="noopener" class="mobile-cta mobile-cta-line" aria-label="加入 LINE 預約">
+ <a href="https://line.me/R/ti/p/@lhpedclinic" target="_blank" rel="noopener" class="mobile-cta mobile-cta-line" aria-label="加入 LINE 洽詢">
  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
  <path d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
  </svg>
- <span>LINE 預約</span>
+ <span>LINE 洽詢</span>
+ </a>
+ <a href="https://lhpedclinic.booknow.com.tw/" target="_blank" rel="noopener" class="mobile-cta mobile-cta-book" aria-label="線上預約掛號（另開 BookNow 預約頁）">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>
+  <span>線上預約</span>
  </a>
  </div>
 </body>

@@ -1160,6 +1160,15 @@
  background: linear-gradient(135deg, #06C755 0%, #00B900 100%);
  box-shadow: 0 4px 12px rgba(6, 199, 85, 0.4);
  }
+ #mobile-cta-bar .mobile-cta-book {
+  background: linear-gradient(135deg, #9a6b1e 0%, #7d5716 100%);
+  box-shadow: 0 4px 12px rgba(154, 107, 30, 0.4);
+ }
+ /* 三顆鈕：小螢幕（<390px）縮字與圖示避免擠出 */
+ @media (max-width: 389px) {
+  #mobile-cta-bar .mobile-cta { font-size: 0.85rem; gap: 0.25rem; padding: 0.85rem 0.3rem; }
+  #mobile-cta-bar .mobile-cta svg { width: 18px; height: 18px; }
+ }
 
  /* 因為底部固定 CTA bar 約 68px，body 加底部 padding 避免內容被遮擋 */
  body {
@@ -2354,6 +2363,13 @@
  <div class="mb-8">
  <p class="text-sm text-gray-500 font-chinese mb-3 font-semibold">您今天是為了什麼而來？</p>
  <div class="grid grid-cols-2 gap-2">
+ <a href="/services/weekend-pediatrics.html" onclick="trackCTA('Audience_Acute')" class="audience-card flex items-center gap-2 bg-white border border-[#A8C69F] rounded-2xl px-3 py-3 hover:bg-[#f0f7ed] hover:border-[#7C9A6E] transition-all shadow-sm" style="text-decoration:none;">
+ <span class="text-xl">🤒</span>
+ <div>
+ <p class="text-xs font-bold text-gray-800 font-chinese leading-tight">發燒・咳嗽・吐瀉</p>
+ <p class="text-xs text-gray-500 font-chinese">夜診到 21:30・週末也看診</p>
+ </div>
+ </a>
  <a href="#services" onclick="trackCTA('Audience_Baby')" class="audience-card flex items-center gap-2 bg-white border border-[#A8C69F] rounded-2xl px-3 py-3 hover:bg-[#f0f7ed] hover:border-[#7C9A6E] transition-all shadow-sm" style="text-decoration:none;">
  <span class="text-xl">🍼</span>
  <div>
@@ -2382,7 +2398,7 @@
  <p class="text-xs text-gray-500 font-chinese">InBody・體重管理</p>
  </div>
  </a>
- <a href="/services/family-medicine.html" onclick="trackCTA('Audience_FamilyMed')" class="audience-card flex items-center gap-2 bg-white border border-[#A8C69F] rounded-2xl px-3 py-3 hover:bg-[#f0f7ed] hover:border-[#7C9A6E] transition-all shadow-sm" style="text-decoration:none;grid-column:span 2 / span 2;">
+ <a href="/services/family-medicine.html" onclick="trackCTA('Audience_FamilyMed')" class="audience-card flex items-center gap-2 bg-white border border-[#A8C69F] rounded-2xl px-3 py-3 hover:bg-[#f0f7ed] hover:border-[#7C9A6E] transition-all shadow-sm" style="text-decoration:none;">
  <span class="text-xl">🩺</span>
  <div>
  <p class="text-xs font-bold text-gray-800 font-chinese leading-tight">成人家醫・慢性病</p>
@@ -2409,6 +2425,36 @@
  class="float-animation w-full h-full object-contain"
  loading="eager" fetchpriority="high" decoding="async"
  style="filter:drop-shadow(0px 6px 14px rgba(0,0,0,0.12));">
+ </div>
+ </section>
+
+ <!-- 首屏證據卡（2026-12-10y：外部藍圖第 03 項「信任證據前置」；只用 #eeat-credentials／#in-clinic-tests 已核可之事實，資格用語不可縮寫成「國泰新生兒次專科」——證書由台灣新生兒科醫學會核發，國泰是受訓醫院） -->
+ <section aria-label="醫師訓練與院內設備" class="bg-white py-6">
+ <div class="container mx-auto px-4">
+ <div class="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-5xl mx-auto">
+ <a href="#eeat-credentials" onclick="trackCTA('Evidence_Allergy')" class="block bg-white border border-[#A8C69F] rounded-xl p-4 hover:bg-[#f0f7ed] transition-all" style="text-decoration:none;">
+ <p class="text-sm font-bold text-[#587449] font-chinese mb-1">過敏氣喘</p>
+ <p class="text-xs text-gray-600 font-chinese leading-relaxed">蔡宗儒院長</p>
+ <p class="text-xs text-gray-600 font-chinese leading-relaxed">台北馬偕醫院兒童過敏氣喘免疫風濕科研究醫師</p>
+ </a>
+ <a href="#eeat-credentials" onclick="trackCTA('Evidence_Newborn')" class="block bg-white border border-[#A8C69F] rounded-xl p-4 hover:bg-[#f0f7ed] transition-all" style="text-decoration:none;">
+ <p class="text-sm font-bold text-[#587449] font-chinese mb-1">新生兒照護</p>
+ <p class="text-xs text-gray-600 font-chinese leading-relaxed">李佳玲醫師</p>
+ <p class="text-xs text-gray-600 font-chinese leading-relaxed">新生兒科專科醫師（台灣新生兒科醫學會）</p>
+ <p class="text-xs text-gray-600 font-chinese leading-relaxed">國泰醫院新生兒次專科研究醫師訓練</p>
+ </a>
+ <a href="#in-clinic-tests" onclick="trackCTA('Evidence_LungTest')" class="block bg-white border border-[#A8C69F] rounded-xl p-4 hover:bg-[#f0f7ed] transition-all" style="text-decoration:none;">
+ <p class="text-sm font-bold text-[#587449] font-chinese mb-1">院內肺功能檢查</p>
+ <p class="text-xs text-gray-600 font-chinese leading-relaxed">久咳、夜咳可以客觀評估</p>
+ <p class="text-xs text-gray-600 font-chinese leading-relaxed">本院安排 6 歲以上的孩子施測</p>
+ </a>
+ <a href="#schedule" onclick="trackCTA('Evidence_Hours')" class="block bg-white border border-[#A8C69F] rounded-xl p-4 hover:bg-[#f0f7ed] transition-all" style="text-decoration:none;">
+ <p class="text-sm font-bold text-[#587449] font-chinese mb-1">夜診與週末門診</p>
+ <p class="text-xs text-gray-600 font-chinese leading-relaxed">平日夜診到 21:30</p>
+ <p class="text-xs text-gray-600 font-chinese leading-relaxed">週六、週日也有門診</p>
+ </a>
+ </div>
+ <p class="text-center text-xs text-gray-500 font-chinese mt-3">醫師證書字號與完整學經歷，可到<a href="#eeat-credentials" class="text-[#587449] underline">醫師資歷與專業認證</a>查證</p>
  </div>
  </section>
 
@@ -2512,7 +2558,7 @@
 
  <!-- 公告⑤：2026-09-24 本年度 5 款品項總覽。院長指定置頂，並確認用「沒寫價錢的那張」＝沿用 news/flu-vaccine-2026 既有主圖
       （images/flu-vaccine-2026-20261017-infographic*；09-30、10-17 換圖〔10-17：能伏鼻蓋「已售完」章〕皆改新檔名以避開瀏覽器／SW 舊圖快取，不另複製進 images/notice/，避免同圖兩份）。 -->
- <div class="notice-item max-w-3xl mx-auto fade-in-up" data-expires="2027-03-31">
+ <div class="notice-item max-w-3xl mx-auto fade-in-up" data-expires="2027-03-31" data-kb-title="2026 自費流感疫苗資訊與今日公費流感疫苗品牌查詢方式｜2026 年 9 月 24 日">
  <p class="text-gray-600 font-chinese text-center mb-4">公告日期：<time datetime="2026-09-24">2026 年 9 月 24 日</time></p>
  <button type="button" class="notice-zoom block w-full rounded-3xl overflow-hidden shadow-md hover:shadow-lg border border-gray-100 hover:border-[#A8C69F] transition-all duration-300 bg-white" aria-label="放大檢視 2026 自費流感疫苗資訊圖（5 款廠牌、適用年齡與劑型）" style="padding:0;cursor:zoom-in;">
  <picture>
@@ -2521,7 +2567,7 @@
  </picture>
  </button>
  <p class="text-xs text-gray-500 text-center mt-2 font-chinese">點擊圖片可放大檢視</p>
- <p class="text-sm md:text-base text-gray-600 font-chinese leading-relaxed text-center mt-3">本年度自費流感疫苗共 5 款、皆為三價：GSK <strong>伏流感</strong>、東洋<strong>輔流威護</strong>（細胞培養）、賽諾菲<strong>菲流達</strong>、東洋<strong>輔流禦</strong>（含佐劑，仿單適用 50 歲以上）、AZ <strong>能伏鼻</strong>（鼻腔噴劑、減毒活性，仿單適用 2 歲到未滿 18 歲）。各款到貨時間不同，已到貨的品項見下方公告；東洋輔流威護與賽諾菲菲流達目前已售完；東洋輔流禦本季已售完，不再進貨；AZ 能伏鼻本季已售完，不再進貨。是否適合接種依原廠仿單記載並由醫師評估，發燒或患有急性中重度疾病時建議待病情穩定後再接種，曾對疫苗成分或前一劑發生嚴重過敏反應者不宜接種。自費品項現貨會變動，接種前請先來電 <strong>06-2516086</strong> 或洽官方 LINE <strong>@lhpedclinic</strong> 確認當日品項與可接種時段。</p>
+ <p class="text-sm md:text-base text-gray-600 font-chinese leading-relaxed text-center mt-3">本年度自費流感疫苗共 5 款、皆為三價；東洋輔流威護、賽諾菲菲流達、東洋輔流禦、AZ 能伏鼻目前皆已售完，其中輔流禦與能伏鼻本季不再進貨。公費流感疫苗品牌由政府配發，恕無法指定，可加入「立欣診所」LINE 官方帳號點選「流感疫苗資訊」查詢當日品牌。是否適合接種依原廠仿單記載並由醫師評估，發燒或患有急性中重度疾病時建議待病情穩定後再接種，曾對疫苗成分或前一劑發生嚴重過敏反應者不宜接種。現貨會變動，接種前請先來電 <strong>06-2516086</strong> 或洽官方 LINE <strong>@lhpedclinic</strong> 確認。每日最後一診結束前 1 小時停止疫苗施打：週一至週五 20:30、週六 17:00、週日 20:00。</p>
  <p class="text-center mt-3"><a href="/news/flu-vaccine-2026.html" onclick="trackCTA('FluNotice_Compare2026')" class="inline-flex items-center gap-1 text-sm font-chinese font-semibold text-[#587449]">查看本年度自費流感疫苗品項比較 →</a></p>
  </div>
 
@@ -2534,53 +2580,9 @@
  <!-- 公告⑨（2026-10-08 AZ 能伏鼻現貨、門診時段可直接前來接種）已於 2026-10-17 依院長告知「今年鼻噴式流感疫苗已全數售完」下架
       （比照 09-30b 公告①輔流禦售完下架）。圖檔 images/notice/flu-vaccine-flumist-20261008.* 保留在 repo、不再引用。 -->
 
- <!-- 公告⑧：2026-10-03 公費流感疫苗當日品牌查詢方式（LINE 官方帳號選單「流感疫苗資訊」）。院長對話交付圖＋說明文字，未指定位置 →
-      依本區「公告日期由近到遠」排在置頂的公告⑤（院長指定置頂）之下、公告③之上。說明段前四句為院長原文逐字；
-      末句四但書＋停打時間沿用公告③⑥⑦已上線句（00 §4-2 疫苗但書）。 -->
- <div class="notice-item max-w-3xl mx-auto fade-in-up" data-expires="2027-03-31">
- <p class="text-gray-600 font-chinese text-center mb-4">公告日期：<time datetime="2026-10-03">2026 年 10 月 3 日</time></p>
- <button type="button" class="notice-zoom block w-full rounded-3xl overflow-hidden shadow-md hover:shadow-lg border border-gray-100 hover:border-[#A8C69F] transition-all duration-300 bg-white" aria-label="放大檢視今日公費流感疫苗品牌查詢方式公告圖（打開立欣診所 LINE，點選「流感疫苗資訊」查看當日品牌公告）" style="padding:0;cursor:zoom-in;">
- <picture>
- <source type="image/webp" srcset="/images/notice/flu-vaccine-public-brand-20261003.webp">
- <img src="/images/notice/flu-vaccine-public-brand-20261003.jpg" width="1254" height="1254" loading="lazy" decoding="async" alt="立欣診所公告：今日公費流感疫苗品牌，打開 LINE 輕鬆查！三步驟：①開啟立欣診所 LINE；②點選選單左下角「流感疫苗資訊」；③查看當日品牌公告。公告示意：立欣診所今日公費流感疫苗施打品牌公告，三歲以上、未滿三歲皆依當日公告。品牌及數量依當日配給與現場供應為準。立欣診所小鹿醫師團隊。" class="w-full h-auto">
- </picture>
- </button>
- <p class="text-xs text-gray-500 text-center mt-2 font-chinese">點擊圖片可放大檢視</p>
- <p class="text-sm md:text-base text-gray-600 font-chinese leading-relaxed text-center mt-3">公費流感疫苗的品牌與數量每天可能不同，請以診所當天公告為準。您也可以加入「立欣診所」LINE官方帳號，點選「流感疫苗資訊」查詢最新消息。由於疫苗數量有限，恕無法指定品牌、預約或保留疫苗，敬請見諒。是否適合接種依原廠仿單記載並由醫師評估，發燒或患有急性中重度疾病時建議待病情穩定後再接種，曾對疫苗成分或前一劑發生嚴重過敏反應者不宜接種。每日最後一診結束前 1 小時停止疫苗施打：週一至週五 20:30、週六 17:00、週日 20:00。</p>
- <p class="text-center mt-3"><a href="/news/flu-vaccine-2026.html" onclick="trackCTA('FluNotice_Compare2026')" class="inline-flex items-center gap-1 text-sm font-chinese font-semibold text-[#587449]">查看本年度自費流感疫苗品項比較 →</a></p>
- </div>
-
- <!-- 公告③：2026-09-30 四款到貨總覽（東洋輔流威護／GSK 伏流感／東洋輔流禦〔已售完〕／AZ 能伏鼻）。
-      原 2026-09-24 三款版（flu-vaccine-lineup-20260924）由院長 2026-09-30 交付新圖替換，同批下架公告①輔流禦到貨；2026-10-17 院長再交付能伏鼻蓋「已售完」章版（flu-vaccine-lineup-20261017），公告日期不動；
-      公告日期改 09-30，依「公告日期由近到遠」移到公告⑦（09-29）之上。 -->
- <div class="notice-item max-w-3xl mx-auto fade-in-up" data-expires="2027-03-31">
- <p class="text-gray-600 font-chinese text-center mb-4">公告日期：<time datetime="2026-09-30">2026 年 9 月 30 日</time></p>
- <button type="button" class="notice-zoom block w-full rounded-3xl overflow-hidden shadow-md hover:shadow-lg border border-gray-100 hover:border-[#A8C69F] transition-all duration-300 bg-white" aria-label="放大檢視自費流感疫苗四款到貨公告圖（東洋輔流威護目前已售完；GSK 伏流感；東洋輔流禦本季已售完，不再進貨；AZ 能伏鼻本季已售完，不再進貨）" style="padding:0;cursor:zoom-in;">
- <picture>
- <source type="image/webp" srcset="/images/notice/flu-vaccine-lineup-20261017.webp">
- <img src="/images/notice/flu-vaccine-lineup-20261017.jpg" width="1254" height="1254" loading="lazy" decoding="async" alt="立欣診所公告：自費流感疫苗四款到貨、即刻接種，一起接種，守護自己與家人。東洋輔流威護（Flucelvax），細胞培養，滿 6 個月以上，目前已售完；GSK 伏流感（Fluarix Trivalent），雞蛋培養，滿 6 個月以上；東洋輔流禦（Fluad），熟齡佐劑疫苗，50 歲以上，本季已售完，不再進貨；AZ 能伏鼻（FluMist），鼻噴免針、減毒活性疫苗，2 歲至未滿 18 歲，本季已售完，不再進貨。貼心提醒：每日最後一診結束前 1 小時停止疫苗施打。接種前由醫師評估；兒童劑次依年齡與接種史安排。鼻噴疫苗：有氣喘、喘鳴、免疫功能低下或正在用藥，請先告知醫師。數量有限，請先致電洽詢。立欣診所小鹿醫師團隊，電話 06-2516086，LINE @lhpedclinic。" class="w-full h-auto">
- </picture>
- </button>
- <p class="text-xs text-gray-500 text-center mt-2 font-chinese">點擊圖片可放大檢視</p>
- <p class="text-sm md:text-base text-gray-600 font-chinese leading-relaxed text-center mt-3">本院已到貨四款自費流感疫苗：東洋<strong>輔流威護（Flucelvax）</strong>為細胞培養、GSK <strong>伏流感（Fluarix）</strong>為雞蛋培養，仿單皆適用<strong>滿 6 個月以上</strong>的兒童與成人，其中東洋輔流威護目前已售完；AZ <strong>能伏鼻（FluMist）</strong>為鼻噴、免打針的減毒活性疫苗，仿單適用 <strong>2 歲到未滿 18 歲</strong>，<strong>本季已售完，不再進貨</strong>；東洋<strong>輔流禦（Fluad）</strong>含佐劑、仿單適用 50 歲以上，<strong>本季已售完，不再進貨</strong>。製程與劑型不同不代表保護力有高低之分。未滿 9 歲的孩子本流感季要打 1 劑還是 2 劑，依年齡與過去接種史而定，就診請帶兒童健康手冊由醫師確認；孩子若選擇鼻噴疫苗，有氣喘、喘鳴、免疫功能低下或正在用藥，請先告訴醫師。是否適合接種依原廠仿單記載並由醫師評估，發燒或患有急性中重度疾病時建議待病情穩定後再接種，曾對疫苗成分或前一劑發生嚴重過敏反應者不宜接種。每日最後一診結束前 1 小時停止疫苗施打：週一至週五 20:30、週六 17:00、週日 20:00；自費品項現貨會變動，接種前請先來電 <strong>06-2516086</strong> 或洽官方 LINE <strong>@lhpedclinic</strong> 確認當日品項與可接種時段。</p>
- <p class="text-center mt-3"><a href="/news/flu-vaccine-2026.html" onclick="trackCTA('FluNotice_Compare2026')" class="inline-flex items-center gap-1 text-sm font-chinese font-semibold text-[#587449]">查看本年度自費流感疫苗品項比較 →</a></p>
- </div>
-
- <!-- 公告⑥：2026-09-26「流感疫苗 5 大問」（公費資格／兒童劑次／鼻噴／自費 5 款／含佐劑）。
-      院長 2026-09-26 指定位置：公告③（三款到貨總覽）之下、公告④（GSK 伏流感）之上＝第三則；
-      **位置依院長指定、不依公告日期排序**。圖走 images/notice/ 慣例（原生 1254²、webp q84／jpg q88、只轉檔不重繪）。 -->
- <div class="notice-item max-w-3xl mx-auto fade-in-up" data-expires="2027-03-31">
- <p class="text-gray-600 font-chinese text-center mb-4">公告日期：<time datetime="2026-09-26">2026 年 9 月 26 日</time></p>
- <button type="button" class="notice-zoom block w-full rounded-3xl overflow-hidden shadow-md hover:shadow-lg border border-gray-100 hover:border-[#A8C69F] transition-all duration-300 bg-white" aria-label="放大檢視流感疫苗 5 大問資訊圖（公費資格、兒童劑次、鼻噴疫苗、自費選擇、長輩含佐劑疫苗）" style="padding:0;cursor:zoom-in;">
- <picture>
- <source type="image/webp" srcset="/images/notice/flu-vaccine-5qa-20260926b.webp">
- <img src="/images/notice/flu-vaccine-5qa-20260926b.jpg" width="1254" height="1254" loading="lazy" decoding="async" alt="立欣診所：流感疫苗 5 大問，2026 家長與長輩接種前必看。①我有公費資格嗎？公費流感疫苗 10/1 起開打，幼兒、學生、長者、孕婦等依疾管署對象與階段接種。②孩子要打幾劑？未滿 9 歲依接種紀錄判定，需 2 劑者至少間隔 4 週，請帶兒童健康手冊。③可以選鼻噴嗎？2 歲到未滿 18 歲、減毒活性，疾病史與目前用藥先告知醫師。④自費有哪些選擇？伏流感、輔流威護、菲流達、輔流禦、能伏鼻，五款皆三價，依年齡與健康評估。⑤長輩想選含佐劑？公費加強型提供機構內 65 歲以上受照顧者；自費輔流禦 50 歲以上，由醫師評估。每日最後一診結束前 1 小時停止疫苗施打；到貨、品項與時段請先來電確認，接種依公告、仿單與醫師評估。立欣診所小鹿醫師團隊，台南市北區育德路 467 號，電話 06-2516086，LINE @lhpedclinic。" class="w-full h-auto">
- </picture>
- </button>
- <p class="text-xs text-gray-500 text-center mt-2 font-chinese">點擊圖片可放大檢視</p>
- <p class="text-sm md:text-base text-gray-600 font-chinese leading-relaxed text-center mt-3">接種前家長與長輩常問的 5 件事：<strong>公費流感疫苗</strong>自 10 月 1 日起依疾管署公告的對象與階段開打；未滿 9 歲的孩子要打 1 劑還是 2 劑依過去接種紀錄判定，需 2 劑者至少間隔 4 週，就診請帶兒童健康手冊；鼻噴的<strong>能伏鼻</strong>為減毒活性疫苗，仿單適用 2 歲到未滿 18 歲，有疾病史或目前用藥請先告知醫師；自費共伏流感、輔流威護、菲流達、輔流禦、能伏鼻 5 款、皆為三價；含佐劑疫苗方面，公費免疫加強型提供給機構內 65 歲以上受照顧者，自費<strong>輔流禦</strong>仿單適用 50 歲以上。是否適合接種依原廠仿單記載並由醫師評估，發燒或患有急性中重度疾病時建議待病情穩定後再接種，曾對疫苗成分或前一劑發生嚴重過敏反應者不宜接種。每日最後一診結束前 1 小時停止疫苗施打：週一至週五 20:30、週六 17:00、週日 20:00；自費品項現貨會變動，接種前請先來電 <strong>06-2516086</strong> 或洽官方 LINE <strong>@lhpedclinic</strong> 確認當日品項與可接種時段。</p>
- <p class="text-center mt-3"><a href="/news/flu-vaccine-2026.html" onclick="trackCTA('FluNotice_Compare2026')" class="inline-flex items-center gap-1 text-sm font-chinese font-semibold text-[#587449]">查看本年度自費流感疫苗品項比較 →</a></p>
- </div>
+ <!-- 2026-12-10n 流感季尾聲首頁縮減（院長逐字核可摘要、指令「照用」）：公告⑤說明段改為摘要（併入公告⑧「公費品牌無法指定＋LINE「流感疫苗資訊」查詢」一句），
+      同批下架公告⑧（2026-10-03 公費當日品牌查詢）、公告③（2026-09-30 四款到貨總覽）、公告⑥（2026-09-26 流感疫苗 5 大問）；
+      詳細內容在 news/flu-vaccine-2026.html。圖檔 images/notice/flu-vaccine-public-brand-20261003.*、flu-vaccine-lineup-20261017.*、flu-vaccine-5qa-20260926b.* 保留在 repo、不再引用。 -->
 
  <!-- 公告④（2026-09-24 GSK 伏流感到貨）已於 2026-11-22 依院長指令「把伏流感、菲流達到貨公告撤銷」下架（比照 10-17 公告⑨）。
       圖檔 images/notice/flu-vaccine-fluarix-20260924.* 保留在 repo、不再引用。 -->
@@ -3921,7 +3923,7 @@
  </div>
  </div>
  <div class="mt-4 flex items-center justify-between flex-wrap gap-2">
- <a href="https://line.me/R/ti/p/@lhpedclinic" target="_blank" rel="noopener" class="text-[#587449] font-semibold text-sm font-chinese hover:underline">💬 LINE 預約蔡宗儒院長氣喘門診 →</a>
+ <a href="https://line.me/R/ti/p/@lhpedclinic" target="_blank" rel="noopener" class="text-[#587449] font-semibold text-sm font-chinese hover:underline">💬 LINE 洽詢蔡宗儒院長氣喘門診 →</a>
  <button class="health-tip-toggle text-xs text-[#587449] border border-[#A8C69F] rounded-full px-3 py-1 font-chinese hover:bg-[#f0f7ed] transition" onclick="toggleHealthTip(this)">閱讀完整說明 ▾</button>
  </div>
  </article>
@@ -3996,7 +3998,7 @@
  </div>
  </div>
  <div class="mt-4 flex items-center justify-between flex-wrap gap-2">
- <a href="https://line.me/R/ti/p/@lhpedclinic" target="_blank" rel="noopener" class="text-[#587449] font-semibold text-sm font-chinese hover:underline">💬 LINE 預約異膚門診 →</a>
+ <a href="https://line.me/R/ti/p/@lhpedclinic" target="_blank" rel="noopener" class="text-[#587449] font-semibold text-sm font-chinese hover:underline">💬 LINE 洽詢異膚門診 →</a>
  <button class="health-tip-toggle text-xs text-[#587449] border border-[#A8C69F] rounded-full px-3 py-1 font-chinese hover:bg-[#f0f7ed] transition" onclick="toggleHealthTip(this)">閱讀完整說明 ▾</button>
  </div>
  </article>
@@ -6215,11 +6217,15 @@ LINE：<a href="https://line.me/R/ti/p/@lhpedclinic" target="_blank" rel="noopen
  </svg>
  <span>撥打電話</span>
  </a>
- <a href="https://line.me/R/ti/p/@lhpedclinic" target="_blank" rel="noopener" onclick="trackCTA('Sticky_LINE')" class="mobile-cta mobile-cta-line" aria-label="加入 LINE 預約">
+ <a href="https://line.me/R/ti/p/@lhpedclinic" target="_blank" rel="noopener" onclick="trackCTA('Sticky_LINE')" class="mobile-cta mobile-cta-line" aria-label="加入 LINE 洽詢">
  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
  <path d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
  </svg>
- <span>LINE 預約</span>
+ <span>LINE 洽詢</span>
+ </a>
+ <a href="https://lhpedclinic.booknow.com.tw/" target="_blank" rel="noopener" onclick="trackCTA('Sticky_Booking')" class="mobile-cta mobile-cta-book" aria-label="線上預約掛號（另開 BookNow 預約頁）">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>
+  <span>線上預約</span>
  </a>
  </div>
 
