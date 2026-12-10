@@ -595,6 +595,7 @@
   </url>
   <url>
     <loc>https://lhpedclinic.com.tw/health/growing-pains.html</loc>
+    <image:image><image:loc>https://lhpedclinic.com.tw/images/growing-pains-infographic.jpg</image:loc></image:image>
     <lastmod>2026-10-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1031,6 +1032,7 @@
   </url>
   <url>
     <loc>https://lhpedclinic.com.tw/health/adult-gerd.html</loc>
+    <image:image><image:loc>https://lhpedclinic.com.tw/images/adult-gerd-infographic.jpg</image:loc></image:image>
     <lastmod>2026-10-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
