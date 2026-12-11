@@ -2,13 +2,13 @@
  "meta": {
   "source": {
    "kb": "AI客服知識庫_立欣診所_正本_20260924.md",
-   "kb_sha256": "1e426edf4a1e00f9ef9f8c452a01ad5096ef6f204a897934d004f379d0621191"
+   "kb_sha256": "684c3f4e684c317eecf170ef36a5760a24256c32174f9e7c303bf13f2f115c06"
   },
-  "knowledge_sha256": "e069a3cd2a89250d2d6c6d5dd2e89c78eac565083f8c83b7b288745d59774619",
+  "knowledge_sha256": "820a6fa629b56e715eee2f512693874efeec1111ae96953c6c288bae7f04f5e9",
   "reviewed_at": "2026-09-24",
   "site": "https://lhpedclinic.com.tw",
   "counts": {
-   "faq": 1474,
+   "faq": 1481,
    "ops": 8,
    "notice": 3,
    "navigation": 1
@@ -8983,6 +8983,34 @@
   {
    "id": "Q568",
    "kind": "faq",
+   "title": "小孩尿尿會痛、頻尿、一直想尿，是泌尿道感染嗎？",
+   "questions": [
+    "小孩尿尿會痛、頻尿、一直想尿，是泌尿道感染嗎？"
+   ],
+   "answer": "有可能。會表達的孩子得到泌尿道感染時，常見解尿時痛或有灼熱感、頻尿、一直有尿意卻尿不多、下腹部悶痛；本來已經不尿床的孩子突然又開始尿床，也是家長容易忽略的線索。是不是泌尿道感染，要靠尿液常規檢查與尿液細菌培養合起來判讀，是否需要驗尿由醫師依症狀評估。",
+   "kb_answer": "有可能。會表達的孩子得到泌尿道感染時，常見解尿時痛或有灼熱感、頻尿、一直有尿意卻尿不多、下腹部悶痛；本來已經不尿床的孩子突然又開始尿床，也是家長容易忽略的線索。是不是泌尿道感染，要靠尿液常規檢查與尿液細菌培養合起來判讀，是否需要驗尿由醫師依症狀評估。",
+   "page": "小孩發燒查不出原因、尿尿會痛？兒童泌尿道感染症狀與檢查",
+   "source_url": "https://lhpedclinic.com.tw/health/child-uti.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q569",
+   "kind": "faq",
+   "title": "小孩尿尿有血、尿有異味（尿很臭）或混濁，要盡快看醫生嗎？",
+   "questions": [
+    "小孩尿尿有血、尿有異味（尿很臭）或混濁，要盡快看醫生嗎？"
+   ],
+   "answer": "尿中帶血，或尿液持續混濁、氣味明顯改變並合併發燒，都屬於應盡快就醫的情況。還不會表達的幼兒得到泌尿道感染時，換尿布可能發現尿液的味道變重或看起來混濁。立欣診所院內備有全自動尿液分析儀，可做尿液常規檢查，協助評估泌尿道感染、血尿、蛋白尿等狀況；是否需要驗尿由醫師依症狀評估。",
+   "kb_answer": "尿中帶血，或尿液持續混濁、氣味明顯改變並合併發燒，都屬於應盡快就醫的情況。還不會表達的幼兒得到泌尿道感染時，換尿布可能發現尿液的味道變重或看起來混濁。立欣診所院內備有全自動尿液分析儀，可做尿液常規檢查，協助評估泌尿道感染、血尿、蛋白尿等狀況；是否需要驗尿由醫師依症狀評估。",
+   "page": "小孩發燒查不出原因、尿尿會痛？兒童泌尿道感染症狀與檢查",
+   "source_url": "https://lhpedclinic.com.tw/health/child-uti.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q570",
+   "kind": "faq",
    "title": "台南哪裡可以幫小孩驗尿、評估泌尿道感染？",
    "questions": [
     "台南哪裡可以幫小孩驗尿、評估泌尿道感染？"
@@ -8995,7 +9023,7 @@
    "seasonal": false
   },
   {
-   "id": "Q569",
+   "id": "Q571",
    "kind": "faq",
    "title": "怎麼知道小朋友是不是在喘？",
    "questions": [
@@ -9009,7 +9037,7 @@
    "seasonal": false
   },
   {
-   "id": "Q570",
+   "id": "Q572",
    "kind": "faq",
    "title": "怎麼數孩子的呼吸次數？幾下算太快？",
    "questions": [
@@ -9023,7 +9051,7 @@
    "seasonal": false
   },
   {
-   "id": "Q571",
+   "id": "Q573",
    "kind": "faq",
    "title": "孩子呼吸有咻咻聲，一定是氣喘嗎？",
    "questions": [
@@ -9037,7 +9065,7 @@
    "seasonal": false
   },
   {
-   "id": "Q572",
+   "id": "Q574",
    "kind": "faq",
    "title": "出現哪些情形要立刻帶孩子就醫？",
    "questions": [
@@ -9051,7 +9079,7 @@
    "seasonal": false
   },
   {
-   "id": "Q573",
+   "id": "Q575",
    "kind": "faq",
    "title": "反覆喘需要做什麼檢查？",
    "questions": [
@@ -9065,7 +9093,7 @@
    "seasonal": false
   },
   {
-   "id": "Q574",
+   "id": "Q576",
    "kind": "faq",
    "title": "台南哪裡可以評估孩子的喘或氣喘？",
    "questions": [
@@ -9079,7 +9107,7 @@
    "seasonal": false
   },
   {
-   "id": "Q575",
+   "id": "Q577",
    "kind": "faq",
    "title": "什麼是「喘」？孩子會喘就是氣喘嗎？",
    "questions": [
@@ -9093,7 +9121,7 @@
    "seasonal": false
   },
   {
-   "id": "Q576",
+   "id": "Q578",
    "kind": "faq",
    "title": "小朋友為什麼會喘？喘鳴常見的原因有哪些？",
    "questions": [
@@ -9107,7 +9135,7 @@
    "seasonal": false
   },
   {
-   "id": "Q577",
+   "id": "Q579",
    "kind": "faq",
    "title": "怎麼判斷我的孩子是不是過重或肥胖？",
    "questions": [
@@ -9121,7 +9149,7 @@
    "seasonal": false
   },
   {
-   "id": "Q578",
+   "id": "Q580",
    "kind": "faq",
    "title": "孩子胖是不是吃太多、少吃一點就好？",
    "questions": [
@@ -9135,7 +9163,7 @@
    "seasonal": false
   },
   {
-   "id": "Q579",
+   "id": "Q581",
    "kind": "faq",
    "title": "小時候胖會自己瘦回來嗎？",
    "questions": [
@@ -9149,7 +9177,7 @@
    "seasonal": false
   },
   {
-   "id": "Q580",
+   "id": "Q582",
    "kind": "faq",
    "title": "家長可以怎麼幫孩子？",
    "questions": [
@@ -9163,7 +9191,7 @@
    "seasonal": false
   },
   {
-   "id": "Q581",
+   "id": "Q583",
    "kind": "faq",
    "title": "可以讓孩子節食或吃減重藥嗎？",
    "questions": [
@@ -9177,7 +9205,7 @@
    "seasonal": false
   },
   {
-   "id": "Q582",
+   "id": "Q584",
    "kind": "faq",
    "title": "台南哪裡可以評估孩子的體位與成長？",
    "questions": [
@@ -9191,7 +9219,7 @@
    "seasonal": false
   },
   {
-   "id": "Q583",
+   "id": "Q585",
    "kind": "faq",
    "title": "螢幕時間和睡眠會影響孩子的體重嗎？",
    "questions": [
@@ -9205,7 +9233,7 @@
    "seasonal": false
   },
   {
-   "id": "Q584",
+   "id": "Q586",
    "kind": "faq",
    "title": "兒童肥胖可能帶來哪些健康影響？",
    "questions": [
@@ -9219,7 +9247,7 @@
    "seasonal": false
   },
   {
-   "id": "Q585",
+   "id": "Q587",
    "kind": "faq",
    "title": "孩子體重過重，脖子、腋下黑一圈洗不掉要緊嗎？",
    "questions": [
@@ -9233,7 +9261,7 @@
    "seasonal": false
   },
   {
-   "id": "Q586",
+   "id": "Q588",
    "kind": "faq",
    "title": "感冒咳嗽可以吃冰嗎？",
    "questions": [
@@ -9247,7 +9275,7 @@
    "seasonal": false
   },
   {
-   "id": "Q587",
+   "id": "Q589",
    "kind": "faq",
    "title": "吃冰會讓咳嗽變嚴重嗎？",
    "questions": [
@@ -9261,7 +9289,7 @@
    "seasonal": false
   },
   {
-   "id": "Q588",
+   "id": "Q590",
    "kind": "faq",
    "title": "喉嚨痛可以吃冰棒嗎？",
    "questions": [
@@ -9275,7 +9303,7 @@
    "seasonal": false
   },
   {
-   "id": "Q589",
+   "id": "Q591",
    "kind": "faq",
    "title": "有氣喘的孩子可以吃冰嗎？",
    "questions": [
@@ -9289,7 +9317,7 @@
    "seasonal": false
   },
   {
-   "id": "Q590",
+   "id": "Q592",
    "kind": "faq",
    "title": "感冒喝熱的比較好嗎？",
    "questions": [
@@ -9303,7 +9331,7 @@
    "seasonal": false
   },
   {
-   "id": "Q591",
+   "id": "Q593",
    "kind": "faq",
    "title": "感冒咳嗽什麼時候要看醫生？",
    "questions": [
@@ -9317,7 +9345,7 @@
    "seasonal": false
   },
   {
-   "id": "Q592",
+   "id": "Q594",
    "kind": "faq",
    "title": "感冒的時候開始吃維生素C，會好得比較快嗎？",
    "questions": [
@@ -9331,7 +9359,7 @@
    "seasonal": false
   },
   {
-   "id": "Q593",
+   "id": "Q595",
    "kind": "faq",
    "title": "那維生素C 到底要不要補？怎麼補比較合理？",
    "questions": [
@@ -9345,7 +9373,7 @@
    "seasonal": false
   },
   {
-   "id": "Q594",
+   "id": "Q596",
    "kind": "faq",
    "title": "維生素D 跟感冒有關嗎？小孩需要另外補嗎？",
    "questions": [
@@ -9359,7 +9387,7 @@
    "seasonal": false
   },
   {
-   "id": "Q595",
+   "id": "Q597",
    "kind": "faq",
    "title": "聽說鋅可以縮短感冒病程，小孩也適用嗎？",
    "questions": [
@@ -9373,7 +9401,7 @@
    "seasonal": false
   },
   {
-   "id": "Q596",
+   "id": "Q598",
    "kind": "faq",
    "title": "保健食品可以取代感冒藥或醫師開的藥嗎？",
    "questions": [
@@ -9387,7 +9415,7 @@
    "seasonal": false
   },
   {
-   "id": "Q597",
+   "id": "Q599",
    "kind": "faq",
    "title": "小孩感冒都沒食慾，要不要靠營養品把營養補回來？",
    "questions": [
@@ -9401,7 +9429,7 @@
    "seasonal": false
   },
   {
-   "id": "Q598",
+   "id": "Q600",
    "kind": "faq",
    "title": "怎麼看懂維生素產品的標示？會不會不小心吃過量？",
    "questions": [
@@ -9415,7 +9443,7 @@
    "seasonal": false
   },
   {
-   "id": "Q599",
+   "id": "Q601",
    "kind": "faq",
    "title": "哪些人買營養補充品之前一定要先問醫師？",
    "questions": [
@@ -9429,7 +9457,7 @@
    "seasonal": false
   },
   {
-   "id": "Q600",
+   "id": "Q602",
    "kind": "faq",
    "title": "台南北區哪裡可以問孩子的感冒照護與營養補充？",
    "questions": [
@@ -9443,7 +9471,7 @@
    "seasonal": false
   },
   {
-   "id": "Q601",
+   "id": "Q603",
    "kind": "faq",
    "title": "小孩感冒多久會好？咳嗽為什麼拖那麼久？",
    "questions": [
@@ -9457,7 +9485,7 @@
    "seasonal": false
   },
   {
-   "id": "Q602",
+   "id": "Q604",
    "kind": "faq",
    "title": "鼻涕變黃、變綠，是細菌感染嗎？",
    "questions": [
@@ -9471,7 +9499,7 @@
    "seasonal": false
   },
   {
-   "id": "Q603",
+   "id": "Q605",
    "kind": "faq",
    "title": "感冒要吃抗生素嗎？可以自己買感冒藥或止咳藥水給孩子吃嗎？",
    "questions": [
@@ -9485,7 +9513,7 @@
    "seasonal": false
   },
   {
-   "id": "Q604",
+   "id": "Q606",
    "kind": "faq",
    "title": "孩子感冒在家怎麼照顧比較舒服？",
    "questions": [
@@ -9499,7 +9527,7 @@
    "seasonal": false
   },
   {
-   "id": "Q605",
+   "id": "Q607",
    "kind": "faq",
    "title": "孩子感冒，什麼時候要帶去看醫生？",
    "questions": [
@@ -9513,7 +9541,7 @@
    "seasonal": false
   },
   {
-   "id": "Q606",
+   "id": "Q608",
    "kind": "faq",
    "title": "感冒的孩子出現哪些情況要立刻送急診？",
    "questions": [
@@ -9527,7 +9555,7 @@
    "seasonal": false
   },
   {
-   "id": "Q607",
+   "id": "Q609",
    "kind": "faq",
    "title": "感冒會傳染嗎？什麼時候可以回學校或幼兒園？",
    "questions": [
@@ -9541,7 +9569,7 @@
    "seasonal": false
   },
   {
-   "id": "Q608",
+   "id": "Q610",
    "kind": "faq",
    "title": "孩子一年感冒好幾次，是抵抗力不好嗎？",
    "questions": [
@@ -9555,7 +9583,7 @@
    "seasonal": false
   },
   {
-   "id": "Q609",
+   "id": "Q611",
    "kind": "faq",
    "title": "台南哪裡可以看小孩感冒？要掛哪一科？",
    "questions": [
@@ -9569,7 +9597,7 @@
    "seasonal": false
   },
   {
-   "id": "Q610",
+   "id": "Q612",
    "kind": "faq",
    "title": "怎麼知道現在新冠 COVID-19 的流行狀況？",
    "questions": [
@@ -9583,7 +9611,7 @@
    "seasonal": false
   },
   {
-   "id": "Q611",
+   "id": "Q613",
    "kind": "faq",
    "title": "感染新冠後多久會出現症狀？",
    "questions": [
@@ -9597,7 +9625,7 @@
    "seasonal": false
   },
   {
-   "id": "Q612",
+   "id": "Q614",
    "kind": "faq",
    "title": "新冠常見症狀有哪些？",
    "questions": [
@@ -9611,7 +9639,7 @@
    "seasonal": false
   },
   {
-   "id": "Q613",
+   "id": "Q615",
    "kind": "faq",
    "title": "新冠、流感和一般感冒的症狀要怎麼分辨？",
    "questions": [
@@ -9625,7 +9653,7 @@
    "seasonal": false
   },
   {
-   "id": "Q614",
+   "id": "Q616",
    "kind": "faq",
    "title": "快篩陰性就代表沒有感染嗎？",
    "questions": [
@@ -9639,7 +9667,7 @@
    "seasonal": false
   },
   {
-   "id": "Q615",
+   "id": "Q617",
    "kind": "faq",
    "title": "哪些人屬於高風險族群？出現症狀該怎麼辦？",
    "questions": [
@@ -9653,7 +9681,7 @@
    "seasonal": false
   },
   {
-   "id": "Q616",
+   "id": "Q618",
    "kind": "faq",
    "title": "出現哪些情況要立即就醫？",
    "questions": [
@@ -9667,7 +9695,7 @@
    "seasonal": false
   },
   {
-   "id": "Q617",
+   "id": "Q619",
    "kind": "faq",
    "title": "台南北區想做新冠評估或看診，立欣診所可以嗎？",
    "questions": [
@@ -9681,7 +9709,7 @@
    "seasonal": false
   },
   {
-   "id": "Q618",
+   "id": "Q620",
    "kind": "faq",
    "title": "寶寶牛奶蛋白過敏有哪些症狀？",
    "questions": [
@@ -9695,7 +9723,7 @@
    "seasonal": false
   },
   {
-   "id": "Q619",
+   "id": "Q621",
    "kind": "faq",
    "title": "寶寶大便有血絲，就是牛奶蛋白過敏嗎？",
    "questions": [
@@ -9709,7 +9737,7 @@
    "seasonal": false
   },
   {
-   "id": "Q620",
+   "id": "Q622",
    "kind": "faq",
    "title": "牛奶蛋白過敏怎麼確診？抽血可以驗出來嗎？",
    "questions": [
@@ -9723,7 +9751,7 @@
    "seasonal": false
   },
   {
-   "id": "Q621",
+   "id": "Q623",
    "kind": "faq",
    "title": "牛奶蛋白過敏要換什麼奶粉？部分水解、羊奶可以嗎？",
    "questions": [
@@ -9737,7 +9765,7 @@
    "seasonal": false
   },
   {
-   "id": "Q622",
+   "id": "Q624",
    "kind": "faq",
    "title": "喝母乳的寶寶牛奶蛋白過敏，還能繼續餵嗎？媽媽要忌口嗎？",
    "questions": [
@@ -9751,7 +9779,7 @@
    "seasonal": false
   },
   {
-   "id": "Q623",
+   "id": "Q625",
    "kind": "faq",
    "title": "牛奶蛋白過敏會好嗎？什麼時候可以再試著喝牛奶？",
    "questions": [
@@ -9765,7 +9793,7 @@
    "seasonal": false
   },
   {
-   "id": "Q624",
+   "id": "Q626",
    "kind": "faq",
    "title": "牛奶蛋白過敏和乳糖不耐有什麼不同？",
    "questions": [
@@ -9779,7 +9807,7 @@
    "seasonal": false
   },
   {
-   "id": "Q625",
+   "id": "Q627",
    "kind": "faq",
    "title": "寶寶喝奶後出現哪些情況要立刻送急診？",
    "questions": [
@@ -9793,7 +9821,7 @@
    "seasonal": false
   },
   {
-   "id": "Q626",
+   "id": "Q628",
    "kind": "faq",
    "title": "台南哪裡可以評估寶寶牛奶蛋白過敏？",
    "questions": [
@@ -9807,7 +9835,7 @@
    "seasonal": false
   },
   {
-   "id": "Q627",
+   "id": "Q629",
    "kind": "faq",
    "title": "哮吼是什麼？孩子的咳嗽為什麼會像狗叫？",
    "questions": [
@@ -9821,7 +9849,7 @@
    "seasonal": false
   },
   {
-   "id": "Q628",
+   "id": "Q630",
    "kind": "faq",
    "title": "哮吼的咳嗽和一般感冒、氣喘的咻咻聲怎麼分？",
    "questions": [
@@ -9835,7 +9863,7 @@
    "seasonal": false
   },
   {
-   "id": "Q629",
+   "id": "Q631",
    "kind": "faq",
    "title": "哮吼為什麼常在半夜發作？當下在家可以先做什麼？",
    "questions": [
@@ -9849,7 +9877,7 @@
    "seasonal": false
   },
   {
-   "id": "Q630",
+   "id": "Q632",
    "kind": "faq",
    "title": "哮吼要怎麼治療？需要吃抗生素嗎？",
    "questions": [
@@ -9863,7 +9891,7 @@
    "seasonal": false
   },
   {
-   "id": "Q631",
+   "id": "Q633",
    "kind": "faq",
    "title": "孩子有哪些情況要立刻送急診？",
    "questions": [
@@ -9877,7 +9905,7 @@
    "seasonal": false
   },
   {
-   "id": "Q632",
+   "id": "Q634",
    "kind": "faq",
    "title": "哮吼會傳染嗎？可以去幼兒園嗎？",
    "questions": [
@@ -9891,7 +9919,7 @@
    "seasonal": false
   },
   {
-   "id": "Q633",
+   "id": "Q635",
    "kind": "faq",
    "title": "哮吼會不會再發作？有疫苗可以預防嗎？",
    "questions": [
@@ -9905,7 +9933,7 @@
    "seasonal": false
   },
   {
-   "id": "Q634",
+   "id": "Q636",
    "kind": "faq",
    "title": "台南哪裡可以評估孩子的犬吠咳與吸氣喘鳴？",
    "questions": [
@@ -9919,7 +9947,7 @@
    "seasonal": false
   },
   {
-   "id": "Q635",
+   "id": "Q637",
    "kind": "faq",
    "title": "血糖多少算糖尿病？診斷標準是什麼？",
    "questions": [
@@ -9933,7 +9961,7 @@
    "seasonal": false
   },
   {
-   "id": "Q636",
+   "id": "Q638",
    "kind": "faq",
    "title": "糖尿病前期是什麼？會變成糖尿病嗎？可以逆轉嗎？",
    "questions": [
@@ -9947,7 +9975,7 @@
    "seasonal": false
   },
   {
-   "id": "Q637",
+   "id": "Q639",
    "kind": "faq",
    "title": "胰島素阻抗是什麼？和糖尿病前期有什麼關係？",
    "questions": [
@@ -9961,7 +9989,7 @@
    "seasonal": false
   },
   {
-   "id": "Q638",
+   "id": "Q640",
    "kind": "faq",
    "title": "糖尿病有什麼早期症狀？",
    "questions": [
@@ -9975,7 +10003,7 @@
    "seasonal": false
   },
   {
-   "id": "Q639",
+   "id": "Q641",
    "kind": "faq",
    "title": "糖尿病一定要打胰島素或吃藥嗎？",
    "questions": [
@@ -9989,7 +10017,7 @@
    "seasonal": false
   },
   {
-   "id": "Q640",
+   "id": "Q642",
    "kind": "faq",
    "title": "糖化血色素（HbA1c）是什麼？多久驗一次？",
    "questions": [
@@ -10003,7 +10031,7 @@
    "seasonal": false
   },
   {
-   "id": "Q641",
+   "id": "Q643",
    "kind": "faq",
    "title": "哪些人建議檢查血糖？",
    "questions": [
@@ -10017,7 +10045,7 @@
    "seasonal": false
   },
   {
-   "id": "Q642",
+   "id": "Q644",
    "kind": "faq",
    "title": "血糖長期控制不好，會有哪些併發症？",
    "questions": [
@@ -10031,7 +10059,7 @@
    "seasonal": false
   },
   {
-   "id": "Q643",
+   "id": "Q645",
    "kind": "faq",
    "title": "台南北區哪裡可以檢查與追蹤糖尿病？",
    "questions": [
@@ -10045,7 +10073,7 @@
    "seasonal": false
   },
   {
-   "id": "Q644",
+   "id": "Q646",
    "kind": "faq",
    "title": "糖尿病人突然冒冷汗、發抖、意識不清怎麼辦？",
    "questions": [
@@ -10059,7 +10087,7 @@
    "seasonal": false
   },
   {
-   "id": "Q645",
+   "id": "Q647",
    "kind": "faq",
    "title": "塵蟎為什麼會引起過敏？",
    "questions": [
@@ -10073,7 +10101,7 @@
    "seasonal": false
   },
   {
-   "id": "Q646",
+   "id": "Q648",
    "kind": "faq",
    "title": "塵蟎喜歡什麼環境？家裡哪裡最多？",
    "questions": [
@@ -10087,7 +10115,7 @@
    "seasonal": false
   },
   {
-   "id": "Q647",
+   "id": "Q649",
    "kind": "faq",
    "title": "防蟎寢具有效嗎？怎麼選？",
    "questions": [
@@ -10101,7 +10129,7 @@
    "seasonal": false
   },
   {
-   "id": "Q648",
+   "id": "Q650",
    "kind": "faq",
    "title": "怎麼清洗寢具才能除塵蟎？",
    "questions": [
@@ -10115,7 +10143,7 @@
    "seasonal": false
   },
   {
-   "id": "Q649",
+   "id": "Q651",
    "kind": "faq",
    "title": "除塵蟎對過敏性鼻炎與氣喘有幫助嗎？",
    "questions": [
@@ -10129,7 +10157,7 @@
    "seasonal": false
   },
   {
-   "id": "Q650",
+   "id": "Q652",
    "kind": "faq",
    "title": "孩子對塵蟎過敏會出現哪些症狀？",
    "questions": [
@@ -10143,7 +10171,7 @@
    "seasonal": false
   },
   {
-   "id": "Q651",
+   "id": "Q653",
    "kind": "faq",
    "title": "台南的氣候是不是特別容易滋生塵蟎？",
    "questions": [
@@ -10157,7 +10185,7 @@
    "seasonal": false
   },
   {
-   "id": "Q652",
+   "id": "Q654",
    "kind": "faq",
    "title": "汗皰疹和香港腳一樣嗎？擦香港腳的藥膏有用嗎？",
    "questions": [
@@ -10171,7 +10199,7 @@
    "seasonal": false
   },
   {
-   "id": "Q653",
+   "id": "Q655",
    "kind": "faq",
    "title": "汗皰疹會傳染嗎？",
    "questions": [
@@ -10185,7 +10213,7 @@
    "seasonal": false
   },
   {
-   "id": "Q654",
+   "id": "Q656",
    "kind": "faq",
    "title": "汗皰疹是汗腺堵住造成的嗎？",
    "questions": [
@@ -10199,7 +10227,7 @@
    "seasonal": false
   },
   {
-   "id": "Q655",
+   "id": "Q657",
    "kind": "faq",
    "title": "汗皰疹的水泡可以自己挑破嗎？",
    "questions": [
@@ -10213,7 +10241,7 @@
    "seasonal": false
   },
   {
-   "id": "Q656",
+   "id": "Q658",
    "kind": "faq",
    "title": "孩子手腳長小水泡，是汗皰疹還是手足口病？",
    "questions": [
@@ -10227,7 +10255,7 @@
    "seasonal": false
   },
   {
-   "id": "Q657",
+   "id": "Q659",
    "kind": "faq",
    "title": "汗皰疹可以根治嗎？要擦藥擦多久？",
    "questions": [
@@ -10241,7 +10269,7 @@
    "seasonal": false
   },
   {
-   "id": "Q658",
+   "id": "Q660",
    "kind": "faq",
    "title": "擦手掌的藥膏可以拿來擦孩子的臉嗎？",
    "questions": [
@@ -10255,7 +10283,7 @@
    "seasonal": false
   },
   {
-   "id": "Q659",
+   "id": "Q661",
    "kind": "faq",
    "title": "汗疱疹和汗皰疹一樣嗎？",
    "questions": [
@@ -10269,7 +10297,7 @@
    "seasonal": false
   },
   {
-   "id": "Q660",
+   "id": "Q662",
    "kind": "faq",
    "title": "台南汗皰疹（汗疱疹）要看哪一科？",
    "questions": [
@@ -10283,7 +10311,7 @@
    "seasonal": false
   },
   {
-   "id": "Q661",
+   "id": "Q663",
    "kind": "faq",
    "title": "外食怎麼吃才能減重？",
    "questions": [
@@ -10297,7 +10325,7 @@
    "seasonal": false
   },
   {
-   "id": "Q662",
+   "id": "Q664",
    "kind": "faq",
    "title": "包裝上寫的熱量就是整包的嗎？",
    "questions": [
@@ -10311,7 +10339,7 @@
    "seasonal": false
   },
   {
-   "id": "Q663",
+   "id": "Q665",
    "kind": "faq",
    "title": "超商減重可以怎麼配？",
    "questions": [
@@ -10325,7 +10353,7 @@
    "seasonal": false
   },
   {
-   "id": "Q664",
+   "id": "Q666",
    "kind": "faq",
    "title": "麵攤點湯麵還是乾麵？",
    "questions": [
@@ -10339,7 +10367,7 @@
    "seasonal": false
   },
   {
-   "id": "Q665",
+   "id": "Q667",
    "kind": "faq",
    "title": "自助餐的玉米、南瓜可以當青菜嗎？",
    "questions": [
@@ -10353,7 +10381,7 @@
    "seasonal": false
   },
   {
-   "id": "Q666",
+   "id": "Q668",
    "kind": "faq",
    "title": "外食鹽分高，多喝水就好嗎？",
    "questions": [
@@ -10367,7 +10395,7 @@
    "seasonal": false
   },
   {
-   "id": "Q667",
+   "id": "Q669",
    "kind": "faq",
    "title": "一盒健康餐盒的飯算多少？",
    "questions": [
@@ -10381,7 +10409,7 @@
    "seasonal": false
   },
   {
-   "id": "Q668",
+   "id": "Q670",
    "kind": "faq",
    "title": "在麵攤可以點哪些蛋白質小菜？",
    "questions": [
@@ -10395,7 +10423,7 @@
    "seasonal": false
   },
   {
-   "id": "Q669",
+   "id": "Q671",
    "kind": "faq",
    "title": "異膚不紅了，藥膏可以馬上停嗎？",
    "questions": [
@@ -10409,7 +10437,7 @@
    "seasonal": false
   },
   {
-   "id": "Q670",
+   "id": "Q672",
    "kind": "faq",
    "title": "為什麼異膚停藥後又復發？",
    "questions": [
@@ -10423,7 +10451,7 @@
    "seasonal": false
   },
   {
-   "id": "Q671",
+   "id": "Q673",
    "kind": "faq",
    "title": "什麼是異膚的主動式治療？",
    "questions": [
@@ -10437,7 +10465,7 @@
    "seasonal": false
   },
   {
-   "id": "Q672",
+   "id": "Q674",
    "kind": "faq",
    "title": "好了以後還要一直擦類固醇藥膏，安全嗎？",
    "questions": [
@@ -10451,7 +10479,7 @@
    "seasonal": false
   },
   {
-   "id": "Q673",
+   "id": "Q675",
    "kind": "faq",
    "title": "異膚的乳液要擦多少才夠？",
    "questions": [
@@ -10465,7 +10493,7 @@
    "seasonal": false
   },
   {
-   "id": "Q674",
+   "id": "Q676",
    "kind": "faq",
    "title": "哪一牌乳液對異膚比較好？",
    "questions": [
@@ -10479,7 +10507,7 @@
    "seasonal": false
   },
   {
-   "id": "Q675",
+   "id": "Q677",
    "kind": "faq",
    "title": "新生兒天天擦乳液，可以預防異膚嗎？",
    "questions": [
@@ -10493,7 +10521,7 @@
    "seasonal": false
   },
   {
-   "id": "Q676",
+   "id": "Q678",
    "kind": "faq",
    "title": "腸病毒有哪些症狀？一定會發燒嗎？",
    "questions": [
@@ -10507,7 +10535,7 @@
    "seasonal": false
   },
   {
-   "id": "Q677",
+   "id": "Q679",
    "kind": "faq",
    "title": "腸病毒重症前兆有哪些？什麼時候要立即送醫？",
    "questions": [
@@ -10521,7 +10549,7 @@
    "seasonal": false
   },
   {
-   "id": "Q678",
+   "id": "Q680",
    "kind": "faq",
    "title": "腸病毒用酒精消毒有效嗎？",
    "questions": [
@@ -10535,7 +10563,7 @@
    "seasonal": false
   },
   {
-   "id": "Q679",
+   "id": "Q681",
    "kind": "faq",
    "title": "孩子得了腸病毒要隔離幾天？",
    "questions": [
@@ -10549,7 +10577,7 @@
    "seasonal": false
   },
   {
-   "id": "Q680",
+   "id": "Q682",
    "kind": "faq",
    "title": "腸病毒會自己好嗎？有特效藥嗎？",
    "questions": [
@@ -10563,7 +10591,7 @@
    "seasonal": false
   },
   {
-   "id": "Q681",
+   "id": "Q683",
    "kind": "faq",
    "title": "孩子腸病毒嘴破不肯吃東西怎麼辦？",
    "questions": [
@@ -10577,7 +10605,7 @@
    "seasonal": false
   },
   {
-   "id": "Q682",
+   "id": "Q684",
    "kind": "faq",
    "title": "台南北區哪裡可以看腸病毒？",
    "questions": [
@@ -10591,7 +10619,7 @@
    "seasonal": false
   },
   {
-   "id": "Q683",
+   "id": "Q685",
    "kind": "faq",
    "title": "腸病毒流行期是幾月？台南什麼時候要特別注意？",
    "questions": [
@@ -10605,7 +10633,7 @@
    "seasonal": false
   },
   {
-   "id": "Q684",
+   "id": "Q686",
    "kind": "faq",
    "title": "小孩腸病毒晚上或週末發作，台南北區有夜間或假日門診嗎？",
    "questions": [
@@ -10619,7 +10647,7 @@
    "seasonal": false
   },
   {
-   "id": "Q685",
+   "id": "Q687",
    "kind": "faq",
    "title": "腸病毒怎麼預防？洗手要怎麼洗、乾洗手有用嗎？",
    "questions": [
@@ -10633,7 +10661,7 @@
    "seasonal": false
   },
   {
-   "id": "Q686",
+   "id": "Q688",
    "kind": "faq",
    "title": "台南的幼兒園或學校有腸病毒，會停課嗎？孩子要請假幾天？",
    "questions": [
@@ -10647,7 +10675,7 @@
    "seasonal": false
   },
   {
-   "id": "Q687",
+   "id": "Q689",
    "kind": "faq",
    "title": "腸病毒71型疫苗可以預防什麼？",
    "questions": [
@@ -10661,7 +10689,7 @@
    "seasonal": false
   },
   {
-   "id": "Q688",
+   "id": "Q690",
    "kind": "faq",
    "title": "腸病毒71型疫苗的接種對象與劑數是什麼？",
    "questions": [
@@ -10675,7 +10703,7 @@
    "seasonal": false
   },
   {
-   "id": "Q689",
+   "id": "Q691",
    "kind": "faq",
    "title": "腸病毒71型疫苗有哪些副作用？接種後要注意什麼？",
    "questions": [
@@ -10689,7 +10717,7 @@
    "seasonal": false
   },
   {
-   "id": "Q690",
+   "id": "Q692",
    "kind": "faq",
    "title": "打了腸病毒71型疫苗，還會得腸病毒嗎？",
    "questions": [
@@ -10703,7 +10731,7 @@
    "seasonal": false
   },
   {
-   "id": "Q691",
+   "id": "Q693",
    "kind": "faq",
    "title": "孩子得過腸病毒了，還需要打腸病毒71型疫苗嗎？",
    "questions": [
@@ -10717,7 +10745,7 @@
    "seasonal": false
   },
   {
-   "id": "Q692",
+   "id": "Q694",
    "kind": "faq",
    "title": "腸病毒重症有哪些前兆？什麼時候要立刻送醫？",
    "questions": [
@@ -10731,7 +10759,7 @@
    "seasonal": false
   },
   {
-   "id": "Q693",
+   "id": "Q695",
    "kind": "faq",
    "title": "台南北區哪裡可以接種腸病毒71型疫苗？",
    "questions": [
@@ -10745,7 +10773,7 @@
    "seasonal": false
   },
   {
-   "id": "Q694",
+   "id": "Q696",
    "kind": "faq",
    "title": "未滿2歲接種恩穩健，需要追加劑（第三劑）嗎？",
    "questions": [
@@ -10759,7 +10787,7 @@
    "seasonal": false
   },
   {
-   "id": "Q695",
+   "id": "Q697",
    "kind": "faq",
    "title": "腸病毒71型疫苗可以和其他常規疫苗（如四合一、肺炎鏈球菌）一起打嗎？",
    "questions": [
@@ -10773,7 +10801,7 @@
    "seasonal": false
   },
   {
-   "id": "Q696",
+   "id": "Q698",
    "kind": "faq",
    "title": "傳染性紅斑（蘋果病）有哪些症狀？",
    "questions": [
@@ -10787,7 +10815,7 @@
    "seasonal": false
   },
   {
-   "id": "Q697",
+   "id": "Q699",
    "kind": "faq",
    "title": "傳染性紅斑的潛伏期多久？什麼時候最會傳染？",
    "questions": [
@@ -10801,7 +10829,7 @@
    "seasonal": false
   },
   {
-   "id": "Q698",
+   "id": "Q700",
    "kind": "faq",
    "title": "得了傳染性紅斑要請假嗎？多久可以回學校？",
    "questions": [
@@ -10815,7 +10843,7 @@
    "seasonal": false
   },
   {
-   "id": "Q699",
+   "id": "Q701",
    "kind": "faq",
    "title": "傳染性紅斑的紅疹退了又冒出來，是又被傳染了嗎？",
    "questions": [
@@ -10829,7 +10857,7 @@
    "seasonal": false
   },
   {
-   "id": "Q700",
+   "id": "Q702",
    "kind": "faq",
    "title": "傳染性紅斑和麻疹、玫瑰疹、猩紅熱怎麼分？",
    "questions": [
@@ -10843,7 +10871,7 @@
    "seasonal": false
   },
   {
-   "id": "Q701",
+   "id": "Q703",
    "kind": "faq",
    "title": "傳染性紅斑有疫苗或特效藥嗎？要怎麼治療？",
    "questions": [
@@ -10857,7 +10885,7 @@
    "seasonal": false
   },
   {
-   "id": "Q702",
+   "id": "Q704",
    "kind": "faq",
    "title": "孕婦接觸到傳染性紅斑的孩子怎麼辦？會影響胎兒嗎？",
    "questions": [
@@ -10871,7 +10899,7 @@
    "seasonal": false
   },
   {
-   "id": "Q703",
+   "id": "Q705",
    "kind": "faq",
    "title": "哪些人得到傳染性紅斑要特別小心？",
    "questions": [
@@ -10885,7 +10913,7 @@
    "seasonal": false
   },
   {
-   "id": "Q704",
+   "id": "Q706",
    "kind": "faq",
    "title": "台南北區哪裡可以評估孩子的紅疹？",
    "questions": [
@@ -10899,7 +10927,7 @@
    "seasonal": false
   },
   {
-   "id": "Q705",
+   "id": "Q707",
    "kind": "faq",
    "title": "運動前可以吃東西嗎？",
    "questions": [
@@ -10913,7 +10941,7 @@
    "seasonal": false
   },
   {
-   "id": "Q706",
+   "id": "Q708",
    "kind": "faq",
    "title": "運動後吃什麼比較好？",
    "questions": [
@@ -10927,7 +10955,7 @@
    "seasonal": false
   },
   {
-   "id": "Q707",
+   "id": "Q709",
    "kind": "faq",
    "title": "減脂一定要戒澱粉嗎？",
    "questions": [
@@ -10941,7 +10969,7 @@
    "seasonal": false
   },
   {
-   "id": "Q708",
+   "id": "Q710",
    "kind": "faq",
    "title": "體重停滯怎麼辦？",
    "questions": [
@@ -10955,7 +10983,7 @@
    "seasonal": false
   },
   {
-   "id": "Q709",
+   "id": "Q711",
    "kind": "faq",
    "title": "168 斷食適合我嗎？",
    "questions": [
@@ -10969,7 +10997,7 @@
    "seasonal": false
   },
   {
-   "id": "Q710",
+   "id": "Q712",
    "kind": "faq",
    "title": "有氧運動和肌力訓練要選哪一個？",
    "questions": [
@@ -10983,7 +11011,7 @@
    "seasonal": false
   },
   {
-   "id": "Q711",
+   "id": "Q713",
    "kind": "faq",
    "title": "沒有運動習慣，要從哪裡開始？",
    "questions": [
@@ -10997,7 +11025,7 @@
    "seasonal": false
   },
   {
-   "id": "Q712",
+   "id": "Q714",
    "kind": "faq",
    "title": "流感抗病毒藥物有哪些？公費和自費差在哪裡？",
    "questions": [
@@ -11011,7 +11039,7 @@
    "seasonal": false
   },
   {
-   "id": "Q713",
+   "id": "Q715",
    "kind": "faq",
    "title": "克流感、紓伏效、瑞貝塔差在哪裡？要怎麼選？",
    "questions": [
@@ -11025,7 +11053,7 @@
    "seasonal": false
   },
   {
-   "id": "Q714",
+   "id": "Q716",
    "kind": "faq",
    "title": "紓伏效（Xofluza）真的吃一次就好嗎？幾歲可以用？",
    "questions": [
@@ -11039,7 +11067,7 @@
    "seasonal": false
   },
   {
-   "id": "Q715",
+   "id": "Q717",
    "kind": "faq",
    "title": "瑞貝塔（Rapiacta）是打針的流感藥嗎？什麼情況才會用？",
    "questions": [
@@ -11053,7 +11081,7 @@
    "seasonal": false
   },
   {
-   "id": "Q716",
+   "id": "Q718",
    "kind": "faq",
    "title": "流感抗病毒藥物一定要在 48 小時內用嗎？超過還有沒有用？",
    "questions": [
@@ -11067,7 +11095,7 @@
    "seasonal": false
   },
   {
-   "id": "Q717",
+   "id": "Q719",
    "kind": "faq",
    "title": "克流感一定要吃滿 5 天嗎？症狀好了可以先停藥嗎？",
    "questions": [
@@ -11081,7 +11109,7 @@
    "seasonal": false
   },
   {
-   "id": "Q718",
+   "id": "Q720",
    "kind": "faq",
    "title": "流感抗病毒藥物有什麼常見副作用？小孩吃了要注意什麼？",
    "questions": [
@@ -11095,7 +11123,7 @@
    "seasonal": false
   },
   {
-   "id": "Q719",
+   "id": "Q721",
    "kind": "faq",
    "title": "流感特效藥是什麼？和一般感冒藥、退燒藥差在哪裡？",
    "questions": [
@@ -11109,7 +11137,7 @@
    "seasonal": false
   },
   {
-   "id": "Q720",
+   "id": "Q722",
    "kind": "faq",
    "title": "流感快篩陽性就一定要吃流感特效藥嗎？沒做快篩可以開藥嗎？",
    "questions": [
@@ -11123,7 +11151,7 @@
    "seasonal": false
   },
   {
-   "id": "Q721",
+   "id": "Q723",
    "kind": "faq",
    "title": "台南哪裡可以評估流感抗病毒藥物？立欣診所有公費和自費嗎？",
    "questions": [
@@ -11137,7 +11165,7 @@
    "seasonal": false
   },
   {
-   "id": "Q722",
+   "id": "Q724",
    "kind": "faq",
    "title": "蛋過敏的孩子可以打流感疫苗嗎？",
    "questions": [
@@ -11151,7 +11179,7 @@
    "seasonal": false
   },
   {
-   "id": "Q723",
+   "id": "Q725",
    "kind": "faq",
    "title": "雞蛋過敏可以打雞蛋培養的流感疫苗嗎？",
    "questions": [
@@ -11165,7 +11193,7 @@
    "seasonal": false
   },
   {
-   "id": "Q724",
+   "id": "Q726",
    "kind": "faq",
    "title": "對蛋嚴重過敏，一定要打細胞培養的流感疫苗嗎？",
    "questions": [
@@ -11179,7 +11207,7 @@
    "seasonal": false
   },
   {
-   "id": "Q725",
+   "id": "Q727",
    "kind": "faq",
    "title": "雞蛋培養和細胞培養的流感疫苗差在哪？",
    "questions": [
@@ -11193,7 +11221,7 @@
    "seasonal": false
   },
   {
-   "id": "Q726",
+   "id": "Q728",
    "kind": "faq",
    "title": "細胞培養的流感疫苗保護力比較好嗎？差多少？",
    "questions": [
@@ -11207,7 +11235,7 @@
    "seasonal": false
   },
   {
-   "id": "Q727",
+   "id": "Q729",
    "kind": "faq",
    "title": "為什麼 H3N2 跟雞蛋培養特別有關？",
    "questions": [
@@ -11221,7 +11249,7 @@
    "seasonal": false
   },
   {
-   "id": "Q728",
+   "id": "Q730",
    "kind": "faq",
    "title": "打流感疫苗前，要先做蛋過敏的皮膚測試嗎？",
    "questions": [
@@ -11235,7 +11263,7 @@
    "seasonal": false
   },
   {
-   "id": "Q729",
+   "id": "Q731",
    "kind": "faq",
    "title": "細胞培養流感疫苗幾歲可以打？有公費嗎？",
    "questions": [
@@ -11249,7 +11277,7 @@
    "seasonal": false
   },
   {
-   "id": "Q730",
+   "id": "Q732",
    "kind": "faq",
    "title": "台南哪裡可以打細胞培養的流感疫苗？",
    "questions": [
@@ -11263,7 +11291,7 @@
    "seasonal": false
   },
   {
-   "id": "Q731",
+   "id": "Q733",
    "kind": "faq",
    "title": "哪些人是公費流感疫苗的接種對象？",
    "questions": [
@@ -11277,7 +11305,7 @@
    "seasonal": false
   },
   {
-   "id": "Q732",
+   "id": "Q734",
    "kind": "faq",
    "title": "115 年度公費流感疫苗什麼時候開打？分幾個階段、對象有哪些？",
    "questions": [
@@ -11291,7 +11319,7 @@
    "seasonal": true
   },
   {
-   "id": "Q733",
+   "id": "Q735",
    "kind": "faq",
    "title": "50 到 64 歲可以打公費流感疫苗嗎？",
    "questions": [
@@ -11305,7 +11333,7 @@
    "seasonal": false
   },
   {
-   "id": "Q734",
+   "id": "Q736",
    "kind": "faq",
    "title": "流感疫苗可以和新冠疫苗同一天接種嗎？什麼是「左流右新」？",
    "questions": [
@@ -11319,7 +11347,7 @@
    "seasonal": true
   },
   {
-   "id": "Q735",
+   "id": "Q737",
    "kind": "faq",
    "title": "流感疫苗打完多久才有保護力？可以和其他疫苗同一天接種嗎？",
    "questions": [
@@ -11333,7 +11361,7 @@
    "seasonal": false
   },
   {
-   "id": "Q736",
+   "id": "Q738",
    "kind": "faq",
    "title": "幾個月以上的寶寶可以打流感疫苗？孩子要打幾劑？",
    "questions": [
@@ -11347,7 +11375,7 @@
    "seasonal": false
   },
   {
-   "id": "Q737",
+   "id": "Q739",
    "kind": "faq",
    "title": "孕婦可以打流感疫苗嗎？",
    "questions": [
@@ -11361,7 +11389,7 @@
    "seasonal": false
   },
   {
-   "id": "Q738",
+   "id": "Q740",
    "kind": "faq",
    "title": "對雞蛋過敏可以打流感疫苗嗎？",
    "questions": [
@@ -11375,7 +11403,7 @@
    "seasonal": false
   },
   {
-   "id": "Q739",
+   "id": "Q741",
    "kind": "faq",
    "title": "什麼情況不適合接種流感疫苗、或需要暫緩？",
    "questions": [
@@ -11389,7 +11417,7 @@
    "seasonal": false
   },
   {
-   "id": "Q740",
+   "id": "Q742",
    "kind": "faq",
    "title": "台南北區哪裡可以接種流感疫苗？",
    "questions": [
@@ -11403,7 +11431,7 @@
    "seasonal": false
   },
   {
-   "id": "Q741",
+   "id": "Q743",
    "kind": "faq",
    "title": "打流感疫苗要預約嗎？可以直接現場掛號嗎？當天要帶什麼？",
    "questions": [
@@ -11417,7 +11445,7 @@
    "seasonal": false
   },
   {
-   "id": "Q742",
+   "id": "Q744",
    "kind": "faq",
    "title": "流感疫苗要看哪一科？小兒科和家醫科都可以打嗎？",
    "questions": [
@@ -11431,7 +11459,7 @@
    "seasonal": false
   },
   {
-   "id": "Q743",
+   "id": "Q745",
    "kind": "faq",
    "title": "台南流感疫苗推薦怎麼選？在台南打流感疫苗（公費或自費）可以參考哪些條件？",
    "questions": [
@@ -11445,7 +11473,7 @@
    "seasonal": false
   },
   {
-   "id": "Q744",
+   "id": "Q746",
    "kind": "faq",
    "title": "公費流感疫苗和自費流感疫苗怎麼選？符合公費資格的人還需要考慮自費嗎？",
    "questions": [
@@ -11459,7 +11487,7 @@
    "seasonal": false
   },
   {
-   "id": "Q745",
+   "id": "Q747",
    "kind": "faq",
    "title": "哺乳期間可以打流感疫苗嗎？",
    "questions": [
@@ -11473,7 +11501,7 @@
    "seasonal": false
   },
   {
-   "id": "Q746",
+   "id": "Q748",
    "kind": "faq",
    "title": "得過流感，還需要打流感疫苗嗎？",
    "questions": [
@@ -11487,7 +11515,7 @@
    "seasonal": false
   },
   {
-   "id": "Q747",
+   "id": "Q749",
    "kind": "faq",
    "title": "出國前多久要打流感疫苗？",
    "questions": [
@@ -11501,7 +11529,7 @@
    "seasonal": false
   },
   {
-   "id": "Q748",
+   "id": "Q750",
    "kind": "faq",
    "title": "為什麼流感疫苗從四價改成三價？",
    "questions": [
@@ -11515,7 +11543,7 @@
    "seasonal": false
   },
   {
-   "id": "Q749",
+   "id": "Q751",
    "kind": "faq",
    "title": "打了流感疫苗還是會得流感嗎？那還要打嗎？",
    "questions": [
@@ -11529,7 +11557,7 @@
    "seasonal": false
   },
   {
-   "id": "Q750",
+   "id": "Q752",
    "kind": "faq",
    "title": "打流感疫苗會不會反而得流感？",
    "questions": [
@@ -11543,7 +11571,7 @@
    "seasonal": false
   },
   {
-   "id": "Q751",
+   "id": "Q753",
    "kind": "faq",
    "title": "家裡有未滿 6 個月的寶寶，大人需要打流感疫苗嗎？",
    "questions": [
@@ -11557,7 +11585,7 @@
    "seasonal": false
   },
   {
-   "id": "Q752",
+   "id": "Q754",
    "kind": "faq",
    "title": "211 餐盤是什麼？",
    "questions": [
@@ -11571,7 +11599,7 @@
    "seasonal": false
   },
   {
-   "id": "Q753",
+   "id": "Q755",
    "kind": "faq",
    "title": "餐盤一格就是一份嗎？",
    "questions": [
@@ -11585,7 +11613,7 @@
    "seasonal": false
   },
   {
-   "id": "Q754",
+   "id": "Q756",
    "kind": "faq",
    "title": "一碗飯是幾份？",
    "questions": [
@@ -11599,7 +11627,7 @@
    "seasonal": false
   },
   {
-   "id": "Q755",
+   "id": "Q757",
    "kind": "faq",
    "title": "一份蔬菜是多少？",
    "questions": [
@@ -11613,7 +11641,7 @@
    "seasonal": false
   },
   {
-   "id": "Q756",
+   "id": "Q758",
    "kind": "faq",
    "title": "一份水果是多少？",
    "questions": [
@@ -11627,7 +11655,7 @@
    "seasonal": false
   },
   {
-   "id": "Q757",
+   "id": "Q759",
    "kind": "faq",
    "title": "用手掌估肉的份量準嗎？",
    "questions": [
@@ -11641,7 +11669,7 @@
    "seasonal": false
   },
   {
-   "id": "Q758",
+   "id": "Q760",
    "kind": "faq",
    "title": "生重和熟重差在哪？",
    "questions": [
@@ -11655,7 +11683,7 @@
    "seasonal": false
   },
   {
-   "id": "Q759",
+   "id": "Q761",
    "kind": "faq",
    "title": "一份堅果是多少？",
    "questions": [
@@ -11669,7 +11697,7 @@
    "seasonal": false
   },
   {
-   "id": "Q760",
+   "id": "Q762",
    "kind": "faq",
    "title": "腸胃炎可以喝牛奶嗎？",
    "questions": [
@@ -11683,7 +11711,7 @@
    "seasonal": false
   },
   {
-   "id": "Q761",
+   "id": "Q763",
    "kind": "faq",
    "title": "孩子拉肚子可以喝奶嗎？",
    "questions": [
@@ -11697,7 +11725,7 @@
    "seasonal": false
   },
   {
-   "id": "Q762",
+   "id": "Q764",
    "kind": "faq",
    "title": "腸胃炎要停奶，或是把奶泡淡嗎？",
    "questions": [
@@ -11711,7 +11739,7 @@
    "seasonal": false
   },
   {
-   "id": "Q763",
+   "id": "Q765",
    "kind": "faq",
    "title": "寶寶腸胃炎可以繼續餵母乳嗎？",
    "questions": [
@@ -11725,7 +11753,7 @@
    "seasonal": false
   },
   {
-   "id": "Q764",
+   "id": "Q766",
    "kind": "faq",
    "title": "無乳糖奶粉要喝多久？什麼時候換回原本的奶？",
    "questions": [
@@ -11739,7 +11767,7 @@
    "seasonal": false
   },
   {
-   "id": "Q765",
+   "id": "Q767",
    "kind": "faq",
    "title": "無乳糖奶粉和水解奶粉一樣嗎？",
    "questions": [
@@ -11753,7 +11781,7 @@
    "seasonal": false
   },
   {
-   "id": "Q766",
+   "id": "Q768",
    "kind": "faq",
    "title": "腸胃炎可以喝運動飲料或果汁補充水分嗎？",
    "questions": [
@@ -11767,7 +11795,7 @@
    "seasonal": false
   },
   {
-   "id": "Q767",
+   "id": "Q769",
    "kind": "faq",
    "title": "腸胃炎什麼時候要看醫生？",
    "questions": [
@@ -11781,7 +11809,7 @@
    "seasonal": false
   },
   {
-   "id": "Q768",
+   "id": "Q770",
    "kind": "faq",
    "title": "藥水可以用家裡的湯匙量嗎？",
    "questions": [
@@ -11795,7 +11823,7 @@
    "seasonal": false
   },
   {
-   "id": "Q769",
+   "id": "Q771",
    "kind": "faq",
    "title": "用針筒餵藥，要推到哪裡？",
    "questions": [
@@ -11809,7 +11837,7 @@
    "seasonal": false
   },
   {
-   "id": "Q770",
+   "id": "Q772",
    "kind": "faq",
    "title": "藥粉可以加在牛奶裡嗎？",
    "questions": [
@@ -11823,7 +11851,7 @@
    "seasonal": false
   },
   {
-   "id": "Q771",
+   "id": "Q773",
    "kind": "faq",
    "title": "吃完藥吐出來，要再補一次嗎？",
    "questions": [
@@ -11837,7 +11865,7 @@
    "seasonal": false
   },
   {
-   "id": "Q772",
+   "id": "Q774",
    "kind": "faq",
    "title": "忘了吃藥怎麼辦？",
    "questions": [
@@ -11851,7 +11879,7 @@
    "seasonal": false
   },
   {
-   "id": "Q773",
+   "id": "Q775",
    "kind": "faq",
    "title": "可以跟孩子說藥是糖果嗎？",
    "questions": [
@@ -11865,7 +11893,7 @@
    "seasonal": false
   },
   {
-   "id": "Q774",
+   "id": "Q776",
    "kind": "faq",
    "title": "剩下的藥水可以留到下次嗎？",
    "questions": [
@@ -11879,7 +11907,7 @@
    "seasonal": false
   },
   {
-   "id": "Q775",
+   "id": "Q777",
    "kind": "faq",
    "title": "孩子每次都不肯吃藥，有什麼方法？",
    "questions": [
@@ -11893,7 +11921,7 @@
    "seasonal": false
   },
   {
-   "id": "Q776",
+   "id": "Q778",
    "kind": "faq",
    "title": "尿酸多少算高？",
    "questions": [
@@ -11907,7 +11935,7 @@
    "seasonal": false
   },
   {
-   "id": "Q777",
+   "id": "Q779",
    "kind": "faq",
    "title": "尿酸高但沒有痛過，一定要吃藥嗎？",
    "questions": [
@@ -11921,7 +11949,7 @@
    "seasonal": false
   },
   {
-   "id": "Q778",
+   "id": "Q780",
    "kind": "faq",
    "title": "痛風發作時可以冰敷嗎？要熱敷嗎？",
    "questions": [
@@ -11935,7 +11963,7 @@
    "seasonal": false
   },
   {
-   "id": "Q779",
+   "id": "Q781",
    "kind": "faq",
    "title": "在吃降尿酸藥，痛風發作了要停藥嗎？",
    "questions": [
@@ -11949,7 +11977,7 @@
    "seasonal": false
   },
   {
-   "id": "Q780",
+   "id": "Q782",
    "kind": "faq",
    "title": "為什麼開始吃降尿酸藥，反而又發作？",
    "questions": [
@@ -11963,7 +11991,7 @@
    "seasonal": false
   },
   {
-   "id": "Q781",
+   "id": "Q783",
    "kind": "faq",
    "title": "痛風飲食要注意什麼？",
    "questions": [
@@ -11977,7 +12005,7 @@
    "seasonal": false
   },
   {
-   "id": "Q782",
+   "id": "Q784",
    "kind": "faq",
    "title": "痛風可以開慢性處方箋嗎？台南哪裡可以追蹤痛風？",
    "questions": [
@@ -11991,7 +12019,7 @@
    "seasonal": false
   },
   {
-   "id": "Q783",
+   "id": "Q785",
    "kind": "faq",
    "title": "關節腫痛又發燒，是痛風嗎？",
    "questions": [
@@ -12005,7 +12033,7 @@
    "seasonal": false
   },
   {
-   "id": "Q784",
+   "id": "Q786",
    "kind": "faq",
    "title": "生長痛是因為孩子在長高嗎？",
    "questions": [
@@ -12019,7 +12047,7 @@
    "seasonal": false
   },
   {
-   "id": "Q785",
+   "id": "Q787",
    "kind": "faq",
    "title": "生長痛通常幾歲出現？痛在哪裡？",
    "questions": [
@@ -12033,7 +12061,7 @@
    "seasonal": false
   },
   {
-   "id": "Q786",
+   "id": "Q788",
    "kind": "faq",
    "title": "孩子半夜腳痛，在家可以怎麼做？",
    "questions": [
@@ -12047,7 +12075,7 @@
    "seasonal": false
   },
   {
-   "id": "Q787",
+   "id": "Q789",
    "kind": "faq",
    "title": "生長痛需要抽血或照 X 光嗎？",
    "questions": [
@@ -12061,7 +12089,7 @@
    "seasonal": false
   },
   {
-   "id": "Q788",
+   "id": "Q790",
    "kind": "faq",
    "title": "哪些腳痛不是生長痛，要帶去給醫師看？",
    "questions": [
@@ -12075,7 +12103,7 @@
    "seasonal": false
   },
   {
-   "id": "Q789",
+   "id": "Q791",
    "kind": "faq",
    "title": "小孩只有一隻腳痛、走路一跛一跛，是生長痛嗎？",
    "questions": [
@@ -12089,7 +12117,7 @@
    "seasonal": false
   },
   {
-   "id": "Q790",
+   "id": "Q792",
    "kind": "faq",
    "title": "生長痛會一直痛下去嗎？",
    "questions": [
@@ -12103,7 +12131,7 @@
    "seasonal": false
   },
   {
-   "id": "Q791",
+   "id": "Q793",
    "kind": "faq",
    "title": "台南哪裡可以評估孩子的腳痛？",
    "questions": [
@@ -12117,7 +12145,7 @@
    "seasonal": false
   },
   {
-   "id": "Q792",
+   "id": "Q794",
    "kind": "faq",
    "title": "生長曲線的百分位是什麼意思？第 50 百分位就是標準嗎？",
    "questions": [
@@ -12131,7 +12159,7 @@
    "seasonal": false
   },
   {
-   "id": "Q793",
+   "id": "Q795",
    "kind": "faq",
    "title": "落在第幾百分位算正常？低於第 3 百分位怎麼辦？",
    "questions": [
@@ -12145,7 +12173,7 @@
    "seasonal": false
   },
   {
-   "id": "Q794",
+   "id": "Q796",
    "kind": "faq",
    "title": "為什麼醫師說「要看趨勢」比看第幾百分位重要？",
    "questions": [
@@ -12159,7 +12187,7 @@
    "seasonal": false
   },
   {
-   "id": "Q795",
+   "id": "Q797",
    "kind": "faq",
    "title": "生長曲線有哪三個指標？頭圍為什麼也要量？",
    "questions": [
@@ -12173,7 +12201,7 @@
    "seasonal": false
   },
   {
-   "id": "Q796",
+   "id": "Q798",
    "kind": "faq",
    "title": "台灣的兒童生長曲線是用什麼標準畫的？",
    "questions": [
@@ -12187,7 +12215,7 @@
    "seasonal": false
   },
   {
-   "id": "Q797",
+   "id": "Q799",
    "kind": "faq",
    "title": "早產兒的生長曲線要怎麼看？什麼是矯正年齡？",
    "questions": [
@@ -12201,7 +12229,7 @@
    "seasonal": false
   },
   {
-   "id": "Q798",
+   "id": "Q800",
    "kind": "faq",
    "title": "有沒有工具可以自己在家看孩子的生長曲線？",
    "questions": [
@@ -12215,7 +12243,7 @@
    "seasonal": false
   },
   {
-   "id": "Q799",
+   "id": "Q801",
    "kind": "faq",
    "title": "台南北區哪裡可以做兒童生長評估與追蹤？",
    "questions": [
@@ -12229,7 +12257,7 @@
    "seasonal": false
   },
   {
-   "id": "Q800",
+   "id": "Q802",
    "kind": "faq",
    "title": "全方位健康檢查包含哪些項目？",
    "questions": [
@@ -12243,7 +12271,7 @@
    "seasonal": false
   },
   {
-   "id": "Q801",
+   "id": "Q803",
    "kind": "faq",
    "title": "健康檢查前需要空腹嗎？要準備什麼？",
    "questions": [
@@ -12257,7 +12285,7 @@
    "seasonal": false
   },
   {
-   "id": "Q802",
+   "id": "Q804",
    "kind": "faq",
    "title": "癌症篩檢（腫瘤標記）數值正常就代表沒有癌症嗎？",
    "questions": [
@@ -12271,7 +12299,7 @@
    "seasonal": false
   },
   {
-   "id": "Q803",
+   "id": "Q805",
    "kind": "faq",
    "title": "健康檢查要多久做一次？我適合哪一種套組？",
    "questions": [
@@ -12285,7 +12313,7 @@
    "seasonal": false
   },
   {
-   "id": "Q804",
+   "id": "Q806",
    "kind": "faq",
    "title": "過敏原檢測驗出來的項目，是不是就一定要忌口？",
    "questions": [
@@ -12299,7 +12327,7 @@
    "seasonal": false
   },
   {
-   "id": "Q805",
+   "id": "Q807",
    "kind": "faq",
    "title": "台南北區哪裡可以做自費健康檢查？",
    "questions": [
@@ -12313,7 +12341,7 @@
    "seasonal": false
   },
   {
-   "id": "Q806",
+   "id": "Q808",
    "kind": "faq",
    "title": "甲狀腺健檢檢查什麼？適合哪些人？",
    "questions": [
@@ -12327,7 +12355,7 @@
    "seasonal": false
   },
   {
-   "id": "Q807",
+   "id": "Q809",
    "kind": "faq",
    "title": "熱傷害有哪幾種？中暑和熱衰竭差在哪裡？",
    "questions": [
@@ -12341,7 +12369,7 @@
    "seasonal": false
   },
   {
-   "id": "Q808",
+   "id": "Q810",
    "kind": "faq",
    "title": "小孩中暑怎麼辦？急救五步驟是什麼？",
    "questions": [
@@ -12355,7 +12383,7 @@
    "seasonal": false
   },
   {
-   "id": "Q809",
+   "id": "Q811",
    "kind": "faq",
    "title": "要怎麼幫孩子快速散熱降溫？",
    "questions": [
@@ -12369,7 +12397,7 @@
    "seasonal": false
   },
   {
-   "id": "Q810",
+   "id": "Q812",
    "kind": "faq",
    "title": "中暑可以給退燒藥嗎？",
    "questions": [
@@ -12383,7 +12411,7 @@
    "seasonal": false
   },
   {
-   "id": "Q811",
+   "id": "Q813",
    "kind": "faq",
    "title": "為什麼嬰幼兒特別容易中暑？",
    "questions": [
@@ -12397,7 +12425,7 @@
    "seasonal": false
   },
   {
-   "id": "Q812",
+   "id": "Q814",
    "kind": "faq",
    "title": "可以把孩子單獨留在車上一下嗎？",
    "questions": [
@@ -12411,7 +12439,7 @@
    "seasonal": false
   },
   {
-   "id": "Q813",
+   "id": "Q815",
    "kind": "faq",
    "title": "怎麼預防孩子在夏天中暑？",
    "questions": [
@@ -12425,7 +12453,7 @@
    "seasonal": false
   },
   {
-   "id": "Q814",
+   "id": "Q816",
    "kind": "faq",
    "title": "台南夏天孩子熱到不舒服，哪裡可以看？",
    "questions": [
@@ -12439,7 +12467,7 @@
    "seasonal": false
   },
   {
-   "id": "Q815",
+   "id": "Q817",
    "kind": "faq",
    "title": "中暑要看哪一科？大人和小孩看的科別一樣嗎？",
    "questions": [
@@ -12453,7 +12481,7 @@
    "seasonal": false
   },
   {
-   "id": "Q816",
+   "id": "Q818",
    "kind": "faq",
    "title": "孩子體溫飆高，怎麼判斷是發燒還是中暑？",
    "questions": [
@@ -12467,7 +12495,7 @@
    "seasonal": false
   },
   {
-   "id": "Q817",
+   "id": "Q819",
    "kind": "faq",
    "title": "C 型肝炎怎麼傳染？一起吃飯、擁抱會不會傳染？",
    "questions": [
@@ -12481,7 +12509,7 @@
    "seasonal": false
   },
   {
-   "id": "Q818",
+   "id": "Q820",
    "kind": "faq",
    "title": "在診所打針、打點滴會感染 C 型肝炎嗎？",
    "questions": [
@@ -12495,7 +12523,7 @@
    "seasonal": false
   },
   {
-   "id": "Q819",
+   "id": "Q821",
    "kind": "faq",
    "title": "曾在被通報感染管制缺失的院所打過針，該怎麼辦？",
    "questions": [
@@ -12509,7 +12537,7 @@
    "seasonal": false
   },
   {
-   "id": "Q820",
+   "id": "Q822",
    "kind": "faq",
    "title": "C 型肝炎有什麼症狀？沒有不舒服代表沒事嗎？",
    "questions": [
@@ -12523,7 +12551,7 @@
    "seasonal": false
   },
   {
-   "id": "Q821",
+   "id": "Q823",
    "kind": "faq",
    "title": "C 肝抗體陽性就是現在有 C 型肝炎嗎？",
    "questions": [
@@ -12537,7 +12565,7 @@
    "seasonal": false
   },
   {
-   "id": "Q822",
+   "id": "Q824",
    "kind": "faq",
    "title": "C 型肝炎可以治好嗎？療程多久、健保有給付嗎？",
    "questions": [
@@ -12551,7 +12579,7 @@
    "seasonal": false
   },
   {
-   "id": "Q823",
+   "id": "Q825",
    "kind": "faq",
    "title": "有 C 型肝炎疫苗嗎？治好之後會不會再感染？",
    "questions": [
@@ -12565,7 +12593,7 @@
    "seasonal": false
   },
   {
-   "id": "Q824",
+   "id": "Q826",
    "kind": "faq",
    "title": "誰可以做免費的 B、C 型肝炎篩檢？台南北區哪裡可以做？",
    "questions": [
@@ -12579,7 +12607,7 @@
    "seasonal": false
   },
   {
-   "id": "Q825",
+   "id": "Q827",
    "kind": "faq",
    "title": "高致敏性食物有哪些？",
    "questions": [
@@ -12593,7 +12621,7 @@
    "seasonal": false
   },
   {
-   "id": "Q826",
+   "id": "Q828",
    "kind": "faq",
    "title": "寶寶的高致敏食物要不要延後吃？",
    "questions": [
@@ -12607,7 +12635,7 @@
    "seasonal": false
   },
   {
-   "id": "Q827",
+   "id": "Q829",
    "kind": "faq",
    "title": "初次給寶寶吃高致敏食物要注意什麼？",
    "questions": [
@@ -12621,7 +12649,7 @@
    "seasonal": false
   },
   {
-   "id": "Q828",
+   "id": "Q830",
    "kind": "faq",
    "title": "寶寶可以吃花生、堅果嗎？會不會噎到？",
    "questions": [
@@ -12635,7 +12663,7 @@
    "seasonal": false
   },
   {
-   "id": "Q829",
+   "id": "Q831",
    "kind": "faq",
    "title": "吃了高致敏食物後，怎樣算過敏反應？",
    "questions": [
@@ -12649,7 +12677,7 @@
    "seasonal": false
   },
   {
-   "id": "Q830",
+   "id": "Q832",
    "kind": "faq",
    "title": "哪些寶寶加入高致敏食物前要先問醫師？",
    "questions": [
@@ -12663,7 +12691,7 @@
    "seasonal": false
   },
   {
-   "id": "Q831",
+   "id": "Q833",
    "kind": "faq",
    "title": "哺乳媽媽需要避開高致敏食物嗎？",
    "questions": [
@@ -12677,7 +12705,7 @@
    "seasonal": false
   },
   {
-   "id": "Q832",
+   "id": "Q834",
    "kind": "faq",
    "title": "包裝食品的過敏原標示怎麼看？",
    "questions": [
@@ -12691,7 +12719,7 @@
    "seasonal": false
   },
   {
-   "id": "Q833",
+   "id": "Q835",
    "kind": "faq",
    "title": "孩子吃東西後出現哪些情形要立刻就醫？",
    "questions": [
@@ -12705,7 +12733,7 @@
    "seasonal": false
   },
   {
-   "id": "Q834",
+   "id": "Q836",
    "kind": "faq",
    "title": "台南哪裡可以評估孩子的食物過敏？",
    "questions": [
@@ -12719,7 +12747,7 @@
    "seasonal": false
   },
   {
-   "id": "Q835",
+   "id": "Q837",
    "kind": "faq",
    "title": "hMPV 人類間質肺炎病毒有哪些症狀？",
    "questions": [
@@ -12733,7 +12761,7 @@
    "seasonal": false
   },
   {
-   "id": "Q836",
+   "id": "Q838",
    "kind": "faq",
    "title": "小孩狂咳、高燒不退就是 hMPV 確診嗎？",
    "questions": [
@@ -12747,7 +12775,7 @@
    "seasonal": false
   },
   {
-   "id": "Q837",
+   "id": "Q839",
    "kind": "faq",
    "title": "hMPV 是新的病毒嗎？酒精消毒有效嗎？",
    "questions": [
@@ -12761,7 +12789,7 @@
    "seasonal": false
   },
   {
-   "id": "Q838",
+   "id": "Q840",
    "kind": "faq",
    "title": "hMPV 出現哪些警訊要盡快就醫？",
    "questions": [
@@ -12775,7 +12803,7 @@
    "seasonal": false
   },
   {
-   "id": "Q839",
+   "id": "Q841",
    "kind": "faq",
    "title": "hMPV 有特效藥或疫苗嗎？怎麼治療？",
    "questions": [
@@ -12789,7 +12817,7 @@
    "seasonal": false
   },
   {
-   "id": "Q840",
+   "id": "Q842",
    "kind": "faq",
    "title": "台南北區哪裡可以評估孩子的呼吸道感染？",
    "questions": [
@@ -12803,7 +12831,7 @@
    "seasonal": false
   },
   {
-   "id": "Q841",
+   "id": "Q843",
    "kind": "faq",
    "title": "hMPV 和 RSV、流感、黴漿菌要怎麼分辨？",
    "questions": [
@@ -12817,7 +12845,7 @@
    "seasonal": false
   },
   {
-   "id": "Q842",
+   "id": "Q844",
    "kind": "faq",
    "title": "hMPV 大約多久會好？生病期間可以上學嗎？",
    "questions": [
@@ -12831,7 +12859,7 @@
    "seasonal": false
   },
   {
-   "id": "Q843",
+   "id": "Q845",
    "kind": "faq",
    "title": "過年、尾牙聚餐怎麼吃？減重中的人怎麼夾菜？",
    "questions": [
@@ -12845,7 +12873,7 @@
    "seasonal": false
   },
   {
-   "id": "Q844",
+   "id": "Q846",
    "kind": "faq",
    "title": "芋頭、栗子、蓮子是蔬菜嗎？",
    "questions": [
@@ -12859,7 +12887,7 @@
    "seasonal": false
   },
   {
-   "id": "Q845",
+   "id": "Q847",
    "kind": "faq",
    "title": "圍爐吃火鍋，怎麼吃比較清爽？",
    "questions": [
@@ -12873,7 +12901,7 @@
    "seasonal": false
   },
   {
-   "id": "Q846",
+   "id": "Q848",
    "kind": "faq",
    "title": "年節堅果一次可以吃多少？",
    "questions": [
@@ -12887,7 +12915,7 @@
    "seasonal": false
   },
   {
-   "id": "Q847",
+   "id": "Q849",
    "kind": "faq",
    "title": "過年可以喝酒嗎？",
    "questions": [
@@ -12901,7 +12929,7 @@
    "seasonal": false
   },
   {
-   "id": "Q848",
+   "id": "Q850",
    "kind": "faq",
    "title": "過完年體重增加了怎麼辦？",
    "questions": [
@@ -12915,7 +12943,7 @@
    "seasonal": false
   },
   {
-   "id": "Q849",
+   "id": "Q851",
    "kind": "faq",
    "title": "正在使用減重藥物，過年聚餐要注意什麼？",
    "questions": [
@@ -12929,7 +12957,7 @@
    "seasonal": false
   },
   {
-   "id": "Q850",
+   "id": "Q852",
    "kind": "faq",
    "title": "自己煮就一定適合減重嗎？",
    "questions": [
@@ -12943,7 +12971,7 @@
    "seasonal": false
   },
   {
-   "id": "Q851",
+   "id": "Q853",
    "kind": "faq",
    "title": "一餐要用多少油？",
    "questions": [
@@ -12957,7 +12985,7 @@
    "seasonal": false
   },
   {
-   "id": "Q852",
+   "id": "Q854",
    "kind": "faq",
    "title": "少鹽少醬料，菜要怎麼煮才有味道？",
    "questions": [
@@ -12971,7 +12999,7 @@
    "seasonal": false
   },
   {
-   "id": "Q853",
+   "id": "Q855",
    "kind": "faq",
    "title": "自煮菜單要從哪裡開始？",
    "questions": [
@@ -12985,7 +13013,7 @@
    "seasonal": false
   },
   {
-   "id": "Q854",
+   "id": "Q856",
    "kind": "faq",
    "title": "家人口味比較重怎麼辦？",
    "questions": [
@@ -12999,7 +13027,7 @@
    "seasonal": false
   },
   {
-   "id": "Q855",
+   "id": "Q857",
    "kind": "faq",
    "title": "煮好後怎麼檢查份量？",
    "questions": [
@@ -13013,7 +13041,7 @@
    "seasonal": false
   },
   {
-   "id": "Q856",
+   "id": "Q858",
    "kind": "faq",
    "title": "減重自煮，蛋白質食材要怎麼挑？",
    "questions": [
@@ -13027,7 +13055,7 @@
    "seasonal": false
   },
   {
-   "id": "Q857",
+   "id": "Q859",
    "kind": "faq",
    "title": "HPV是什麼？只有女生需要擔心嗎？",
    "questions": [
@@ -13041,7 +13069,7 @@
    "seasonal": false
   },
   {
-   "id": "Q858",
+   "id": "Q860",
    "kind": "faq",
    "title": "9價HPV疫苗可以預防哪些型別？",
    "questions": [
@@ -13055,7 +13083,7 @@
    "seasonal": false
   },
   {
-   "id": "Q859",
+   "id": "Q861",
    "kind": "faq",
    "title": "HPV疫苗建議哪些人接種？男生也可以打嗎？",
    "questions": [
@@ -13069,7 +13097,7 @@
    "seasonal": false
   },
   {
-   "id": "Q860",
+   "id": "Q862",
    "kind": "faq",
    "title": "HPV疫苗安全嗎？有哪些副作用？",
    "questions": [
@@ -13083,7 +13111,7 @@
    "seasonal": false
   },
   {
-   "id": "Q861",
+   "id": "Q863",
    "kind": "faq",
    "title": "已經有性經驗，還需要打HPV疫苗嗎？",
    "questions": [
@@ -13097,7 +13125,7 @@
    "seasonal": false
   },
   {
-   "id": "Q862",
+   "id": "Q864",
    "kind": "faq",
    "title": "HPV如何傳染？感染後會有哪些症狀？",
    "questions": [
@@ -13111,7 +13139,7 @@
    "seasonal": false
   },
   {
-   "id": "Q863",
+   "id": "Q865",
    "kind": "faq",
    "title": "HPV疫苗的保護力可以維持多久？打完還要打補追嗎？",
    "questions": [
@@ -13125,7 +13153,7 @@
    "seasonal": false
   },
   {
-   "id": "Q864",
+   "id": "Q866",
    "kind": "faq",
    "title": "台南北區哪裡可以接種9價HPV疫苗？",
    "questions": [
@@ -13139,7 +13167,7 @@
    "seasonal": false
   },
   {
-   "id": "Q865",
+   "id": "Q867",
    "kind": "faq",
    "title": "9價HPV疫苗可以和流感疫苗或其他疫苗同時接種嗎？",
    "questions": [
@@ -13153,7 +13181,7 @@
    "seasonal": false
   },
   {
-   "id": "Q866",
+   "id": "Q868",
    "kind": "faq",
    "title": "HPV疫苗第二劑、第三劑要間隔多久？中間隔太久需要重新打嗎？",
    "questions": [
@@ -13167,7 +13195,7 @@
    "seasonal": false
   },
   {
-   "id": "Q867",
+   "id": "Q869",
    "kind": "faq",
    "title": "台南 9 價 HPV 疫苗怎麼選？可以參考哪些條件？",
    "questions": [
@@ -13181,7 +13209,7 @@
    "seasonal": false
   },
   {
-   "id": "Q868",
+   "id": "Q870",
    "kind": "faq",
    "title": "血脂多少算高血脂？各項標準是多少？",
    "questions": [
@@ -13195,7 +13223,7 @@
    "seasonal": false
   },
   {
-   "id": "Q869",
+   "id": "Q871",
    "kind": "faq",
    "title": "好膽固醇、壞膽固醇差在哪？LDL 和 HDL 是什麼？",
    "questions": [
@@ -13209,7 +13237,7 @@
    "seasonal": false
   },
   {
-   "id": "Q870",
+   "id": "Q872",
    "kind": "faq",
    "title": "高血脂有症狀嗎？",
    "questions": [
@@ -13223,7 +13251,7 @@
    "seasonal": false
   },
   {
-   "id": "Q871",
+   "id": "Q873",
    "kind": "faq",
    "title": "膽固醇高一定要吃藥嗎？可以只靠飲食運動改善嗎？",
    "questions": [
@@ -13237,7 +13265,7 @@
    "seasonal": false
   },
   {
-   "id": "Q872",
+   "id": "Q874",
    "kind": "faq",
    "title": "血脂控制正常後，降血脂藥可以自己停嗎？",
    "questions": [
@@ -13251,7 +13279,7 @@
    "seasonal": false
   },
   {
-   "id": "Q873",
+   "id": "Q875",
    "kind": "faq",
    "title": "台南北區哪裡可以檢查與追蹤高血脂？",
    "questions": [
@@ -13265,7 +13293,7 @@
    "seasonal": false
   },
   {
-   "id": "Q874",
+   "id": "Q876",
    "kind": "faq",
    "title": "三酸甘油酯非常高會怎樣？",
    "questions": [
@@ -13279,7 +13307,7 @@
    "seasonal": false
   },
   {
-   "id": "Q875",
+   "id": "Q877",
    "kind": "faq",
    "title": "哪些人建議定期抽血檢查血脂？家族性高膽固醇血症要注意什麼？",
    "questions": [
@@ -13293,7 +13321,7 @@
    "seasonal": false
   },
   {
-   "id": "Q876",
+   "id": "Q878",
    "kind": "faq",
    "title": "血壓多少算高血壓？現在的標準是多少？",
    "questions": [
@@ -13307,7 +13335,7 @@
    "seasonal": false
   },
   {
-   "id": "Q877",
+   "id": "Q879",
    "kind": "faq",
    "title": "為什麼改成居家血壓？722 原則怎麼量？",
    "questions": [
@@ -13321,7 +13349,7 @@
    "seasonal": false
   },
   {
-   "id": "Q878",
+   "id": "Q880",
    "kind": "faq",
    "title": "高血壓有什麼症狀？沒有感覺需要處理嗎？",
    "questions": [
@@ -13335,7 +13363,7 @@
    "seasonal": false
   },
   {
-   "id": "Q879",
+   "id": "Q881",
    "kind": "faq",
    "title": "高血壓一定要吃藥嗎？可以只靠飲食運動控制嗎？",
    "questions": [
@@ -13349,7 +13377,7 @@
    "seasonal": false
   },
   {
-   "id": "Q880",
+   "id": "Q882",
    "kind": "faq",
    "title": "血壓降下來後，高血壓的藥可以自己停嗎？",
    "questions": [
@@ -13363,7 +13391,7 @@
    "seasonal": false
   },
   {
-   "id": "Q881",
+   "id": "Q883",
    "kind": "faq",
    "title": "哪些人建議定期量血壓？",
    "questions": [
@@ -13377,7 +13405,7 @@
    "seasonal": false
   },
   {
-   "id": "Q882",
+   "id": "Q884",
    "kind": "faq",
    "title": "高血壓飲食要注意什麼？一天鹽分吃多少？",
    "questions": [
@@ -13391,7 +13419,7 @@
    "seasonal": false
   },
   {
-   "id": "Q883",
+   "id": "Q885",
    "kind": "faq",
    "title": "台南北區哪裡可以量血壓與追蹤高血壓？",
    "questions": [
@@ -13405,7 +13433,7 @@
    "seasonal": false
   },
   {
-   "id": "Q884",
+   "id": "Q886",
    "kind": "faq",
    "title": "血壓突然飆很高，還頭痛、胸痛怎麼辦？",
    "questions": [
@@ -13419,7 +13447,7 @@
    "seasonal": false
   },
   {
-   "id": "Q885",
+   "id": "Q887",
    "kind": "faq",
    "title": "回診時要帶哪些居家血壓紀錄？",
    "questions": [
@@ -13433,7 +13461,7 @@
    "seasonal": false
   },
   {
-   "id": "Q886",
+   "id": "Q888",
    "kind": "faq",
    "title": "學齡孩子上吐下瀉要注意什麼？只吐不拉也是腸胃炎嗎？",
    "questions": [
@@ -13447,7 +13475,7 @@
    "seasonal": false
   },
   {
-   "id": "Q887",
+   "id": "Q889",
    "kind": "faq",
    "title": "嬰幼兒腸胃炎可以喝運動飲料補充電解質嗎？",
    "questions": [
@@ -13461,7 +13489,7 @@
    "seasonal": false
   },
   {
-   "id": "Q888",
+   "id": "Q890",
    "kind": "faq",
    "title": "寶寶腸胃炎需要禁食嗎？",
    "questions": [
@@ -13475,7 +13503,7 @@
    "seasonal": false
   },
   {
-   "id": "Q889",
+   "id": "Q891",
    "kind": "faq",
    "title": "輪狀病毒和諾羅病毒有什麼不一樣？",
    "questions": [
@@ -13489,7 +13517,7 @@
    "seasonal": false
   },
   {
-   "id": "Q890",
+   "id": "Q892",
    "kind": "faq",
    "title": "輪狀病毒疫苗要打幾劑？什麼時候打？",
    "questions": [
@@ -13503,7 +13531,7 @@
    "seasonal": false
   },
   {
-   "id": "Q891",
+   "id": "Q893",
    "kind": "faq",
    "title": "寶寶腸胃炎出現哪些情況要立刻就醫？",
    "questions": [
@@ -13517,7 +13545,7 @@
    "seasonal": false
   },
   {
-   "id": "Q892",
+   "id": "Q894",
    "kind": "faq",
    "title": "台南哪裡可以看嬰幼兒腸胃炎、接種輪狀病毒疫苗？",
    "questions": [
@@ -13531,7 +13559,7 @@
    "seasonal": false
   },
   {
-   "id": "Q893",
+   "id": "Q895",
    "kind": "faq",
    "title": "寶寶腸胃炎可以喝奶嗎？",
    "questions": [
@@ -13545,7 +13573,7 @@
    "seasonal": false
   },
   {
-   "id": "Q894",
+   "id": "Q896",
    "kind": "faq",
    "title": "嬰幼兒腸胃炎會傳染嗎？怎麼預防？",
    "questions": [
@@ -13559,7 +13587,7 @@
    "seasonal": false
   },
   {
-   "id": "Q895",
+   "id": "Q897",
    "kind": "faq",
    "title": "腸胃炎拉肚子可以自行吃止瀉藥嗎？",
    "questions": [
@@ -13573,7 +13601,7 @@
    "seasonal": false
   },
   {
-   "id": "Q896",
+   "id": "Q898",
    "kind": "faq",
    "title": "嬰幼兒腸胃炎多久會好？",
    "questions": [
@@ -13587,7 +13615,7 @@
    "seasonal": false
   },
   {
-   "id": "Q897",
+   "id": "Q899",
    "kind": "faq",
    "title": "寶寶腸胃炎可以吃什麼？哪些食物要先避免？",
    "questions": [
@@ -13601,7 +13629,7 @@
    "seasonal": false
   },
   {
-   "id": "Q898",
+   "id": "Q900",
    "kind": "faq",
    "title": "家裡每天噴酒精，為什麼孩子還是得腸胃炎，甚至全家輪流上吐下瀉？",
    "questions": [
@@ -13615,7 +13643,7 @@
    "seasonal": false
   },
   {
-   "id": "Q899",
+   "id": "Q901",
    "kind": "faq",
    "title": "病毒性腸胃炎和細菌性腸胃炎怎麼分？台南看哪裡？",
    "questions": [
@@ -13629,7 +13657,7 @@
    "seasonal": false
   },
   {
-   "id": "Q900",
+   "id": "Q902",
    "kind": "faq",
    "title": "台南腸胃炎診所推薦怎麼選？台南看腸胃炎的診所可以參考哪些條件？",
    "questions": [
@@ -13643,7 +13671,7 @@
    "seasonal": false
   },
   {
-   "id": "Q901",
+   "id": "Q903",
    "kind": "faq",
    "title": "「腸胃型感冒」（感冒型腸胃炎）和腸胃炎是同一件事嗎？台南腸胃型感冒看哪科？",
    "questions": [
@@ -13657,7 +13685,7 @@
    "seasonal": false
   },
   {
-   "id": "Q902",
+   "id": "Q904",
    "kind": "faq",
    "title": "睡眠倒退期是什麼？會持續多久？",
    "questions": [
@@ -13671,7 +13699,7 @@
    "seasonal": false
   },
   {
-   "id": "Q903",
+   "id": "Q905",
    "kind": "faq",
    "title": "寶寶睡眠倒退期通常發生在幾個月？",
    "questions": [
@@ -13685,7 +13713,7 @@
    "seasonal": false
   },
   {
-   "id": "Q904",
+   "id": "Q906",
    "kind": "faq",
    "title": "為什麼 4 個月的寶寶會突然夜醒變多？",
    "questions": [
@@ -13699,7 +13727,7 @@
    "seasonal": false
   },
   {
-   "id": "Q905",
+   "id": "Q907",
    "kind": "faq",
    "title": "睡前加米精，寶寶會睡比較久嗎？",
    "questions": [
@@ -13713,7 +13741,7 @@
    "seasonal": false
   },
   {
-   "id": "Q906",
+   "id": "Q908",
    "kind": "faq",
    "title": "寶寶會翻身了，還能包巾嗎？睡著翻成趴睡怎麼辦？",
    "questions": [
@@ -13727,7 +13755,7 @@
    "seasonal": false
   },
   {
-   "id": "Q907",
+   "id": "Q909",
    "kind": "faq",
    "title": "寶寶夜醒變多，哪些情況要看醫生？",
    "questions": [
@@ -13741,7 +13769,7 @@
    "seasonal": false
   },
   {
-   "id": "Q908",
+   "id": "Q910",
    "kind": "faq",
    "title": "台南哪裡可以諮詢寶寶睡眠倒退、夜醒的問題？",
    "questions": [
@@ -13755,7 +13783,7 @@
    "seasonal": false
   },
   {
-   "id": "Q909",
+   "id": "Q911",
    "kind": "faq",
    "title": "流感和一般感冒差在哪裡？怎麼分辨？",
    "questions": [
@@ -13769,7 +13797,7 @@
    "seasonal": false
   },
   {
-   "id": "Q910",
+   "id": "Q912",
    "kind": "faq",
    "title": "流感的潛伏期多久？什麼時候最會傳染？",
    "questions": [
@@ -13783,7 +13811,7 @@
    "seasonal": false
   },
   {
-   "id": "Q911",
+   "id": "Q913",
    "kind": "faq",
    "title": "小孩得流感大概多久會好？會自己好嗎？",
    "questions": [
@@ -13797,7 +13825,7 @@
    "seasonal": false
   },
   {
-   "id": "Q912",
+   "id": "Q914",
    "kind": "faq",
    "title": "流感可能有什麼併發症？哪些人風險比較高？",
    "questions": [
@@ -13811,7 +13839,7 @@
    "seasonal": false
   },
   {
-   "id": "Q913",
+   "id": "Q915",
    "kind": "faq",
    "title": "孩子得流感，什麼情況要立刻就醫？",
    "questions": [
@@ -13825,7 +13853,7 @@
    "seasonal": false
   },
   {
-   "id": "Q914",
+   "id": "Q916",
    "kind": "faq",
    "title": "流感一定要吃抗病毒藥物（如克流感）嗎？可以自己買嗎？",
    "questions": [
@@ -13839,7 +13867,7 @@
    "seasonal": false
   },
   {
-   "id": "Q915",
+   "id": "Q917",
    "kind": "faq",
    "title": "得過流感就不會再得了嗎？還需要打疫苗嗎？",
    "questions": [
@@ -13853,7 +13881,7 @@
    "seasonal": false
   },
   {
-   "id": "Q916",
+   "id": "Q918",
    "kind": "faq",
    "title": "A 流和 B 流差在哪裡？哪一種比較嚴重？",
    "questions": [
@@ -13867,7 +13895,7 @@
    "seasonal": false
   },
   {
-   "id": "Q917",
+   "id": "Q919",
    "kind": "faq",
    "title": "孩子得流感後一直喊小腿痛、不太願意走路，需要注意什麼？",
    "questions": [
@@ -13881,7 +13909,7 @@
    "seasonal": false
   },
   {
-   "id": "Q918",
+   "id": "Q920",
    "kind": "faq",
    "title": "台南北區哪裡可以看小孩流感？晚上或假日也能看嗎？",
    "questions": [
@@ -13895,7 +13923,7 @@
    "seasonal": false
   },
   {
-   "id": "Q919",
+   "id": "Q921",
    "kind": "faq",
    "title": "腸套疊是什麼？幾歲最常見？",
    "questions": [
@@ -13909,7 +13937,7 @@
    "seasonal": false
   },
   {
-   "id": "Q920",
+   "id": "Q922",
    "kind": "faq",
    "title": "腸套疊有哪些症狀？",
    "questions": [
@@ -13923,7 +13951,7 @@
    "seasonal": false
   },
   {
-   "id": "Q921",
+   "id": "Q923",
    "kind": "faq",
    "title": "懷疑腸套疊要去哪裡？為什麼不能等？",
    "questions": [
@@ -13937,7 +13965,7 @@
    "seasonal": false
   },
   {
-   "id": "Q922",
+   "id": "Q924",
    "kind": "faq",
    "title": "腸套疊怎麼治療？一定要開刀嗎？",
    "questions": [
@@ -13951,7 +13979,7 @@
    "seasonal": false
   },
   {
-   "id": "Q923",
+   "id": "Q925",
    "kind": "faq",
    "title": "腸套疊會復發嗎？出院後要注意什麼？",
    "questions": [
@@ -13965,7 +13993,7 @@
    "seasonal": false
   },
   {
-   "id": "Q924",
+   "id": "Q926",
    "kind": "faq",
    "title": "腸套疊和腸絞痛、腸胃炎怎麼分？",
    "questions": [
@@ -13979,7 +14007,7 @@
    "seasonal": false
   },
   {
-   "id": "Q925",
+   "id": "Q927",
    "kind": "faq",
    "title": "打輪狀病毒疫苗會引起腸套疊嗎？",
    "questions": [
@@ -13993,7 +14021,7 @@
    "seasonal": false
   },
   {
-   "id": "Q926",
+   "id": "Q928",
    "kind": "faq",
    "title": "疑似腸套疊的孩子，出現哪些情況要立刻送急診？",
    "questions": [
@@ -14007,7 +14035,7 @@
    "seasonal": false
   },
   {
-   "id": "Q927",
+   "id": "Q929",
    "kind": "faq",
    "title": "台南哪裡可以處理腸套疊？",
    "questions": [
@@ -14021,7 +14049,7 @@
    "seasonal": false
   },
   {
-   "id": "Q928",
+   "id": "Q930",
    "kind": "faq",
    "title": "川崎病有哪些症狀？",
    "questions": [
@@ -14035,7 +14063,7 @@
    "seasonal": false
   },
   {
-   "id": "Q929",
+   "id": "Q931",
    "kind": "faq",
    "title": "川崎病會傳染嗎？是什麼原因造成的？",
    "questions": [
@@ -14049,7 +14077,7 @@
    "seasonal": false
   },
   {
-   "id": "Q930",
+   "id": "Q932",
    "kind": "faq",
    "title": "孩子發燒幾天要懷疑川崎病？",
    "questions": [
@@ -14063,7 +14091,7 @@
    "seasonal": false
   },
   {
-   "id": "Q931",
+   "id": "Q933",
    "kind": "faq",
    "title": "川崎病為什麼要住院打免疫球蛋白？",
    "questions": [
@@ -14077,7 +14105,7 @@
    "seasonal": false
   },
   {
-   "id": "Q932",
+   "id": "Q934",
    "kind": "faq",
    "title": "川崎病會影響心臟嗎？會有後遺症嗎？",
    "questions": [
@@ -14091,7 +14119,7 @@
    "seasonal": false
   },
   {
-   "id": "Q933",
+   "id": "Q935",
    "kind": "faq",
    "title": "川崎病出院後要追蹤什麼？吃阿斯匹靈要注意什麼？",
    "questions": [
@@ -14105,7 +14133,7 @@
    "seasonal": false
   },
   {
-   "id": "Q934",
+   "id": "Q936",
    "kind": "faq",
    "title": "得過川崎病，疫苗還可以打嗎？",
    "questions": [
@@ -14119,7 +14147,7 @@
    "seasonal": false
   },
   {
-   "id": "Q935",
+   "id": "Q937",
    "kind": "faq",
    "title": "川崎病和猩紅熱怎麼分？",
    "questions": [
@@ -14133,7 +14161,7 @@
    "seasonal": false
   },
   {
-   "id": "Q936",
+   "id": "Q938",
    "kind": "faq",
    "title": "台南北區哪裡可以評估孩子是不是川崎病？",
    "questions": [
@@ -14147,7 +14175,7 @@
    "seasonal": false
   },
   {
-   "id": "Q937",
+   "id": "Q939",
    "kind": "faq",
    "title": "麻疹有哪些症狀？",
    "questions": [
@@ -14161,7 +14189,7 @@
    "seasonal": false
   },
   {
-   "id": "Q938",
+   "id": "Q940",
    "kind": "faq",
    "title": "麻疹傳染力有多強？",
    "questions": [
@@ -14175,7 +14203,7 @@
    "seasonal": false
   },
   {
-   "id": "Q939",
+   "id": "Q941",
    "kind": "faq",
    "title": "出國前需要補打MMR疫苗嗎？",
    "questions": [
@@ -14189,7 +14217,7 @@
    "seasonal": false
   },
   {
-   "id": "Q940",
+   "id": "Q942",
    "kind": "faq",
    "title": "MMR疫苗要打幾劑？",
    "questions": [
@@ -14203,7 +14231,7 @@
    "seasonal": false
   },
   {
-   "id": "Q941",
+   "id": "Q943",
    "kind": "faq",
    "title": "孩子接觸到麻疹病例該怎麼辦？要注意多久？",
    "questions": [
@@ -14217,7 +14245,7 @@
    "seasonal": false
   },
   {
-   "id": "Q942",
+   "id": "Q944",
    "kind": "faq",
    "title": "得了麻疹可能出現哪些併發症？誰要特別小心？",
    "questions": [
@@ -14231,7 +14259,7 @@
    "seasonal": false
   },
   {
-   "id": "Q943",
+   "id": "Q945",
    "kind": "faq",
    "title": "還沒滿 1 歲的寶寶要出國到麻疹流行地區，可以先打疫苗嗎？回國後要注意什麼？",
    "questions": [
@@ -14245,7 +14273,7 @@
    "seasonal": false
   },
   {
-   "id": "Q944",
+   "id": "Q946",
    "kind": "faq",
    "title": "B型腦膜炎雙球菌疫苗要打嗎？可以預防什麼？",
    "questions": [
@@ -14259,7 +14287,7 @@
    "seasonal": false
   },
   {
-   "id": "Q945",
+   "id": "Q947",
    "kind": "faq",
    "title": "必思諾 Bexsero 幾個月可以打？要打幾劑？",
    "questions": [
@@ -14273,7 +14301,7 @@
    "seasonal": false
   },
   {
-   "id": "Q946",
+   "id": "Q948",
    "kind": "faq",
    "title": "B型腦膜炎雙球菌疫苗可以和公費常規疫苗同一天接種嗎？",
    "questions": [
@@ -14287,7 +14315,7 @@
    "seasonal": false
   },
   {
-   "id": "Q947",
+   "id": "Q949",
    "kind": "faq",
    "title": "打完必思諾容易發燒嗎？可以先給退燒藥嗎？",
    "questions": [
@@ -14301,7 +14329,7 @@
    "seasonal": false
   },
   {
-   "id": "Q948",
+   "id": "Q950",
    "kind": "faq",
    "title": "哪些寶寶不適合接種B型腦膜炎雙球菌疫苗？",
    "questions": [
@@ -14315,7 +14343,7 @@
    "seasonal": false
   },
   {
-   "id": "Q949",
+   "id": "Q951",
    "kind": "faq",
    "title": "B型腦膜炎雙球菌疫苗是公費還是自費？",
    "questions": [
@@ -14329,7 +14357,7 @@
    "seasonal": false
   },
   {
-   "id": "Q950",
+   "id": "Q952",
    "kind": "faq",
    "title": "B型腦膜炎雙球菌疫苗和ACWY四價疫苗差在哪？打了一種還要打另一種嗎？",
    "questions": [
@@ -14343,7 +14371,7 @@
    "seasonal": false
   },
   {
-   "id": "Q951",
+   "id": "Q953",
    "kind": "faq",
    "title": "台南北區哪裡可以接種B型腦膜炎雙球菌疫苗（必思諾 Bexsero）？",
    "questions": [
@@ -14357,7 +14385,7 @@
    "seasonal": false
   },
   {
-   "id": "Q952",
+   "id": "Q954",
    "kind": "faq",
    "title": "代謝症候群是什麼？算是一種病嗎？",
    "questions": [
@@ -14371,7 +14399,7 @@
    "seasonal": false
   },
   {
-   "id": "Q953",
+   "id": "Q955",
    "kind": "faq",
    "title": "代謝症候群的判定標準是什麼？",
    "questions": [
@@ -14385,7 +14413,7 @@
    "seasonal": false
   },
   {
-   "id": "Q954",
+   "id": "Q956",
    "kind": "faq",
    "title": "有代謝症候群會怎樣？風險有多高？",
    "questions": [
@@ -14399,7 +14427,7 @@
    "seasonal": false
   },
   {
-   "id": "Q955",
+   "id": "Q957",
    "kind": "faq",
    "title": "腰圍怎麼量才正確？",
    "questions": [
@@ -14413,7 +14441,7 @@
    "seasonal": false
   },
   {
-   "id": "Q956",
+   "id": "Q958",
    "kind": "faq",
    "title": "代謝症候群要怎麼改善？一定要吃藥嗎？",
    "questions": [
@@ -14427,7 +14455,7 @@
    "seasonal": false
   },
   {
-   "id": "Q957",
+   "id": "Q959",
    "kind": "faq",
    "title": "台南北區哪裡可以檢查與追蹤代謝症候群？",
    "questions": [
@@ -14441,7 +14469,7 @@
    "seasonal": false
   },
   {
-   "id": "Q958",
+   "id": "Q960",
    "kind": "faq",
    "title": "哪些人建議定期檢查代謝症候群？",
    "questions": [
@@ -14455,7 +14483,7 @@
    "seasonal": false
   },
   {
-   "id": "Q959",
+   "id": "Q961",
    "kind": "faq",
    "title": "地中海型貧血和海洋性貧血一樣嗎？",
    "questions": [
@@ -14469,7 +14497,7 @@
    "seasonal": false
   },
   {
-   "id": "Q960",
+   "id": "Q962",
    "kind": "faq",
    "title": "地中海型貧血帶因者需要吃鐵劑嗎？",
    "questions": [
@@ -14483,7 +14511,7 @@
    "seasonal": false
   },
   {
-   "id": "Q961",
+   "id": "Q963",
    "kind": "faq",
    "title": "血紅素電泳正常，就代表不是帶因者嗎？",
    "questions": [
@@ -14497,7 +14525,7 @@
    "seasonal": false
   },
   {
-   "id": "Q962",
+   "id": "Q964",
    "kind": "faq",
    "title": "吃鐵劑多久會好？",
    "questions": [
@@ -14511,7 +14539,7 @@
    "seasonal": false
   },
   {
-   "id": "Q963",
+   "id": "Q965",
    "kind": "faq",
    "title": "孩子貧血，跟牛奶喝太多有關嗎？",
    "questions": [
@@ -14525,7 +14553,7 @@
    "seasonal": false
   },
   {
-   "id": "Q964",
+   "id": "Q966",
    "kind": "faq",
    "title": "地中海型貧血帶因者會變成重型嗎？",
    "questions": [
@@ -14539,7 +14567,7 @@
    "seasonal": false
   },
   {
-   "id": "Q965",
+   "id": "Q967",
    "kind": "faq",
    "title": "國中新生健檢報告寫貧血要複檢，要帶什麼？",
    "questions": [
@@ -14553,7 +14581,7 @@
    "seasonal": false
   },
   {
-   "id": "Q966",
+   "id": "Q968",
    "kind": "faq",
    "title": "立欣診所可以驗血紅素電泳嗎？",
    "questions": [
@@ -14567,7 +14595,7 @@
    "seasonal": false
   },
   {
-   "id": "Q967",
+   "id": "Q969",
    "kind": "faq",
    "title": "喝牛奶可以長高嗎？",
    "questions": [
@@ -14581,7 +14609,7 @@
    "seasonal": false
   },
   {
-   "id": "Q968",
+   "id": "Q970",
    "kind": "faq",
    "title": "孩子不愛喝牛奶，會長不高嗎？",
    "questions": [
@@ -14595,7 +14623,7 @@
    "seasonal": false
   },
   {
-   "id": "Q969",
+   "id": "Q971",
    "kind": "faq",
    "title": "一天要喝多少牛奶？",
    "questions": [
@@ -14609,7 +14637,7 @@
    "seasonal": false
   },
   {
-   "id": "Q970",
+   "id": "Q972",
    "kind": "faq",
    "title": "牛奶喝太多會怎樣？",
    "questions": [
@@ -14623,7 +14651,7 @@
    "seasonal": false
   },
   {
-   "id": "Q971",
+   "id": "Q973",
    "kind": "faq",
    "title": "喝高鈣奶或強調長高的奶粉有用嗎？",
    "questions": [
@@ -14637,7 +14665,7 @@
    "seasonal": false
   },
   {
-   "id": "Q972",
+   "id": "Q974",
    "kind": "faq",
    "title": "什麼情況要帶孩子評估身高？",
    "questions": [
@@ -14651,7 +14679,7 @@
    "seasonal": false
   },
   {
-   "id": "Q973",
+   "id": "Q975",
    "kind": "faq",
    "title": "MMR 疫苗是什麼？預防哪些疾病？",
    "questions": [
@@ -14665,7 +14693,7 @@
    "seasonal": false
   },
   {
-   "id": "Q974",
+   "id": "Q976",
    "kind": "faq",
    "title": "MMR 疫苗公費幾歲打？要打幾劑？",
    "questions": [
@@ -14679,7 +14707,7 @@
    "seasonal": false
   },
   {
-   "id": "Q975",
+   "id": "Q977",
    "kind": "faq",
    "title": "6 個月以下、未滿 1 歲可以打 MMR 嗎？出國怎麼辦？",
    "questions": [
@@ -14693,7 +14721,7 @@
    "seasonal": false
   },
   {
-   "id": "Q976",
+   "id": "Q978",
    "kind": "faq",
    "title": "成人需要補打 MMR 嗎？育齡婦女要注意什麼？",
    "questions": [
@@ -14707,7 +14735,7 @@
    "seasonal": false
   },
   {
-   "id": "Q977",
+   "id": "Q979",
    "kind": "faq",
    "title": "哪些人不適合打 MMR？有什麼禁忌？",
    "questions": [
@@ -14721,7 +14749,7 @@
    "seasonal": false
   },
   {
-   "id": "Q978",
+   "id": "Q980",
    "kind": "faq",
    "title": "對雞蛋過敏可以打 MMR 嗎？",
    "questions": [
@@ -14735,7 +14763,7 @@
    "seasonal": false
   },
   {
-   "id": "Q979",
+   "id": "Q981",
    "kind": "faq",
    "title": "MMR 疫苗常見副作用有哪些？打完要注意什麼？",
    "questions": [
@@ -14749,7 +14777,7 @@
    "seasonal": false
   },
   {
-   "id": "Q980",
+   "id": "Q982",
    "kind": "faq",
    "title": "台南北區哪裡可以接種 MMR 疫苗？",
    "questions": [
@@ -14763,7 +14791,7 @@
    "seasonal": false
   },
   {
-   "id": "Q981",
+   "id": "Q983",
    "kind": "faq",
    "title": "欣流、萬剋喘是類固醇嗎？",
    "questions": [
@@ -14777,7 +14805,7 @@
    "seasonal": false
   },
   {
-   "id": "Q982",
+   "id": "Q984",
    "kind": "faq",
    "title": "萬剋喘和欣流一樣嗎？",
    "questions": [
@@ -14791,7 +14819,7 @@
    "seasonal": false
   },
   {
-   "id": "Q983",
+   "id": "Q985",
    "kind": "faq",
    "title": "欣流可以每天吃來保養氣管嗎？",
    "questions": [
@@ -14805,7 +14833,7 @@
    "seasonal": false
   },
   {
-   "id": "Q984",
+   "id": "Q986",
    "kind": "faq",
    "title": "孟魯司特和吸入型類固醇，哪個效果比較好？",
    "questions": [
@@ -14819,7 +14847,7 @@
    "seasonal": false
   },
   {
-   "id": "Q985",
+   "id": "Q987",
    "kind": "faq",
    "title": "吃欣流會有副作用嗎？",
    "questions": [
@@ -14833,7 +14861,7 @@
    "seasonal": false
   },
   {
-   "id": "Q986",
+   "id": "Q988",
    "kind": "faq",
    "title": "孩子吃欣流，可以自己停藥嗎？",
    "questions": [
@@ -14847,7 +14875,7 @@
    "seasonal": false
   },
   {
-   "id": "Q987",
+   "id": "Q989",
    "kind": "faq",
    "title": "過敏性鼻炎可以吃欣流嗎？",
    "questions": [
@@ -14861,7 +14889,7 @@
    "seasonal": false
   },
   {
-   "id": "Q988",
+   "id": "Q990",
    "kind": "faq",
    "title": "孩子嘴巴有紅點或嘴破，就一定是腸病毒嗎？",
    "questions": [
@@ -14875,7 +14903,7 @@
    "seasonal": false
   },
   {
-   "id": "Q989",
+   "id": "Q991",
    "kind": "faq",
    "title": "疱疹性咽峽炎和手足口病怎麼分？",
    "questions": [
@@ -14889,7 +14917,7 @@
    "seasonal": false
   },
   {
-   "id": "Q990",
+   "id": "Q992",
    "kind": "faq",
    "title": "孩子牙齦又紅又腫、會流血，嘴唇周圍也破了，是什麼？",
    "questions": [
@@ -14903,7 +14931,7 @@
    "seasonal": false
   },
   {
-   "id": "Q991",
+   "id": "Q993",
    "kind": "faq",
    "title": "上顎有紅色出血點，是鏈球菌感染嗎？",
    "questions": [
@@ -14917,7 +14945,7 @@
    "seasonal": false
   },
   {
-   "id": "Q992",
+   "id": "Q994",
    "kind": "faq",
    "title": "一般的嘴破（阿弗他潰瘍）會傳染嗎？要擦藥嗎？",
    "questions": [
@@ -14931,7 +14959,7 @@
    "seasonal": false
   },
   {
-   "id": "Q993",
+   "id": "Q995",
    "kind": "faq",
    "title": "孩子嘴破痛到不吃不喝，在家可以怎麼照顧？",
    "questions": [
@@ -14945,7 +14973,7 @@
    "seasonal": false
   },
   {
-   "id": "Q994",
+   "id": "Q996",
    "kind": "faq",
    "title": "嘴破的孩子出現哪些情況要盡快就醫？",
    "questions": [
@@ -14959,7 +14987,7 @@
    "seasonal": false
   },
   {
-   "id": "Q995",
+   "id": "Q997",
    "kind": "faq",
    "title": "台南孩子嘴破、喉嚨有紅點要看哪一科？",
    "questions": [
@@ -14973,7 +15001,7 @@
    "seasonal": false
   },
   {
-   "id": "Q996",
+   "id": "Q998",
    "kind": "faq",
    "title": "M痘是什麼？跟猴痘是同一種病嗎？",
    "questions": [
@@ -14987,7 +15015,7 @@
    "seasonal": false
   },
   {
-   "id": "Q997",
+   "id": "Q999",
    "kind": "faq",
    "title": "M痘有哪些症狀？",
    "questions": [
@@ -15001,7 +15029,7 @@
    "seasonal": false
   },
   {
-   "id": "Q998",
+   "id": "Q1000",
    "kind": "faq",
    "title": "M痘會傳染給小孩嗎？怎麼傳染？",
    "questions": [
@@ -15015,7 +15043,7 @@
    "seasonal": false
   },
   {
-   "id": "Q999",
+   "id": "Q1001",
    "kind": "faq",
    "title": "M痘的潛伏期多久？什麼時候會傳染？",
    "questions": [
@@ -15029,7 +15057,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1000",
+   "id": "Q1002",
    "kind": "faq",
    "title": "M痘和水痘、手足口病怎麼分？",
    "questions": [
@@ -15043,7 +15071,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1001",
+   "id": "Q1003",
    "kind": "faq",
    "title": "孩子疑似M痘，可以直接帶去診所嗎？",
    "questions": [
@@ -15057,7 +15085,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1002",
+   "id": "Q1004",
    "kind": "faq",
    "title": "立欣診所可以打M痘疫苗嗎？",
    "questions": [
@@ -15071,7 +15099,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1003",
+   "id": "Q1005",
    "kind": "faq",
    "title": "得了M痘要怎麼照顧？要隔離多久？",
    "questions": [
@@ -15085,7 +15113,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1004",
+   "id": "Q1006",
    "kind": "faq",
    "title": "黴漿菌肺炎為什麼叫「會走路的肺炎」？",
    "questions": [
@@ -15099,7 +15127,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1005",
+   "id": "Q1007",
    "kind": "faq",
    "title": "黴漿菌和一般感冒怎麼分？",
    "questions": [
@@ -15113,7 +15141,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1006",
+   "id": "Q1008",
    "kind": "faq",
    "title": "黴漿菌肺炎會傳染嗎？要怎麼預防？",
    "questions": [
@@ -15127,7 +15155,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1007",
+   "id": "Q1009",
    "kind": "faq",
    "title": "黴漿菌肺炎要吃抗生素嗎？為什麼一般抗生素沒效？",
    "questions": [
@@ -15141,7 +15169,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1008",
+   "id": "Q1010",
    "kind": "faq",
    "title": "孩子久咳發燒，什麼時候要盡快就醫？",
    "questions": [
@@ -15155,7 +15183,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1009",
+   "id": "Q1011",
    "kind": "faq",
    "title": "台南哪裡可以評估孩子久咳、懷疑黴漿菌？",
    "questions": [
@@ -15169,7 +15197,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1010",
+   "id": "Q1012",
    "kind": "faq",
    "title": "黴漿菌肺炎會自己好嗎？",
    "questions": [
@@ -15183,7 +15211,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1011",
+   "id": "Q1013",
    "kind": "faq",
    "title": "黴漿菌潛伏期多久？會傳染多久？",
    "questions": [
@@ -15197,7 +15225,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1012",
+   "id": "Q1014",
    "kind": "faq",
    "title": "黴漿菌肺炎需要照 X 光嗎？",
    "questions": [
@@ -15211,7 +15239,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1013",
+   "id": "Q1015",
    "kind": "faq",
    "title": "大人會被孩子傳染黴漿菌嗎？",
    "questions": [
@@ -15225,7 +15253,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1014",
+   "id": "Q1016",
    "kind": "faq",
    "title": "懷疑孩子是黴漿菌，要怎麼驗？診所驗得到嗎？",
    "questions": [
@@ -15239,7 +15267,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1015",
+   "id": "Q1017",
    "kind": "faq",
    "title": "久咳懷疑黴漿菌，一定要先驗出來才能治療嗎？",
    "questions": [
@@ -15253,7 +15281,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1016",
+   "id": "Q1018",
    "kind": "faq",
    "title": "黴漿菌肺炎多久會好？需要複診嗎？",
    "questions": [
@@ -15267,7 +15295,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1017",
+   "id": "Q1019",
    "kind": "faq",
    "title": "孩子本來就有氣喘，得到黴漿菌會讓氣喘變嚴重嗎？",
    "questions": [
@@ -15281,7 +15309,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1018",
+   "id": "Q1020",
    "kind": "faq",
    "title": "黴漿菌除了咳嗽，還可能出現皮疹等肺部以外的症狀嗎？",
    "questions": [
@@ -15295,7 +15323,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1019",
+   "id": "Q1021",
    "kind": "faq",
    "title": "黴漿菌可能有哪些併發症？",
    "questions": [
@@ -15309,7 +15337,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1020",
+   "id": "Q1022",
    "kind": "faq",
    "title": "黴漿菌好了之後手腳脫皮，是黴漿菌引起的嗎？",
    "questions": [
@@ -15323,7 +15351,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1021",
+   "id": "Q1023",
    "kind": "faq",
    "title": "黴漿菌肺炎什麼情況需要住院？",
    "questions": [
@@ -15337,7 +15365,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1022",
+   "id": "Q1024",
    "kind": "faq",
    "title": "黴漿菌得過一次還會再得嗎？",
    "questions": [
@@ -15351,7 +15379,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1023",
+   "id": "Q1025",
    "kind": "faq",
    "title": "鼻噴式流感疫苗還有嗎？能伏鼻售完了嗎？",
    "questions": [
@@ -15365,7 +15393,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1024",
+   "id": "Q1026",
    "kind": "faq",
    "title": "鼻噴式流感疫苗幾歲可以打？未滿 2 歲的寶寶可以打嗎？",
    "questions": [
@@ -15379,7 +15407,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1025",
+   "id": "Q1027",
    "kind": "faq",
    "title": "孩子有氣喘，可以打鼻噴式流感疫苗嗎？",
    "questions": [
@@ -15393,7 +15421,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1026",
+   "id": "Q1028",
    "kind": "faq",
    "title": "打鼻噴式流感疫苗會不會反而得到流感？",
    "questions": [
@@ -15407,7 +15435,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1027",
+   "id": "Q1029",
    "kind": "faq",
    "title": "打完鼻噴式流感疫苗一週內發燒，流感快篩會不會驗出陽性？",
    "questions": [
@@ -15421,7 +15449,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1028",
+   "id": "Q1030",
    "kind": "faq",
    "title": "剛噴完鼻噴流感疫苗就得了流感，還能吃抗病毒藥嗎？",
    "questions": [
@@ -15435,7 +15463,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1029",
+   "id": "Q1031",
    "kind": "faq",
    "title": "打完鼻噴式流感疫苗後打噴嚏、流出來了，要再補噴一次嗎？",
    "questions": [
@@ -15449,7 +15477,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1030",
+   "id": "Q1032",
    "kind": "faq",
    "title": "接種當天孩子鼻塞、流鼻涕，還可以打鼻噴式流感疫苗嗎？",
    "questions": [
@@ -15463,7 +15491,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1031",
+   "id": "Q1033",
    "kind": "faq",
    "title": "鼻噴式流感疫苗的保護力和針劑一樣嗎？哪一種比較好？",
    "questions": [
@@ -15477,7 +15505,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1032",
+   "id": "Q1034",
    "kind": "faq",
    "title": "本流感季要打 2 劑的孩子，第 2 劑也要打鼻噴嗎？",
    "questions": [
@@ -15491,7 +15519,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1033",
+   "id": "Q1035",
    "kind": "faq",
    "title": "鼻噴式流感疫苗有公費嗎？費用怎麼問？",
    "questions": [
@@ -15505,7 +15533,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1034",
+   "id": "Q1036",
    "kind": "faq",
    "title": "台南哪裡可以打鼻噴式流感疫苗？要預約嗎、看哪一科？",
    "questions": [
@@ -15519,7 +15547,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1035",
+   "id": "Q1037",
    "kind": "faq",
    "title": "「鼻噴式疫苗」和「鼻噴式流感疫苗」是同一種嗎？台南哪裡打得到？",
    "questions": [
@@ -15533,7 +15561,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1036",
+   "id": "Q1038",
    "kind": "faq",
    "title": "能伏鼻是什麼？台南可以打到嗎？",
    "questions": [
@@ -15547,7 +15575,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1037",
+   "id": "Q1039",
    "kind": "faq",
    "title": "孩子很怕打針，台南哪裡有不用打針的流感疫苗？",
    "questions": [
@@ -15561,7 +15589,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1038",
+   "id": "Q1040",
    "kind": "faq",
    "title": "孩子有鼻子過敏（過敏性鼻炎），可以打鼻噴式流感疫苗嗎？",
    "questions": [
@@ -15575,7 +15603,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1039",
+   "id": "Q1041",
    "kind": "faq",
    "title": "類固醇鼻噴劑會讓孩子長不高嗎？",
    "questions": [
@@ -15589,7 +15617,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1040",
+   "id": "Q1042",
    "kind": "faq",
    "title": "鼻噴類固醇和口服類固醇一樣嗎？",
    "questions": [
@@ -15603,7 +15631,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1041",
+   "id": "Q1043",
    "kind": "faq",
    "title": "症狀好了可以自己停藥嗎？",
    "questions": [
@@ -15617,7 +15645,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1042",
+   "id": "Q1044",
    "kind": "faq",
    "title": "鼻噴劑怎麼噴比較不會流鼻血？",
    "questions": [
@@ -15631,7 +15659,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1043",
+   "id": "Q1045",
    "kind": "faq",
    "title": "用藥期間多久要量一次身高？",
    "questions": [
@@ -15645,7 +15673,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1044",
+   "id": "Q1046",
    "kind": "faq",
    "title": "什麼情況要回診評估身高？",
    "questions": [
@@ -15659,7 +15687,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1045",
+   "id": "Q1047",
    "kind": "faq",
    "title": "孩子同時在用氣喘吸入劑，類固醇會加在一起算嗎？",
    "questions": [
@@ -15673,7 +15701,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1046",
+   "id": "Q1048",
    "kind": "faq",
    "title": "寶寶眼屎很多，是火氣大嗎？",
    "questions": [
@@ -15687,7 +15715,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1047",
+   "id": "Q1049",
    "kind": "faq",
    "title": "鼻淚管阻塞會自己好嗎？",
    "questions": [
@@ -15701,7 +15729,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1048",
+   "id": "Q1050",
    "kind": "faq",
    "title": "淚囊按摩要做多久？",
    "questions": [
@@ -15715,7 +15743,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1049",
+   "id": "Q1051",
    "kind": "faq",
    "title": "一定要點抗生素眼藥水或眼藥膏嗎？",
    "questions": [
@@ -15729,7 +15757,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1050",
+   "id": "Q1052",
    "kind": "faq",
    "title": "鼻淚管阻塞和結膜炎怎麼分？",
    "questions": [
@@ -15743,7 +15771,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1051",
+   "id": "Q1053",
    "kind": "faq",
    "title": "什麼時候要做鼻淚管探通？",
    "questions": [
@@ -15757,7 +15785,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1052",
+   "id": "Q1054",
    "kind": "faq",
    "title": "寶寶早上眼睛被眼屎黏住、打不開，怎麼辦？",
    "questions": [
@@ -15771,7 +15799,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1053",
+   "id": "Q1055",
    "kind": "faq",
    "title": "寶寶眼睛有黃色分泌物，一定是感染嗎？",
    "questions": [
@@ -15785,7 +15813,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1054",
+   "id": "Q1056",
    "kind": "faq",
    "title": "立欣診所可以看寶寶流眼淚嗎？",
    "questions": [
@@ -15799,7 +15827,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1055",
+   "id": "Q1057",
    "kind": "faq",
    "title": "新生兒多久要餵一次奶？一天要餵幾次？",
    "questions": [
@@ -15813,7 +15841,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1056",
+   "id": "Q1058",
    "kind": "faq",
    "title": "怎麼知道寶寶有沒有喝飽？",
    "questions": [
@@ -15827,7 +15855,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1057",
+   "id": "Q1059",
    "kind": "faq",
    "title": "寶寶一天要換幾片尿布、大便長怎樣才正常？",
    "questions": [
@@ -15841,7 +15869,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1058",
+   "id": "Q1060",
    "kind": "faq",
    "title": "新生兒體重下降正常嗎？多久會回到出生體重？",
    "questions": [
@@ -15855,7 +15883,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1059",
+   "id": "Q1061",
    "kind": "faq",
    "title": "寶寶一直哭是不是沒喝飽？",
    "questions": [
@@ -15869,7 +15897,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1060",
+   "id": "Q1062",
    "kind": "faq",
    "title": "台南哪裡可以做新生兒餵食評估與生長追蹤？",
    "questions": [
@@ -15883,7 +15911,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1061",
+   "id": "Q1063",
    "kind": "faq",
    "title": "新生兒需要額外餵開水或葡萄糖水嗎？",
    "questions": [
@@ -15897,7 +15925,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1062",
+   "id": "Q1064",
    "kind": "faq",
    "title": "寶寶的大便變成灰白色要緊嗎？",
    "questions": [
@@ -15911,7 +15939,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1063",
+   "id": "Q1065",
    "kind": "faq",
    "title": "立欣診所可以索取嬰兒配方奶試用罐嗎？",
    "questions": [
@@ -15925,7 +15953,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1064",
+   "id": "Q1066",
    "kind": "faq",
    "title": "寶寶幾度算發燒？",
    "questions": [
@@ -15939,7 +15967,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1065",
+   "id": "Q1067",
    "kind": "faq",
    "title": "三個月以下的新生兒發燒一定要看醫生嗎？",
    "questions": [
@@ -15953,7 +15981,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1066",
+   "id": "Q1068",
    "kind": "faq",
    "title": "新生兒發燒可以先自己吃退燒藥嗎？",
    "questions": [
@@ -15967,7 +15995,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1067",
+   "id": "Q1069",
    "kind": "faq",
    "title": "量新生兒體溫用耳溫槍可以嗎？",
    "questions": [
@@ -15981,7 +16009,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1068",
+   "id": "Q1070",
    "kind": "faq",
    "title": "寶寶發燒出現哪些情況要立刻就醫？",
    "questions": [
@@ -15995,7 +16023,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1069",
+   "id": "Q1071",
    "kind": "faq",
    "title": "台南哪裡可以看新生兒、嬰兒發燒？",
    "questions": [
@@ -16009,7 +16037,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1070",
+   "id": "Q1072",
    "kind": "faq",
    "title": "寶寶發燒可以用溫水擦澡嗎？可以用酒精或冰水嗎？",
    "questions": [
@@ -16023,7 +16051,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1071",
+   "id": "Q1073",
    "kind": "faq",
    "title": "退燒藥一定要把體溫降到正常才行嗎？",
    "questions": [
@@ -16037,7 +16065,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1072",
+   "id": "Q1074",
    "kind": "faq",
    "title": "新生兒黃疸什麼時候出現？什麼時候會退？",
    "questions": [
@@ -16051,7 +16079,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1073",
+   "id": "Q1075",
    "kind": "faq",
    "title": "母乳寶寶比較容易黃疸嗎？需要因此停餵母乳嗎？",
    "questions": [
@@ -16065,7 +16093,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1074",
+   "id": "Q1076",
    "kind": "faq",
    "title": "寶寶黃疸出現哪些情況要立即就醫？",
    "questions": [
@@ -16079,7 +16107,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1075",
+   "id": "Q1077",
    "kind": "faq",
    "title": "聽說照太陽、喝葡萄糖水可以退黃疸，是真的嗎？",
    "questions": [
@@ -16093,7 +16121,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1076",
+   "id": "Q1078",
    "kind": "faq",
    "title": "黃疸照光治療是什麼？膽紅素多高需要照光？",
    "questions": [
@@ -16107,7 +16135,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1077",
+   "id": "Q1079",
    "kind": "faq",
    "title": "台南哪裡可以做新生兒黃疸追蹤？",
    "questions": [
@@ -16121,7 +16149,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1078",
+   "id": "Q1080",
    "kind": "faq",
    "title": "新生兒黃疸需要追蹤多久？要回診幾次？",
    "questions": [
@@ -16135,7 +16163,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1079",
+   "id": "Q1081",
    "kind": "faq",
    "title": "寶寶的黃疸指數要怎麼測量？經皮測量和抽血差在哪？",
    "questions": [
@@ -16149,7 +16177,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1080",
+   "id": "Q1082",
    "kind": "faq",
    "title": "寶寶一定要仰睡嗎？側睡可以嗎？",
    "questions": [
@@ -16163,7 +16191,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1081",
+   "id": "Q1083",
    "kind": "faq",
    "title": "嬰兒可以使用枕頭嗎？",
    "questions": [
@@ -16177,7 +16205,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1082",
+   "id": "Q1084",
    "kind": "faq",
    "title": "可以和寶寶同床睡嗎？",
    "questions": [
@@ -16191,7 +16219,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1083",
+   "id": "Q1085",
    "kind": "faq",
    "title": "仰睡會不會比較容易嗆奶？",
    "questions": [
@@ -16205,7 +16233,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1084",
+   "id": "Q1086",
    "kind": "faq",
    "title": "寶寶喜歡趴睡、趴睡頭型比較漂亮怎麼辦？",
    "questions": [
@@ -16219,7 +16247,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1085",
+   "id": "Q1087",
    "kind": "faq",
    "title": "台南哪裡可以諮詢新生兒照護？",
    "questions": [
@@ -16233,7 +16261,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1086",
+   "id": "Q1088",
    "kind": "faq",
    "title": "嬰兒床可以放棉被、防撞護墊或填充玩偶嗎？",
    "questions": [
@@ -16247,7 +16275,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1087",
+   "id": "Q1089",
    "kind": "faq",
    "title": "除了仰睡，還有哪些做法能降低嬰兒猝死風險？",
    "questions": [
@@ -16261,7 +16289,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1088",
+   "id": "Q1090",
    "kind": "faq",
    "title": "寒流來時，寶寶睡覺要穿幾件？",
    "questions": [
@@ -16275,7 +16303,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1089",
+   "id": "Q1091",
    "kind": "faq",
    "title": "在診所看病，健保部分負擔要付哪些？",
    "questions": [
@@ -16289,7 +16317,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1090",
+   "id": "Q1092",
    "kind": "faq",
    "title": "藥費多少才要付藥品部分負擔？",
    "questions": [
@@ -16303,7 +16331,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1091",
+   "id": "Q1093",
    "kind": "faq",
    "title": "同樣看感冒，為什麼這次付的錢比上次多？",
    "questions": [
@@ -16317,7 +16345,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1092",
+   "id": "Q1094",
    "kind": "faq",
    "title": "小孩看病要付部分負擔嗎？",
    "questions": [
@@ -16331,7 +16359,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1093",
+   "id": "Q1095",
    "kind": "faq",
    "title": "拿慢性病連續處方箋領藥，要付藥品部分負擔嗎？",
    "questions": [
@@ -16345,7 +16373,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1094",
+   "id": "Q1096",
    "kind": "faq",
    "title": "掛號費是部分負擔嗎？",
    "questions": [
@@ -16359,7 +16387,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1095",
+   "id": "Q1097",
    "kind": "faq",
    "title": "去大醫院拿藥，藥品部分負擔會不一樣嗎？",
    "questions": [
@@ -16373,7 +16401,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1096",
+   "id": "Q1098",
    "kind": "faq",
    "title": "哪些人看病可以免部分負擔？",
    "questions": [
@@ -16387,7 +16415,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1097",
+   "id": "Q1099",
    "kind": "faq",
    "title": "諾羅病毒有哪些症狀？多久會好？",
    "questions": [
@@ -16401,7 +16429,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1098",
+   "id": "Q1100",
    "kind": "faq",
    "title": "諾羅病毒為什麼一家人接連被傳染？",
    "questions": [
@@ -16415,7 +16443,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1099",
+   "id": "Q1101",
    "kind": "faq",
    "title": "酒精對諾羅病毒有效嗎？漂白水要怎麼泡？",
    "questions": [
@@ -16429,7 +16457,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1100",
+   "id": "Q1102",
    "kind": "faq",
    "title": "孩子吐在地上，嘔吐物怎麼清理才不會傳染？",
    "questions": [
@@ -16443,7 +16471,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1101",
+   "id": "Q1103",
    "kind": "faq",
    "title": "得了諾羅病毒要吃什麼？怎麼補水？",
    "questions": [
@@ -16457,7 +16485,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1102",
+   "id": "Q1104",
    "kind": "faq",
    "title": "諾羅病毒多久可以上學、上班？",
    "questions": [
@@ -16471,7 +16499,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1103",
+   "id": "Q1105",
    "kind": "faq",
    "title": "諾羅病毒出現哪些情況要立刻就醫？",
    "questions": [
@@ -16485,7 +16513,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1104",
+   "id": "Q1106",
    "kind": "faq",
    "title": "諾羅病毒和輪狀病毒、食物中毒怎麼分？",
    "questions": [
@@ -16499,7 +16527,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1105",
+   "id": "Q1107",
    "kind": "faq",
    "title": "諾羅病毒怎麼檢驗？快篩陰性就代表沒感染嗎？",
    "questions": [
@@ -16513,7 +16541,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1106",
+   "id": "Q1108",
    "kind": "faq",
    "title": "台南哪裡可以看小孩諾羅病毒、腸胃炎？",
    "questions": [
@@ -16527,7 +16555,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1107",
+   "id": "Q1109",
    "kind": "faq",
    "title": "台南諾羅病毒診所推薦怎麼選？全家上吐下瀉，看診可以參考哪些條件？",
    "questions": [
@@ -16541,7 +16569,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1108",
+   "id": "Q1110",
    "kind": "faq",
    "title": "口服食物激發試驗是什麼？",
    "questions": [
@@ -16555,7 +16583,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1109",
+   "id": "Q1111",
    "kind": "faq",
    "title": "過敏原報告是陽性，一定要先做 OFC 才能吃嗎？",
    "questions": [
@@ -16569,7 +16597,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1110",
+   "id": "Q1112",
    "kind": "faq",
    "title": "做口服食物激發試驗危險嗎？",
    "questions": [
@@ -16583,7 +16611,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1111",
+   "id": "Q1113",
    "kind": "faq",
    "title": "做 OFC 之前要停藥嗎？",
    "questions": [
@@ -16597,7 +16625,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1112",
+   "id": "Q1114",
    "kind": "faq",
    "title": "OFC 有出現過敏反應，是不是白做了？",
    "questions": [
@@ -16611,7 +16639,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1113",
+   "id": "Q1115",
    "kind": "faq",
    "title": "口服食物激發試驗和食物減敏是同一件事嗎？",
    "questions": [
@@ -16625,7 +16653,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1114",
+   "id": "Q1116",
    "kind": "faq",
    "title": "立欣診所可以做口服食物激發試驗嗎？",
    "questions": [
@@ -16639,7 +16667,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1115",
+   "id": "Q1117",
    "kind": "faq",
    "title": "寶寶舌頭白白的是鵝口瘡還是奶垢？",
    "questions": [
@@ -16653,7 +16681,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1116",
+   "id": "Q1118",
    "kind": "faq",
    "title": "寶寶為什麼會得鵝口瘡？",
    "questions": [
@@ -16667,7 +16695,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1117",
+   "id": "Q1119",
    "kind": "faq",
    "title": "鵝口瘡會自己好嗎？一定要看醫師嗎？",
    "questions": [
@@ -16681,7 +16709,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1118",
+   "id": "Q1120",
    "kind": "faq",
    "title": "鵝口瘡的藥要擦多久？白斑消失就可以停藥嗎？",
    "questions": [
@@ -16695,7 +16723,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1119",
+   "id": "Q1121",
    "kind": "faq",
    "title": "寶寶得鵝口瘡，哺乳媽媽需要一起治療嗎？",
    "questions": [
@@ -16709,7 +16737,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1120",
+   "id": "Q1122",
    "kind": "faq",
    "title": "鵝口瘡期間，奶瓶奶嘴要怎麼清潔消毒？",
    "questions": [
@@ -16723,7 +16751,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1121",
+   "id": "Q1123",
    "kind": "faq",
    "title": "寶寶鵝口瘡出現哪些情況要盡快就醫？",
    "questions": [
@@ -16737,7 +16765,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1122",
+   "id": "Q1124",
    "kind": "faq",
    "title": "台南哪裡可以看寶寶的鵝口瘡？",
    "questions": [
@@ -16751,7 +16779,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1123",
+   "id": "Q1125",
    "kind": "faq",
    "title": "孩子一直揉耳朵、抓耳朵，就是中耳炎嗎？",
    "questions": [
@@ -16765,7 +16793,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1124",
+   "id": "Q1126",
    "kind": "faq",
    "title": "小孩中耳炎一定要吃抗生素嗎？",
    "questions": [
@@ -16779,7 +16807,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1125",
+   "id": "Q1127",
    "kind": "faq",
    "title": "中耳炎需要回診追蹤嗎？多久回診一次？",
    "questions": [
@@ -16793,7 +16821,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1126",
+   "id": "Q1128",
    "kind": "faq",
    "title": "急性期好了，醫師說耳朵裡還有積水，要緊嗎？",
    "questions": [
@@ -16807,7 +16835,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1127",
+   "id": "Q1129",
    "kind": "faq",
    "title": "中耳炎會影響孩子的聽力或語言發展嗎？",
    "questions": [
@@ -16821,7 +16849,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1128",
+   "id": "Q1130",
    "kind": "faq",
    "title": "中耳炎會傳染嗎？可以去上學嗎？",
    "questions": [
@@ -16835,7 +16863,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1129",
+   "id": "Q1131",
    "kind": "faq",
    "title": "要怎麼降低中耳炎反覆發作？疫苗有幫助嗎？",
    "questions": [
@@ -16849,7 +16877,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1130",
+   "id": "Q1132",
    "kind": "faq",
    "title": "親子共讀幾個月可以開始？",
    "questions": [
@@ -16863,7 +16891,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1131",
+   "id": "Q1133",
    "kind": "faq",
    "title": "寶寶一直咬書、拍書，還要繼續唸嗎？",
    "questions": [
@@ -16877,7 +16905,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1132",
+   "id": "Q1134",
    "kind": "faq",
    "title": "孩子坐不住、聽不完一本書怎麼辦？",
    "questions": [
@@ -16891,7 +16919,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1133",
+   "id": "Q1135",
    "kind": "faq",
    "title": "孩子一直要讀同一本書，要換書嗎？",
    "questions": [
@@ -16905,7 +16933,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1134",
+   "id": "Q1136",
    "kind": "faq",
    "title": "什麼是對話式共讀？",
    "questions": [
@@ -16919,7 +16947,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1135",
+   "id": "Q1137",
    "kind": "faq",
    "title": "用平板看繪本、聽故事影片，可以代替共讀嗎？",
    "questions": [
@@ -16933,7 +16961,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1136",
+   "id": "Q1138",
    "kind": "faq",
    "title": "台南哪裡可以諮詢孩子的語言與發展？",
    "questions": [
@@ -16947,7 +16975,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1137",
+   "id": "Q1139",
    "kind": "faq",
    "title": "百日咳三合一疫苗是什麼？",
    "questions": [
@@ -16961,7 +16989,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1138",
+   "id": "Q1140",
    "kind": "faq",
    "title": "爸爸也要打百日咳疫苗嗎？",
    "questions": [
@@ -16975,7 +17003,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1139",
+   "id": "Q1141",
    "kind": "faq",
    "title": "上一胎懷孕時打過百日咳疫苗，這一胎還要打嗎？",
    "questions": [
@@ -16989,7 +17017,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1140",
+   "id": "Q1142",
    "kind": "faq",
    "title": "我小時候打過百日咳疫苗，現在還有保護嗎？",
    "questions": [
@@ -17003,7 +17031,7 @@
    "seasonal": true
   },
   {
-   "id": "Q1141",
+   "id": "Q1143",
    "kind": "faq",
    "title": "寶寶已經出生了，家人現在打百日咳疫苗還來得及嗎？",
    "questions": [
@@ -17017,7 +17045,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1142",
+   "id": "Q1144",
    "kind": "faq",
    "title": "哺乳中可以打百日咳疫苗嗎？",
    "questions": [
@@ -17031,7 +17059,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1143",
+   "id": "Q1145",
    "kind": "faq",
    "title": "打完百日咳疫苗會有什麼反應？",
    "questions": [
@@ -17045,7 +17073,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1144",
+   "id": "Q1146",
    "kind": "faq",
    "title": "台南百日咳疫苗怎麼選？",
    "questions": [
@@ -17059,7 +17087,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1145",
+   "id": "Q1147",
    "kind": "faq",
    "title": "台南北區哪裡可以打成人百日咳疫苗（Tdap）？",
    "questions": [
@@ -17073,7 +17101,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1146",
+   "id": "Q1148",
    "kind": "faq",
    "title": "小男生包皮推不開，是正常的嗎？",
    "questions": [
@@ -17087,7 +17115,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1147",
+   "id": "Q1149",
    "kind": "faq",
    "title": "孩子的包皮要每天往後推開來洗嗎？",
    "questions": [
@@ -17101,7 +17129,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1148",
+   "id": "Q1150",
    "kind": "faq",
    "title": "硬把包皮推開會怎樣？",
    "questions": [
@@ -17115,7 +17143,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1149",
+   "id": "Q1151",
    "kind": "faq",
    "title": "尿尿時包皮會鼓起來，正常嗎？",
    "questions": [
@@ -17129,7 +17157,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1150",
+   "id": "Q1152",
    "kind": "faq",
    "title": "包皮底下有白白的顆粒，是什麼？",
    "questions": [
@@ -17143,7 +17171,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1151",
+   "id": "Q1153",
    "kind": "faq",
    "title": "包莖要不要趁小時候割包皮？",
    "questions": [
@@ -17157,7 +17185,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1152",
+   "id": "Q1154",
    "kind": "faq",
    "title": "包皮被推下去卡住、推不回來怎麼辦？",
    "questions": [
@@ -17171,7 +17199,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1153",
+   "id": "Q1155",
    "kind": "faq",
    "title": "台南哪裡可以看小男生的包皮問題？",
    "questions": [
@@ -17185,7 +17213,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1154",
+   "id": "Q1156",
    "kind": "faq",
    "title": "孩子只吃白飯，營養會不夠嗎？",
    "questions": [
@@ -17199,7 +17227,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1155",
+   "id": "Q1157",
    "kind": "faq",
    "title": "新的食物要讓孩子試幾次？",
    "questions": [
@@ -17213,7 +17241,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1156",
+   "id": "Q1158",
    "kind": "faq",
    "title": "可以用甜點當吃完飯的獎勵嗎？",
    "questions": [
@@ -17227,7 +17255,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1157",
+   "id": "Q1159",
    "kind": "faq",
    "title": "孩子要看影片才肯吃飯，怎麼辦？",
    "questions": [
@@ -17241,7 +17269,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1158",
+   "id": "Q1160",
    "kind": "faq",
    "title": "挑食的孩子需要吃營養品嗎？",
    "questions": [
@@ -17255,7 +17283,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1159",
+   "id": "Q1161",
    "kind": "faq",
    "title": "什麼情況要帶孩子來看？",
    "questions": [
@@ -17269,7 +17297,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1160",
+   "id": "Q1162",
    "kind": "faq",
    "title": "孩子可以找營養師嗎？",
    "questions": [
@@ -17283,7 +17311,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1161",
+   "id": "Q1163",
    "kind": "faq",
    "title": "孩子 1 歲以後突然變挑食、吃得變少，正常嗎？",
    "questions": [
@@ -17297,7 +17325,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1162",
+   "id": "Q1164",
    "kind": "faq",
    "title": "肺炎鏈球菌是什麼？會引起哪些疾病？",
    "questions": [
@@ -17311,7 +17339,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1163",
+   "id": "Q1165",
    "kind": "faq",
    "title": "「肺炎疫苗」就是肺炎鏈球菌疫苗嗎？打了就不會得肺炎嗎？",
    "questions": [
@@ -17325,7 +17353,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1164",
+   "id": "Q1166",
    "kind": "faq",
    "title": "肺炎鏈球菌疫苗有哪幾種？結合型和多醣體差在哪？",
    "questions": [
@@ -17339,7 +17367,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1165",
+   "id": "Q1167",
    "kind": "faq",
    "title": "幼兒肺炎鏈球菌疫苗公費幾劑？時程怎麼安排？",
    "questions": [
@@ -17353,7 +17381,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1166",
+   "id": "Q1168",
    "kind": "faq",
    "title": "6 個月加打一劑可以嗎？",
    "questions": [
@@ -17367,7 +17395,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1167",
+   "id": "Q1169",
    "kind": "faq",
    "title": "成人與 65 歲以上長者要打肺炎鏈球菌疫苗嗎？",
    "questions": [
@@ -17381,7 +17409,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1168",
+   "id": "Q1170",
    "kind": "faq",
    "title": "115 年 8 月 10 日起公費肺炎鏈球菌疫苗有什麼改變？",
    "questions": [
@@ -17395,7 +17423,7 @@
    "seasonal": true
   },
   {
-   "id": "Q1169",
+   "id": "Q1171",
    "kind": "faq",
    "title": "哪些人可以公費接種 20 價或 21 價肺炎鏈球菌疫苗？",
    "questions": [
@@ -17409,7 +17437,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1170",
+   "id": "Q1172",
    "kind": "faq",
    "title": "以前打過 23 價或 13 價，還可以公費打新的肺炎鏈球菌疫苗嗎？",
    "questions": [
@@ -17423,7 +17451,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1171",
+   "id": "Q1173",
    "kind": "faq",
    "title": "肺炎鏈球菌疫苗和流感疫苗可以一起打嗎？",
    "questions": [
@@ -17437,7 +17465,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1172",
+   "id": "Q1174",
    "kind": "faq",
    "title": "肺炎鏈球菌疫苗有什麼副作用？哪些人要注意？",
    "questions": [
@@ -17451,7 +17479,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1173",
+   "id": "Q1175",
    "kind": "faq",
    "title": "台南北區哪裡可以接種肺炎鏈球菌疫苗？",
    "questions": [
@@ -17465,7 +17493,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1174",
+   "id": "Q1176",
    "kind": "faq",
    "title": "台南肺炎鏈球菌疫苗推薦怎麼選？立欣診所的 15 價、20 價、21 價哪些有現貨、哪些要預約？",
    "questions": [
@@ -17479,7 +17507,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1175",
+   "id": "Q1177",
    "kind": "faq",
    "title": "孩子一直清喉嚨、鼻涕倒流，是過敏還是感冒？",
    "questions": [
@@ -17493,7 +17521,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1176",
+   "id": "Q1178",
    "kind": "faq",
    "title": "為什麼過敏性鼻炎會讓孩子一直咳嗽？",
    "questions": [
@@ -17507,7 +17535,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1177",
+   "id": "Q1179",
    "kind": "faq",
    "title": "孩子睡覺張口呼吸、打鼾，跟過敏有關嗎？",
    "questions": [
@@ -17521,7 +17549,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1178",
+   "id": "Q1180",
    "kind": "faq",
    "title": "家長在家可以先觀察什麼？",
    "questions": [
@@ -17535,7 +17563,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1179",
+   "id": "Q1181",
    "kind": "faq",
    "title": "這種情況什麼時候要看醫生？",
    "questions": [
@@ -17549,7 +17577,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1180",
+   "id": "Q1182",
    "kind": "faq",
    "title": "台南哪裡可以評估孩子的過敏與久咳？",
    "questions": [
@@ -17563,7 +17591,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1181",
+   "id": "Q1183",
    "kind": "faq",
    "title": "孩子晚上一躺下就咳、清晨起床咳不停，和鼻涕倒流有關嗎？",
    "questions": [
@@ -17577,7 +17605,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1182",
+   "id": "Q1184",
    "kind": "faq",
    "title": "過敏性鼻炎控制不好，會影響氣喘或讓久咳更難好嗎？",
    "questions": [
@@ -17591,7 +17619,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1183",
+   "id": "Q1185",
    "kind": "faq",
    "title": "孩子早上一起床就一直打噴嚏、流鼻水，是感冒還是鼻過敏？",
    "questions": [
@@ -17605,7 +17633,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1184",
+   "id": "Q1186",
    "kind": "faq",
    "title": "兒童預防保健和兒童發展篩檢有什麼不同？",
    "questions": [
@@ -17619,7 +17647,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1185",
+   "id": "Q1187",
    "kind": "faq",
    "title": "兒童健檢已經有發展評估，還需要做發展篩檢嗎？",
    "questions": [
@@ -17633,7 +17661,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1186",
+   "id": "Q1188",
    "kind": "faq",
    "title": "兒童預防保健和發展篩檢可以同一天做嗎？",
    "questions": [
@@ -17647,7 +17675,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1187",
+   "id": "Q1189",
    "kind": "faq",
    "title": "兒童預防保健有幾次？兒童發展篩檢有幾次？",
    "questions": [
@@ -17661,7 +17689,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1188",
+   "id": "Q1190",
    "kind": "faq",
    "title": "舊版兒童健康手冊的黃卡只印7次，新制多的兩次怎麼辦？要用加值手冊嗎？",
    "questions": [
@@ -17675,7 +17703,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1189",
+   "id": "Q1191",
    "kind": "faq",
    "title": "忘了帶兒童健康手冊，可以做兒童健檢或發展篩檢嗎？",
    "questions": [
@@ -17689,7 +17717,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1190",
+   "id": "Q1192",
    "kind": "faq",
    "title": "錯過兒童預防保健或發展篩檢的時程，可以補做嗎？",
    "questions": [
@@ -17703,7 +17731,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1191",
+   "id": "Q1193",
    "kind": "faq",
    "title": "健兒門診是什麼？要做哪些檢查？",
    "questions": [
@@ -17717,7 +17745,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1192",
+   "id": "Q1194",
    "kind": "faq",
    "title": "健兒門診要預約嗎？什麼時候帶孩子去比較好？",
    "questions": [
@@ -17731,7 +17759,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1193",
+   "id": "Q1195",
    "kind": "faq",
    "title": "立欣診所有哪些快篩項目？",
    "questions": [
@@ -17745,7 +17773,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1194",
+   "id": "Q1196",
    "kind": "faq",
    "title": "公費快篩和自費快篩差在哪裡？我符合公費資格嗎？",
    "questions": [
@@ -17759,7 +17787,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1195",
+   "id": "Q1197",
    "kind": "faq",
    "title": "孩子發燒就要快篩嗎？醫師怎麼決定要不要驗、驗哪一項？",
    "questions": [
@@ -17773,7 +17801,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1196",
+   "id": "Q1198",
    "kind": "faq",
    "title": "什麼時候採檢，快篩結果比較可靠？",
    "questions": [
@@ -17787,7 +17815,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1197",
+   "id": "Q1199",
    "kind": "faq",
    "title": "快篩要從鼻子採檢嗎？小孩會不會很不舒服？",
    "questions": [
@@ -17801,7 +17829,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1198",
+   "id": "Q1200",
    "kind": "faq",
    "title": "快篩和 PCR、抽血檢查差在哪裡？",
    "questions": [
@@ -17815,7 +17843,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1199",
+   "id": "Q1201",
    "kind": "faq",
    "title": "家用快篩和到診所做的快篩一樣嗎？",
    "questions": [
@@ -17829,7 +17857,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1200",
+   "id": "Q1202",
    "kind": "faq",
    "title": "發燒一次要把流感、RSV、腺病毒全部驗過嗎？",
    "questions": [
@@ -17843,7 +17871,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1201",
+   "id": "Q1203",
    "kind": "faq",
    "title": "台南北區哪裡可以做兒童快篩？要看哪一科、需要預約嗎？",
    "questions": [
@@ -17857,7 +17885,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1202",
+   "id": "Q1204",
    "kind": "faq",
    "title": "流感快篩驗得出是 A 流還是 B 流嗎？",
    "questions": [
@@ -17871,7 +17899,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1203",
+   "id": "Q1205",
    "kind": "faq",
    "title": "知道是 A 流還是 B 流，會影響治療方式嗎？",
    "questions": [
@@ -17885,7 +17913,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1204",
+   "id": "Q1206",
    "kind": "faq",
    "title": "本院的快篩試劑是哪裡來的？",
    "questions": [
@@ -17899,7 +17927,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1205",
+   "id": "Q1207",
    "kind": "faq",
    "title": "可以驗 RSV 快篩或 A 群鏈球菌快篩嗎？",
    "questions": [
@@ -17913,7 +17941,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1206",
+   "id": "Q1208",
    "kind": "faq",
    "title": "玫瑰疹有哪些症狀？病程怎麼走？",
    "questions": [
@@ -17927,7 +17955,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1207",
+   "id": "Q1209",
    "kind": "faq",
    "title": "寶寶高燒三天，什麼時候該擔心不是玫瑰疹？",
    "questions": [
@@ -17941,7 +17969,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1208",
+   "id": "Q1210",
    "kind": "faq",
    "title": "玫瑰疹會不會引起熱痙攣？發生了該怎麼辦？",
    "questions": [
@@ -17955,7 +17983,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1209",
+   "id": "Q1211",
    "kind": "faq",
    "title": "玫瑰疹要吃抗生素嗎？要擦藥嗎？",
    "questions": [
@@ -17969,7 +17997,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1210",
+   "id": "Q1212",
    "kind": "faq",
    "title": "玫瑰疹會傳染嗎？可以去幼兒園嗎？",
    "questions": [
@@ -17983,7 +18011,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1211",
+   "id": "Q1213",
    "kind": "faq",
    "title": "玫瑰疹得過一次還會再得嗎？",
    "questions": [
@@ -17997,7 +18025,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1212",
+   "id": "Q1214",
    "kind": "faq",
    "title": "玫瑰疹和麻疹、德國麻疹、腸病毒、藥物疹怎麼分？",
    "questions": [
@@ -18011,7 +18039,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1213",
+   "id": "Q1215",
    "kind": "faq",
    "title": "台南哪裡可以評估寶寶的高燒與出疹？",
    "questions": [
@@ -18025,7 +18053,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1214",
+   "id": "Q1216",
    "kind": "faq",
    "title": "輪狀病毒疫苗要打嗎？預防什麼？",
    "questions": [
@@ -18039,7 +18067,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1215",
+   "id": "Q1217",
    "kind": "faq",
    "title": "輪狀病毒疫苗有幾種？2 劑型和 3 劑型差在哪？",
    "questions": [
@@ -18053,7 +18081,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1216",
+   "id": "Q1218",
    "kind": "faq",
    "title": "輪狀病毒疫苗幾個月打？有月齡上限嗎？",
    "questions": [
@@ -18067,7 +18095,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1217",
+   "id": "Q1219",
    "kind": "faq",
    "title": "輪狀病毒疫苗是公費還是自費？",
    "questions": [
@@ -18081,7 +18109,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1218",
+   "id": "Q1220",
    "kind": "faq",
    "title": "哪些寶寶不適合打輪狀病毒疫苗？有什麼要注意？",
    "questions": [
@@ -18095,7 +18123,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1219",
+   "id": "Q1221",
    "kind": "faq",
    "title": "口服輪狀病毒疫苗有副作用嗎？吐出來要補吃嗎？",
    "questions": [
@@ -18109,7 +18137,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1220",
+   "id": "Q1222",
    "kind": "faq",
    "title": "輪狀病毒疫苗還有嗎？是不是缺貨？立欣診所現在可以自費接種嗎？",
    "questions": [
@@ -18123,7 +18151,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1221",
+   "id": "Q1223",
    "kind": "faq",
    "title": "已經自費打過輪狀病毒疫苗，可以退費或改打公費嗎？",
    "questions": [
@@ -18137,7 +18165,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1222",
+   "id": "Q1224",
    "kind": "faq",
    "title": "自費輪狀病毒疫苗打到一半缺貨，下一劑怎麼辦？",
    "questions": [
@@ -18151,7 +18179,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1223",
+   "id": "Q1225",
    "kind": "faq",
    "title": "台南北區哪裡可以接種輪狀病毒疫苗？",
    "questions": [
@@ -18165,7 +18193,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1224",
+   "id": "Q1226",
    "kind": "faq",
    "title": "RSV 單株抗體（樂唯初）是疫苗嗎？和疫苗有什麼不同？",
    "questions": [
@@ -18179,7 +18207,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1225",
+   "id": "Q1227",
    "kind": "faq",
    "title": "RSV 單株抗體的保護力有多久？",
    "questions": [
@@ -18193,7 +18221,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1226",
+   "id": "Q1228",
    "kind": "faq",
    "title": "哪些寶寶適合施打 RSV 單株抗體？",
    "questions": [
@@ -18207,7 +18235,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1227",
+   "id": "Q1229",
    "kind": "faq",
    "title": "RSV 單株抗體安全嗎？有哪些副作用？",
    "questions": [
@@ -18221,7 +18249,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1228",
+   "id": "Q1230",
    "kind": "faq",
    "title": "打過 RSV 單株抗體，寶寶還會得 RSV 或感冒嗎？",
    "questions": [
@@ -18235,7 +18263,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1229",
+   "id": "Q1231",
    "kind": "faq",
    "title": "寶寶呼吸道感染出現哪些情形要立刻就醫？",
    "questions": [
@@ -18249,7 +18277,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1230",
+   "id": "Q1232",
    "kind": "faq",
    "title": "樂唯初和西那吉斯（Synagis）有什麼不同？",
    "questions": [
@@ -18263,7 +18291,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1231",
+   "id": "Q1233",
    "kind": "faq",
    "title": "樂唯初可以和常規疫苗（如五合一、肺炎鏈球菌）一起打嗎？",
    "questions": [
@@ -18277,7 +18305,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1232",
+   "id": "Q1234",
    "kind": "faq",
    "title": "RSV 單株抗體（樂唯初）有公費或健保給付嗎？",
    "questions": [
@@ -18291,7 +18319,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1233",
+   "id": "Q1235",
    "kind": "faq",
    "title": "媽媽孕期打過 RSV 疫苗，寶寶還需要打單株抗體嗎？",
    "questions": [
@@ -18305,7 +18333,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1234",
+   "id": "Q1236",
    "kind": "faq",
    "title": "台南北區哪裡可以施打 RSV 單株抗體（樂唯初）？",
    "questions": [
@@ -18319,7 +18347,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1235",
+   "id": "Q1237",
    "kind": "faq",
    "title": "寶寶的 RSV 疫苗在台南哪裡打？寶寶打的是疫苗還是單株抗體？",
    "questions": [
@@ -18333,7 +18361,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1236",
+   "id": "Q1238",
    "kind": "faq",
    "title": "RSV 是什麼？和一般感冒有什麼不同？",
    "questions": [
@@ -18347,7 +18375,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1237",
+   "id": "Q1239",
    "kind": "faq",
    "title": "寶寶感染 RSV 會有哪些症狀？哪幾天最嚴重？",
    "questions": [
@@ -18361,7 +18389,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1238",
+   "id": "Q1240",
    "kind": "faq",
    "title": "細支氣管炎是什麼？和氣喘一樣嗎？",
    "questions": [
@@ -18375,7 +18403,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1239",
+   "id": "Q1241",
    "kind": "faq",
    "title": "寶寶感染 RSV 在家怎麼照顧？",
    "questions": [
@@ -18389,7 +18417,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1240",
+   "id": "Q1242",
    "kind": "faq",
    "title": "RSV 要吃抗生素嗎？有特效藥嗎？",
    "questions": [
@@ -18403,7 +18431,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1241",
+   "id": "Q1243",
    "kind": "faq",
    "title": "寶寶感染 RSV 出現哪些情況要立即就醫？",
    "questions": [
@@ -18417,7 +18445,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1242",
+   "id": "Q1244",
    "kind": "faq",
    "title": "RSV 會傳染多久？什麼時候可以回托嬰中心或幼兒園？",
    "questions": [
@@ -18431,7 +18459,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1243",
+   "id": "Q1245",
    "kind": "faq",
    "title": "酒精對 RSV 有效嗎？",
    "questions": [
@@ -18445,7 +18473,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1244",
+   "id": "Q1246",
    "kind": "faq",
    "title": "RSV 可以預防嗎？打過單株抗體還會感染嗎？",
    "questions": [
@@ -18459,7 +18487,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1245",
+   "id": "Q1247",
    "kind": "faq",
    "title": "流鼻水咳嗽一定是感冒嗎？",
    "questions": [
@@ -18473,7 +18501,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1246",
+   "id": "Q1248",
    "kind": "faq",
    "title": "怎麼分辨感冒和過敏性鼻炎？",
    "questions": [
@@ -18487,7 +18515,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1247",
+   "id": "Q1249",
    "kind": "faq",
    "title": "咳嗽多久沒好要看醫生？",
    "questions": [
@@ -18501,7 +18529,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1248",
+   "id": "Q1250",
    "kind": "faq",
    "title": "流感和感冒怎麼分？",
    "questions": [
@@ -18515,7 +18543,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1249",
+   "id": "Q1251",
    "kind": "faq",
    "title": "孩子半夜一直咳，是氣喘嗎？",
    "questions": [
@@ -18529,7 +18557,21 @@
    "seasonal": false
   },
   {
-   "id": "Q1250",
+   "id": "Q1252",
+   "kind": "faq",
+   "title": "孩子咳嗽有痰、乾咳，各要注意什麼？",
+   "questions": [
+    "孩子咳嗽有痰、乾咳，各要注意什麼？"
+   ],
+   "answer": "白天晚上都咳、有點痰，是感冒常見的樣子。學齡孩子持續乾咳合併發燒、咳嗽拖好幾週，要想到黴漿菌；一般常用的青黴素類抗生素對黴漿菌無效，需要由醫師評估用藥。半夜、清晨或運動後特別咳，或咳超過 2 到 3 週，都跟一般感冒不一樣，建議找醫師評估。",
+   "kb_answer": "白天晚上都咳、有點痰，是感冒常見的樣子。學齡孩子持續乾咳合併發燒、咳嗽拖好幾週，要想到黴漿菌；一般常用的青黴素類抗生素對黴漿菌無效，需要由醫師評估用藥。半夜、清晨或運動後特別咳，或咳超過 2 到 3 週，都跟一般感冒不一樣，建議找醫師評估。",
+   "page": "流鼻水咳嗽一定是感冒嗎？9 種常見原因怎麼分",
+   "source_url": "https://lhpedclinic.com.tw/health/runny-nose-cough.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q1253",
    "kind": "faq",
    "title": "寶寶流鼻水咳嗽，什麼時候要特別注意？",
    "questions": [
@@ -18543,7 +18585,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1251",
+   "id": "Q1254",
    "kind": "faq",
    "title": "咳到吐是百日咳嗎？",
    "questions": [
@@ -18557,7 +18599,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1252",
+   "id": "Q1255",
    "kind": "faq",
    "title": "猩紅熱有哪些症狀？",
    "questions": [
@@ -18571,7 +18613,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1253",
+   "id": "Q1256",
    "kind": "faq",
    "title": "猩紅熱會傳染嗎？潛伏期多久？",
    "questions": [
@@ -18585,7 +18627,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1254",
+   "id": "Q1257",
    "kind": "faq",
    "title": "猩紅熱要吃多久抗生素？症狀好了可以停藥嗎？",
    "questions": [
@@ -18599,7 +18641,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1255",
+   "id": "Q1258",
    "kind": "faq",
    "title": "得了猩紅熱多久可以回學校？",
    "questions": [
@@ -18613,7 +18655,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1256",
+   "id": "Q1259",
    "kind": "faq",
    "title": "A 型鏈球菌是什麼？和猩紅熱有什麼關係？",
    "questions": [
@@ -18627,7 +18669,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1257",
+   "id": "Q1260",
    "kind": "faq",
    "title": "孩子發燒喉嚨痛但沒有出疹，也可能是 A 型鏈球菌嗎？",
    "questions": [
@@ -18641,7 +18683,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1258",
+   "id": "Q1261",
    "kind": "faq",
    "title": "A 型鏈球菌喉嚨發炎要吃抗生素嗎？多久可以回學校？",
    "questions": [
@@ -18655,7 +18697,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1259",
+   "id": "Q1262",
    "kind": "faq",
    "title": "猩紅熱和鏈球菌咽喉炎有什麼不同？",
    "questions": [
@@ -18669,7 +18711,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1260",
+   "id": "Q1263",
    "kind": "faq",
    "title": "猩紅熱退疹後手指脫皮正常嗎？",
    "questions": [
@@ -18683,7 +18725,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1261",
+   "id": "Q1264",
    "kind": "faq",
    "title": "猩紅熱會有什麼併發症？",
    "questions": [
@@ -18697,7 +18739,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1262",
+   "id": "Q1265",
    "kind": "faq",
    "title": "猩紅熱有疫苗嗎？得過還會再得嗎？",
    "questions": [
@@ -18711,7 +18753,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1263",
+   "id": "Q1266",
    "kind": "faq",
    "title": "台南北區哪裡可以評估孩子的猩紅熱？",
    "questions": [
@@ -18725,7 +18767,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1264",
+   "id": "Q1267",
    "kind": "faq",
    "title": "國中健檢報告有紅字，一定是生病嗎？",
    "questions": [
@@ -18739,7 +18781,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1265",
+   "id": "Q1268",
    "kind": "faq",
    "title": "國中健檢複檢要去哪裡？要帶什麼？",
    "questions": [
@@ -18753,7 +18795,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1266",
+   "id": "Q1269",
    "kind": "faq",
    "title": "國小健檢結果建議複檢，可以來小兒科嗎？",
    "questions": [
@@ -18767,7 +18809,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1267",
+   "id": "Q1270",
    "kind": "faq",
    "title": "高中新生健檢報告有紅字，也可以來複檢嗎？",
    "questions": [
@@ -18781,7 +18823,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1268",
+   "id": "Q1271",
    "kind": "faq",
    "title": "國中健檢複檢要自費嗎？",
    "questions": [
@@ -18795,7 +18837,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1269",
+   "id": "Q1272",
    "kind": "faq",
    "title": "尿液有潛血，女生要等月經結束再驗嗎？",
    "questions": [
@@ -18809,7 +18851,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1270",
+   "id": "Q1273",
    "kind": "faq",
    "title": "國中生肝功能 SGPT 偏高是什麼原因？",
    "questions": [
@@ -18823,7 +18865,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1271",
+   "id": "Q1274",
    "kind": "faq",
    "title": "國中健檢膽固醇偏高怎麼辦？",
    "questions": [
@@ -18837,7 +18879,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1272",
+   "id": "Q1275",
    "kind": "faq",
    "title": "脊柱側彎複檢一定要照 X 光嗎？",
    "questions": [
@@ -18851,7 +18893,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1273",
+   "id": "Q1276",
    "kind": "faq",
    "title": "辨色力異常可以治療嗎？",
    "questions": [
@@ -18865,7 +18907,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1274",
+   "id": "Q1277",
    "kind": "faq",
    "title": "健檢報告 B 型肝炎表面抗體陰性，要追加疫苗嗎？",
    "questions": [
@@ -18879,7 +18921,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1275",
+   "id": "Q1278",
    "kind": "faq",
    "title": "戴眼鏡看得很清楚，為什麼健檢還說視力不良要複檢？",
    "questions": [
@@ -18893,7 +18935,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1276",
+   "id": "Q1279",
    "kind": "faq",
    "title": "健檢報告紅血球偏高、MCV 很低，是什麼意思？",
    "questions": [
@@ -18907,7 +18949,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1277",
+   "id": "Q1280",
    "kind": "faq",
    "title": "帶狀皰疹（皮蛇）是怎麼發生的？",
    "questions": [
@@ -18921,7 +18963,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1278",
+   "id": "Q1281",
    "kind": "faq",
    "title": "帶狀皰疹疫苗的保護力如何？",
    "questions": [
@@ -18935,7 +18977,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1279",
+   "id": "Q1282",
    "kind": "faq",
    "title": "哪些人建議接種帶狀皰疹疫苗？",
    "questions": [
@@ -18949,7 +18991,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1280",
+   "id": "Q1283",
    "kind": "faq",
    "title": "接種帶狀皰疹疫苗後會有哪些副作用？",
    "questions": [
@@ -18963,7 +19005,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1281",
+   "id": "Q1284",
    "kind": "faq",
    "title": "曾經得過帶狀皰疹，還需要打疫苗嗎？",
    "questions": [
@@ -18977,7 +19019,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1282",
+   "id": "Q1285",
    "kind": "faq",
    "title": "帶狀皰疹會傳染嗎？有哪些初期症狀？該看哪一科？",
    "questions": [
@@ -18991,7 +19033,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1283",
+   "id": "Q1286",
    "kind": "faq",
    "title": "帶狀皰疹疫苗要打幾劑？保護力可以維持多久？費用大概多少？",
    "questions": [
@@ -19005,7 +19047,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1284",
+   "id": "Q1287",
    "kind": "faq",
    "title": "台南市帶狀皰疹疫苗有公費補助嗎？資格條件是什麼？",
    "questions": [
@@ -19019,7 +19061,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1285",
+   "id": "Q1288",
    "kind": "faq",
    "title": "立欣診所有公費帶狀皰疹疫苗嗎？公費要去哪裡打？",
    "questions": [
@@ -19033,7 +19075,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1286",
+   "id": "Q1289",
    "kind": "faq",
    "title": "台南北區哪裡可以接種帶狀皰疹疫苗？",
    "questions": [
@@ -19047,7 +19089,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1287",
+   "id": "Q1290",
    "kind": "faq",
    "title": "帶狀皰疹疫苗有分哪幾種？活性減毒疫苗與非活性重組疫苗差在哪？",
    "questions": [
@@ -19061,7 +19103,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1288",
+   "id": "Q1291",
    "kind": "faq",
    "title": "帶狀皰疹疫苗可以和流感、肺炎鏈球菌等其他疫苗一起打嗎？兩劑要間隔多久？",
    "questions": [
@@ -19075,7 +19117,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1289",
+   "id": "Q1292",
    "kind": "faq",
    "title": "帶狀疱疹和帶狀皰疹是同一件事嗎？皮蛇、皮蛇疫苗說的是什麼？",
    "questions": [
@@ -19089,7 +19131,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1290",
+   "id": "Q1293",
    "kind": "faq",
    "title": "第二劑帶狀皰疹疫苗超過建議間隔還沒打，要重新從第一劑開始嗎？",
    "questions": [
@@ -19103,7 +19145,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1291",
+   "id": "Q1294",
    "kind": "faq",
    "title": "台南帶狀皰疹疫苗推薦怎麼選？台南打帶狀疱疹疫苗（皮蛇疫苗）可以參考哪些條件？",
    "questions": [
@@ -19117,7 +19159,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1292",
+   "id": "Q1295",
    "kind": "faq",
    "title": "帶狀皰疹疫苗（欣剋疹）值得打嗎？網路上的懶人包、心得與評價可以當作決定的依據嗎？",
    "questions": [
@@ -19131,7 +19173,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1293",
+   "id": "Q1296",
    "kind": "faq",
    "title": "「新型帶狀疱疹疫苗」指的是哪一種？和舊型有什麼不同？",
    "questions": [
@@ -19145,7 +19187,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1294",
+   "id": "Q1297",
    "kind": "faq",
    "title": "地瓜算蔬菜嗎？",
    "questions": [
@@ -19159,7 +19201,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1295",
+   "id": "Q1298",
    "kind": "faq",
    "title": "豆漿可以當牛奶喝嗎？",
    "questions": [
@@ -19173,7 +19215,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1296",
+   "id": "Q1299",
    "kind": "faq",
    "title": "紅豆、綠豆和毛豆有什麼不同？",
    "questions": [
@@ -19187,7 +19229,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1297",
+   "id": "Q1300",
    "kind": "faq",
    "title": "小番茄是水果還是蔬菜？",
    "questions": [
@@ -19201,7 +19243,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1298",
+   "id": "Q1301",
    "kind": "faq",
    "title": "花生是蛋白質還是油脂？",
    "questions": [
@@ -19215,7 +19257,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1299",
+   "id": "Q1302",
    "kind": "faq",
    "title": "六大類每天各要吃幾份？",
    "questions": [
@@ -19229,7 +19271,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1300",
+   "id": "Q1303",
    "kind": "faq",
    "title": "白飯和糙米差在哪？為什麼建議選全穀？",
    "questions": [
@@ -19243,7 +19285,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1301",
+   "id": "Q1304",
    "kind": "faq",
    "title": "戒菸門診要自費嗎？",
    "questions": [
@@ -19257,7 +19299,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1302",
+   "id": "Q1305",
    "kind": "faq",
    "title": "怎樣才符合二代戒菸補助？",
    "questions": [
@@ -19271,7 +19313,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1303",
+   "id": "Q1306",
    "kind": "faq",
    "title": "補助一年可以用幾次？",
    "questions": [
@@ -19285,7 +19327,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1304",
+   "id": "Q1307",
    "kind": "faq",
    "title": "戒菸藥有什麼副作用？",
    "questions": [
@@ -19299,7 +19341,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1305",
+   "id": "Q1308",
    "kind": "faq",
    "title": "可以改抽電子菸或加熱菸來戒菸嗎？",
    "questions": [
@@ -19313,7 +19355,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1306",
+   "id": "Q1309",
    "kind": "faq",
    "title": "以前戒過但失敗了，還可以再來嗎？",
    "questions": [
@@ -19327,7 +19369,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1307",
+   "id": "Q1310",
    "kind": "faq",
    "title": "懷孕或哺乳中可以用戒菸藥嗎？",
    "questions": [
@@ -19341,7 +19383,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1308",
+   "id": "Q1311",
    "kind": "faq",
    "title": "每天抽不到 10 支，也可以來看嗎？",
    "questions": [
@@ -19355,7 +19397,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1309",
+   "id": "Q1312",
    "kind": "faq",
    "title": "第一次看戒菸門診要準備什麼？",
    "questions": [
@@ -19369,7 +19411,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1310",
+   "id": "Q1313",
    "kind": "faq",
    "title": "戒菸貼片要怎麼貼？",
    "questions": [
@@ -19383,7 +19425,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1311",
+   "id": "Q1314",
    "kind": "faq",
    "title": "抗生素吃兩天就退燒了，可以停嗎？",
    "questions": [
@@ -19397,7 +19439,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1312",
+   "id": "Q1315",
    "kind": "faq",
    "title": "克流感一定要吃滿 5 天嗎？",
    "questions": [
@@ -19411,7 +19453,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1313",
+   "id": "Q1316",
    "kind": "faq",
    "title": "退燒藥要固定時間吃嗎？",
    "questions": [
@@ -19425,7 +19467,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1314",
+   "id": "Q1317",
    "kind": "faq",
    "title": "氣喘的控制藥，症狀穩定了可以先停嗎？",
    "questions": [
@@ -19439,7 +19481,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1315",
+   "id": "Q1318",
    "kind": "faq",
    "title": "異膚藥膏擦到紅疹退了，可以直接停嗎？",
    "questions": [
@@ -19453,7 +19495,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1316",
+   "id": "Q1319",
    "kind": "faq",
    "title": "剩下沒吃完的藥，下次生病可以先吃嗎？",
    "questions": [
@@ -19467,7 +19509,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1317",
+   "id": "Q1320",
    "kind": "faq",
    "title": "醫師交代要回診，可以看完診就先預約嗎？",
    "questions": [
@@ -19481,7 +19523,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1318",
+   "id": "Q1321",
    "kind": "faq",
    "title": "回診時，藥要帶來嗎？還要帶哪些東西？",
    "questions": [
@@ -19495,7 +19537,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1319",
+   "id": "Q1322",
    "kind": "faq",
    "title": "吃糖會讓孩子過動嗎？",
    "questions": [
@@ -19509,7 +19551,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1320",
+   "id": "Q1323",
    "kind": "faq",
    "title": "為什麼孩子吃完糖好像特別亢奮？",
    "questions": [
@@ -19523,7 +19565,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1321",
+   "id": "Q1324",
    "kind": "faq",
    "title": "孩子很好動，要先戒糖嗎？",
    "questions": [
@@ -19537,7 +19579,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1322",
+   "id": "Q1325",
    "kind": "faq",
    "title": "糖要怎麼給比較好？",
    "questions": [
@@ -19551,7 +19593,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1323",
+   "id": "Q1326",
    "kind": "faq",
    "title": "孩子一直坐不住，是過動症嗎？",
    "questions": [
@@ -19565,7 +19607,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1324",
+   "id": "Q1327",
    "kind": "faq",
    "title": "哪裡可以評估孩子的注意力和發展？",
    "questions": [
@@ -19579,7 +19621,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1325",
+   "id": "Q1328",
    "kind": "faq",
    "title": "吞膠囊要仰頭還是低頭？",
    "questions": [
@@ -19593,7 +19635,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1326",
+   "id": "Q1329",
    "kind": "faq",
    "title": "藥錠也可以用低頭的方法吞嗎？",
    "questions": [
@@ -19607,7 +19649,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1327",
+   "id": "Q1330",
    "kind": "faq",
    "title": "孩子幾歲可以開始學吞藥？",
    "questions": [
@@ -19621,7 +19663,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1328",
+   "id": "Q1331",
    "kind": "faq",
    "title": "吞不下可以把藥磨成粉，或把膠囊打開嗎？",
    "questions": [
@@ -19635,7 +19677,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1329",
+   "id": "Q1332",
    "kind": "faq",
    "title": "可以把藥混在布丁或果汁裡嗎？",
    "questions": [
@@ -19649,7 +19691,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1330",
+   "id": "Q1333",
    "kind": "faq",
    "title": "孩子吞藥時卡住怎麼辦？",
    "questions": [
@@ -19663,7 +19705,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1331",
+   "id": "Q1334",
    "kind": "faq",
    "title": "小朋友吞藥有什麼技巧？",
    "questions": [
@@ -19677,7 +19719,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1332",
+   "id": "Q1335",
    "kind": "faq",
    "title": "台南的小朋友還不會吞藥，可以找醫師評估嗎？",
    "questions": [
@@ -19691,7 +19733,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1333",
+   "id": "Q1336",
    "kind": "faq",
    "title": "小朋友如何吞膠囊？",
    "questions": [
@@ -19705,7 +19747,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1334",
+   "id": "Q1337",
    "kind": "faq",
    "title": "小朋友如何吞藥錠？",
    "questions": [
@@ -19719,7 +19761,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1335",
+   "id": "Q1338",
    "kind": "faq",
    "title": "長牙會發燒嗎？",
    "questions": [
@@ -19733,7 +19775,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1336",
+   "id": "Q1339",
    "kind": "faq",
    "title": "長牙的症狀有哪些？",
    "questions": [
@@ -19747,7 +19789,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1337",
+   "id": "Q1340",
    "kind": "faq",
    "title": "長牙會拉肚子、流鼻水嗎？",
    "questions": [
@@ -19761,7 +19803,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1338",
+   "id": "Q1341",
    "kind": "faq",
    "title": "寶寶長牙一直揉耳朵，是中耳炎嗎？",
    "questions": [
@@ -19775,7 +19817,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1339",
+   "id": "Q1342",
    "kind": "faq",
    "title": "長牙可以擦止痛凝膠或戴琥珀項鍊嗎？",
    "questions": [
@@ -19789,7 +19831,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1340",
+   "id": "Q1343",
    "kind": "faq",
    "title": "寶寶長牙期間發燒怎麼辦？",
    "questions": [
@@ -19803,7 +19845,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1341",
+   "id": "Q1344",
    "kind": "faq",
    "title": "出國備用藥可以在立欣診所開嗎？",
    "questions": [
@@ -19817,7 +19859,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1342",
+   "id": "Q1345",
    "kind": "faq",
    "title": "慢性病的藥不夠吃到回國怎麼辦？",
    "questions": [
@@ -19831,7 +19873,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1343",
+   "id": "Q1346",
    "kind": "faq",
    "title": "孩子的退燒藥可以把大人的藥切半給他吃嗎？",
    "questions": [
@@ -19845,7 +19887,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1344",
+   "id": "Q1347",
    "kind": "faq",
    "title": "在國外拉肚子，可以馬上吃止瀉藥嗎？",
    "questions": [
@@ -19859,7 +19901,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1345",
+   "id": "Q1348",
    "kind": "faq",
    "title": "止暈藥什麼時候吃？",
    "questions": [
@@ -19873,7 +19915,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1346",
+   "id": "Q1349",
    "kind": "faq",
    "title": "要去高山旅遊，需要先吃高山症預防藥嗎？",
    "questions": [
@@ -19887,7 +19929,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1347",
+   "id": "Q1350",
    "kind": "faq",
    "title": "安眠藥可以帶出國嗎？",
    "questions": [
@@ -19901,7 +19943,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1348",
+   "id": "Q1351",
    "kind": "faq",
    "title": "在國外看病，健保有給付嗎？",
    "questions": [
@@ -19915,7 +19957,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1349",
+   "id": "Q1352",
    "kind": "faq",
    "title": "寶寶肚臍長出一顆紅紅的肉、一直濕濕的，是什麼？",
    "questions": [
@@ -19929,7 +19971,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1350",
+   "id": "Q1353",
    "kind": "faq",
    "title": "臍息肉和臍肉芽腫一樣嗎？",
    "questions": [
@@ -19943,7 +19985,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1351",
+   "id": "Q1354",
    "kind": "faq",
    "title": "臍肉芽腫會自己好嗎？要觀察多久？",
    "questions": [
@@ -19957,7 +19999,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1352",
+   "id": "Q1355",
    "kind": "faq",
    "title": "硝酸銀點肚臍會痛嗎？要點幾次？",
    "questions": [
@@ -19971,7 +20013,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1353",
+   "id": "Q1356",
    "kind": "faq",
    "title": "可以在家用鹽巴、藥膏或綁線處理臍息肉嗎？",
    "questions": [
@@ -19985,7 +20027,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1354",
+   "id": "Q1357",
    "kind": "faq",
    "title": "寶寶肚臍出現哪些情況要盡快就醫？",
    "questions": [
@@ -19999,7 +20041,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1355",
+   "id": "Q1358",
    "kind": "faq",
    "title": "台南哪裡可以看寶寶的臍息肉？",
    "questions": [
@@ -20013,7 +20055,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1356",
+   "id": "Q1359",
    "kind": "faq",
    "title": "水痘疫苗是什麼？水痘會很嚴重嗎？",
    "questions": [
@@ -20027,7 +20069,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1357",
+   "id": "Q1360",
    "kind": "faq",
    "title": "水痘疫苗要打幾劑？公費和自費怎麼分？",
    "questions": [
@@ -20041,7 +20083,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1358",
+   "id": "Q1361",
    "kind": "faq",
    "title": "只打 1 劑水痘疫苗夠嗎？什麼是突破性水痘？",
    "questions": [
@@ -20055,7 +20097,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1359",
+   "id": "Q1362",
    "kind": "faq",
    "title": "得過水痘還要打疫苗嗎？成人沒得過可以打嗎？",
    "questions": [
@@ -20069,7 +20111,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1360",
+   "id": "Q1363",
    "kind": "faq",
    "title": "哪些人不適合打水痘疫苗？有什麼禁忌？",
    "questions": [
@@ -20083,7 +20125,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1361",
+   "id": "Q1364",
    "kind": "faq",
    "title": "水痘疫苗有副作用嗎？打完要注意什麼？",
    "questions": [
@@ -20097,7 +20139,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1362",
+   "id": "Q1365",
    "kind": "faq",
    "title": "台南北區哪裡可以接種水痘疫苗？",
    "questions": [
@@ -20111,7 +20153,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1363",
+   "id": "Q1366",
    "kind": "faq",
    "title": "打減重針後食慾變差，可以不吃嗎？",
    "questions": [
@@ -20125,7 +20167,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1364",
+   "id": "Q1367",
    "kind": "faq",
    "title": "噁心、想吐的時候怎麼吃？",
    "questions": [
@@ -20139,7 +20181,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1365",
+   "id": "Q1368",
    "kind": "faq",
    "title": "用藥期間需要補充維生素嗎？",
    "questions": [
@@ -20153,7 +20195,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1366",
+   "id": "Q1369",
    "kind": "faq",
    "title": "吃減少油脂吸收的藥，為什麼會漏油？",
    "questions": [
@@ -20167,7 +20209,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1367",
+   "id": "Q1370",
    "kind": "faq",
    "title": "有腹瀉或便祕，可以自己停藥嗎？",
    "questions": [
@@ -20181,7 +20223,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1368",
+   "id": "Q1371",
    "kind": "faq",
    "title": "回診前要準備什麼？",
    "questions": [
@@ -20195,7 +20237,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1369",
+   "id": "Q1372",
    "kind": "faq",
    "title": "使用減重藥物期間，什麼情況要盡快回診或就醫？",
    "questions": [
@@ -20209,7 +20251,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1370",
+   "id": "Q1373",
    "kind": "faq",
    "title": "原型食物是什麼？",
    "questions": [
@@ -20223,7 +20265,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1371",
+   "id": "Q1374",
    "kind": "faq",
    "title": "加工食品都不能吃嗎？",
    "questions": [
@@ -20237,7 +20279,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1372",
+   "id": "Q1375",
    "kind": "faq",
    "title": "吃飯順序有差嗎？",
    "questions": [
@@ -20251,7 +20293,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1373",
+   "id": "Q1376",
    "kind": "faq",
    "title": "一天要喝多少水？",
    "questions": [
@@ -20265,7 +20307,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1374",
+   "id": "Q1377",
    "kind": "faq",
    "title": "手搖飲要怎麼開始減？",
    "questions": [
@@ -20279,7 +20321,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1375",
+   "id": "Q1378",
    "kind": "faq",
    "title": "為什麼一次只改兩項？",
    "questions": [
@@ -20293,7 +20335,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1376",
+   "id": "Q1379",
    "kind": "faq",
    "title": "早上趕時間，早餐常常只買麵包，可以怎麼改？",
    "questions": [
@@ -20307,7 +20349,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1377",
+   "id": "Q1380",
    "kind": "faq",
    "title": "孩子感冒，醫師為什麼沒開抗生素？",
    "questions": [
@@ -20321,7 +20363,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1378",
+   "id": "Q1381",
    "kind": "faq",
    "title": "什麼情況醫師會開抗生素？",
    "questions": [
@@ -20335,7 +20377,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1379",
+   "id": "Q1382",
    "kind": "faq",
    "title": "什麼情況醫師一定會安排檢查？",
    "questions": [
@@ -20349,7 +20391,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1380",
+   "id": "Q1383",
    "kind": "faq",
    "title": "醫師說「先觀察」，要觀察多久？",
    "questions": [
@@ -20363,7 +20405,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1381",
+   "id": "Q1384",
    "kind": "faq",
    "title": "醫師看喉嚨、看耳朵，是在檢查什麼？",
    "questions": [
@@ -20377,7 +20419,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1382",
+   "id": "Q1385",
    "kind": "faq",
    "title": "感冒快好了，咳嗽卻拖了兩週，是不是沒好？",
    "questions": [
@@ -20391,7 +20433,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1383",
+   "id": "Q1386",
    "kind": "faq",
    "title": "黃鼻涕一定要用抗生素嗎？",
    "questions": [
@@ -20405,7 +20447,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1384",
+   "id": "Q1387",
    "kind": "faq",
    "title": "綠鼻涕比黃鼻涕嚴重嗎？",
    "questions": [
@@ -20419,7 +20461,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1385",
+   "id": "Q1388",
    "kind": "faq",
    "title": "黃鼻涕會自己好嗎？",
    "questions": [
@@ -20433,7 +20475,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1386",
+   "id": "Q1389",
    "kind": "faq",
    "title": "上次黃鼻涕吃了抗生素就好了，這次可以直接吃嗎？",
    "questions": [
@@ -20447,7 +20489,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1387",
+   "id": "Q1390",
    "kind": "faq",
    "title": "早點吃抗生素，會好得比較快嗎？",
    "questions": [
@@ -20461,7 +20503,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1388",
+   "id": "Q1391",
    "kind": "faq",
    "title": "要照 X 光才知道是不是鼻竇炎嗎？",
    "questions": [
@@ -20475,7 +20517,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1389",
+   "id": "Q1392",
    "kind": "faq",
    "title": "醫師開了抗生素，鼻涕變少就可以停嗎？",
    "questions": [
@@ -20489,7 +20531,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1390",
+   "id": "Q1393",
    "kind": "faq",
    "title": "現在還可以接種 2026 自費流感疫苗嗎？怎麼知道有沒有現貨？",
    "questions": [
@@ -20503,7 +20545,7 @@
    "seasonal": true
   },
   {
-   "id": "Q1391",
+   "id": "Q1394",
    "kind": "faq",
    "title": "台南哪裡可以打自費流感疫苗？要先預約嗎？",
    "questions": [
@@ -20517,7 +20559,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1392",
+   "id": "Q1395",
    "kind": "faq",
    "title": "有哪些廠牌可以選？今年是三價還是四價？",
    "questions": [
@@ -20531,7 +20573,7 @@
    "seasonal": true
   },
   {
-   "id": "Q1393",
+   "id": "Q1396",
    "kind": "faq",
    "title": "2026 自費流感疫苗中，鼻噴型（能伏鼻）和一般針劑有什麼不同？哪些人適合？",
    "questions": [
@@ -20545,7 +20587,7 @@
    "seasonal": true
   },
   {
-   "id": "Q1394",
+   "id": "Q1397",
    "kind": "faq",
    "title": "選了鼻噴流感疫苗，醫師評估後不適合怎麼辦？已預購的費用怎麼處理？",
    "questions": [
@@ -20559,7 +20601,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1395",
+   "id": "Q1398",
    "kind": "faq",
    "title": "孩子本季要打 2 劑，第 1 劑打鼻噴，第 2 劑也可以打鼻噴嗎？",
    "questions": [
@@ -20573,7 +20615,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1396",
+   "id": "Q1399",
    "kind": "faq",
    "title": "50 歲以上長輩有適合的流感疫苗嗎？",
    "questions": [
@@ -20587,7 +20629,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1397",
+   "id": "Q1400",
    "kind": "faq",
    "title": "現在還有輔流禦（Fluad）嗎？",
    "questions": [
@@ -20601,7 +20643,7 @@
    "seasonal": true
   },
   {
-   "id": "Q1398",
+   "id": "Q1401",
    "kind": "faq",
    "title": "流感疫苗適合哪些人？兒童和成人都可以打嗎？",
    "questions": [
@@ -20615,7 +20657,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1399",
+   "id": "Q1402",
    "kind": "faq",
    "title": "流感疫苗常見副作用有哪些？打完要注意什麼？",
    "questions": [
@@ -20629,7 +20671,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1400",
+   "id": "Q1403",
    "kind": "faq",
    "title": "各款自費流感疫苗的費用怎麼查？",
    "questions": [
@@ -20643,7 +20685,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1401",
+   "id": "Q1404",
    "kind": "faq",
    "title": "什麼情況不適合、或需要延後接種流感疫苗？",
    "questions": [
@@ -20657,7 +20699,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1402",
+   "id": "Q1405",
    "kind": "faq",
    "title": "公費和自費流感疫苗有什麼不同？我適合打哪一種？",
    "questions": [
@@ -20671,7 +20713,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1403",
+   "id": "Q1406",
    "kind": "faq",
    "title": "流感疫苗每年都要打嗎？什麼時候打比較好？",
    "questions": [
@@ -20685,7 +20727,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1404",
+   "id": "Q1407",
    "kind": "faq",
    "title": "輔流威護的「細胞培養」是什麼意思？和一般流感疫苗差在哪裡？",
    "questions": [
@@ -20699,7 +20741,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1405",
+   "id": "Q1408",
    "kind": "faq",
    "title": "輔流禦的「佐劑」是什麼？為什麼熟齡型流感疫苗要加佐劑？",
    "questions": [
@@ -20713,7 +20755,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1406",
+   "id": "Q1409",
    "kind": "faq",
    "title": "公費有提供含佐劑或高劑量的「加強型」流感疫苗嗎？65 歲以上長輩都打得到嗎？",
    "questions": [
@@ -20727,7 +20769,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1407",
+   "id": "Q1410",
    "kind": "faq",
    "title": "今年流感疫苗，孩子要打幾劑？",
    "questions": [
@@ -20741,7 +20783,7 @@
    "seasonal": true
   },
   {
-   "id": "Q1408",
+   "id": "Q1411",
    "kind": "faq",
    "title": "滿 6 個月至未滿 3 歲的幼兒，為什麼要看「過去累計接種幾劑」？",
    "questions": [
@@ -20755,7 +20797,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1409",
+   "id": "Q1412",
    "kind": "faq",
    "title": "去年打過流感疫苗了，今年還要打 2 劑嗎？",
    "questions": [
@@ -20769,7 +20811,7 @@
    "seasonal": true
   },
   {
-   "id": "Q1410",
+   "id": "Q1413",
    "kind": "faq",
    "title": "3 歲至未滿 9 歲的孩子今年要打幾劑？",
    "questions": [
@@ -20783,7 +20825,7 @@
    "seasonal": true
   },
   {
-   "id": "Q1411",
+   "id": "Q1414",
    "kind": "faq",
    "title": "9 歲以上還需要打 2 劑嗎？",
    "questions": [
@@ -20797,7 +20839,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1412",
+   "id": "Q1415",
    "kind": "faq",
    "title": "兩劑之間要間隔多久？",
    "questions": [
@@ -20811,7 +20853,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1413",
+   "id": "Q1416",
    "kind": "faq",
    "title": "第 2 劑可以打和第 1 劑不同廠牌的流感疫苗嗎？",
    "questions": [
@@ -20825,7 +20867,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1414",
+   "id": "Q1417",
    "kind": "faq",
    "title": "第 2 劑拖過 4 週才打，需要從第 1 劑重新打嗎？",
    "questions": [
@@ -20839,7 +20881,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1415",
+   "id": "Q1418",
    "kind": "faq",
    "title": "不確定孩子以前打過幾劑，可以怎麼查？",
    "questions": [
@@ -20853,7 +20895,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1416",
+   "id": "Q1419",
    "kind": "faq",
    "title": "幾個月大可以打流感疫苗？未滿 6 個月可以打嗎？",
    "questions": [
@@ -20867,7 +20909,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1417",
+   "id": "Q1420",
    "kind": "faq",
    "title": "台南北區想帶孩子打流感疫苗，立欣診所可以嗎？",
    "questions": [
@@ -20881,7 +20923,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1418",
+   "id": "Q1421",
    "kind": "faq",
    "title": "健康幣是什麼？",
    "questions": [
@@ -20895,7 +20937,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1419",
+   "id": "Q1422",
    "kind": "faq",
    "title": "孩子打疫苗可以累積健康幣嗎？",
    "questions": [
@@ -20909,7 +20951,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1420",
+   "id": "Q1423",
    "kind": "faq",
    "title": "打哪些疫苗可以累積健康幣？自費疫苗也算嗎？",
    "questions": [
@@ -20923,7 +20965,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1421",
+   "id": "Q1424",
    "kind": "faq",
    "title": "10 月 1 日以前打的疫苗、做的健檢算不算？",
    "questions": [
@@ -20937,7 +20979,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1422",
+   "id": "Q1425",
    "kind": "faq",
    "title": "打完疫苗多久會看到健康幣？需要自己上傳證明嗎？",
    "questions": [
@@ -20951,7 +20993,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1423",
+   "id": "Q1426",
    "kind": "faq",
    "title": "健康幣要怎麼登記／認證？",
    "questions": [
@@ -20965,7 +21007,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1424",
+   "id": "Q1427",
    "kind": "faq",
    "title": "健康幣什麼時候可以用？有使用期限嗎？",
    "questions": [
@@ -20979,7 +21021,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1425",
+   "id": "Q1428",
    "kind": "faq",
    "title": "在立欣診所打流感疫苗或做成人健檢，會累積健康幣嗎？",
    "questions": [
@@ -20993,7 +21035,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1426",
+   "id": "Q1429",
    "kind": "faq",
    "title": "日本現在的流感疫情如何？",
    "questions": [
@@ -21007,7 +21049,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1427",
+   "id": "Q1430",
    "kind": "faq",
    "title": "去日本旅遊，出發前多久要打好流感疫苗？",
    "questions": [
@@ -21021,7 +21063,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1428",
+   "id": "Q1431",
    "kind": "faq",
    "title": "帶孩子出國旅遊前，流感疫苗要打 1 劑還是 2 劑？",
    "questions": [
@@ -21035,7 +21077,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1429",
+   "id": "Q1432",
    "kind": "faq",
    "title": "出國前要打 2 劑的孩子，兩劑之間要間隔多久？",
    "questions": [
@@ -21049,7 +21091,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1430",
+   "id": "Q1433",
    "kind": "faq",
    "title": "出國前不確定孩子以前打過幾劑流感疫苗，可以怎麼查？",
    "questions": [
@@ -21063,7 +21105,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1431",
+   "id": "Q1434",
    "kind": "faq",
    "title": "在日本旅途中發燒、咳嗽，可以自己判斷是不是流感嗎？",
    "questions": [
@@ -21077,7 +21119,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1432",
+   "id": "Q1435",
    "kind": "faq",
    "title": "出國前想在台南北區幫孩子打流感疫苗，立欣診所可以嗎？",
    "questions": [
@@ -21091,7 +21133,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1433",
+   "id": "Q1436",
    "kind": "faq",
    "title": "Do the doctors at LiHsin Clinic speak English?",
    "questions": [
@@ -21105,7 +21147,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1434",
+   "id": "Q1437",
    "kind": "faq",
    "title": "Do I need an appointment at LiHsin Clinic?",
    "questions": [
@@ -21119,7 +21161,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1435",
+   "id": "Q1438",
    "kind": "faq",
    "title": "Can I see a doctor at LiHsin Clinic without Taiwan NHI?",
    "questions": [
@@ -21133,7 +21175,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1436",
+   "id": "Q1439",
    "kind": "faq",
    "title": "What should I bring to my first visit?",
    "questions": [
@@ -21147,7 +21189,35 @@
    "seasonal": false
   },
   {
-   "id": "Q1437",
+   "id": "Q1440",
+   "kind": "faq",
+   "title": "Can my child see an English-speaking doctor in Tainan for fever, cough, a runny nose, vomiting or diarrhea?",
+   "questions": [
+    "Can my child see an English-speaking doctor in Tainan for fever, cough, a runny nose, vomiting or diarrhea?"
+   ],
+   "answer": "Yes. Both of our doctors speak English. Our general pediatrics covers fever, cough, colds, stomach bugs and skin rashes, and no appointment is needed. We are an outpatient clinic, not an emergency room: for trouble breathing, loss of consciousness, or a seizure that won't stop, go to the nearest emergency department or call 119.",
+   "kb_answer": "Yes. Both of our doctors speak English. Our general pediatrics covers fever, cough, colds, stomach bugs and skin rashes, and no appointment is needed. We are an outpatient clinic, not an emergency room: for trouble breathing, loss of consciousness, or a seizure that won't stop, go to the nearest emergency department or call 119.",
+   "page": "LiHsin Clinic",
+   "source_url": "https://lhpedclinic.com.tw/en/index.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q1441",
+   "kind": "faq",
+   "title": "Does LiHsin Clinic treat childhood allergies and asthma?",
+   "questions": [
+    "Does LiHsin Clinic treat childhood allergies and asthma?"
+   ],
+   "answer": "Yes. We see childhood allergies and asthma, with in-clinic lung function testing, and offer allergy testing on a self-pay basis. Our director, Dr. Tsai Tsung-Ju, focuses on childhood allergies and asthma.",
+   "kb_answer": "Yes. We see childhood allergies and asthma, with in-clinic lung function testing, and offer allergy testing on a self-pay basis. Our director, Dr. Tsai Tsung-Ju, focuses on childhood allergies and asthma.",
+   "page": "LiHsin Clinic",
+   "source_url": "https://lhpedclinic.com.tw/en/index.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q1442",
    "kind": "faq",
    "title": "What are LiHsin Clinic's opening hours?",
    "questions": [
@@ -21161,7 +21231,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1438",
+   "id": "Q1443",
    "kind": "faq",
    "title": "Where is LiHsin Clinic?",
    "questions": [
@@ -21175,7 +21245,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1439",
+   "id": "Q1444",
    "kind": "faq",
    "title": "Does LiHsin Clinic see adults as well as children?",
    "questions": [
@@ -21189,7 +21259,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1440",
+   "id": "Q1445",
    "kind": "faq",
    "title": "小鹿醫師 3D 看診趣是什麼？需要下載嗎？",
    "questions": [
@@ -21203,7 +21273,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1441",
+   "id": "Q1446",
    "kind": "faq",
    "title": "適合幾歲的孩子玩？",
    "questions": [
@@ -21217,7 +21287,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1442",
+   "id": "Q1447",
    "kind": "faq",
    "title": "遊戲裡的六個步驟，和真的看診一樣嗎？",
    "questions": [
@@ -21231,7 +21301,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1443",
+   "id": "Q1448",
    "kind": "faq",
    "title": "孩子玩過就不會怕看醫生了嗎？",
    "questions": [
@@ -21245,7 +21315,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1444",
+   "id": "Q1449",
    "kind": "faq",
    "title": "要收費嗎？會蒐集孩子的資料嗎？",
    "questions": [
@@ -21259,7 +21329,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1445",
+   "id": "Q1450",
    "kind": "faq",
    "title": "可以加到手機主畫面，像 App 一樣打開嗎？",
    "questions": [
@@ -21273,7 +21343,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1446",
+   "id": "Q1451",
    "kind": "faq",
    "title": "沒有聲音、聽不到小鹿醫師說話怎麼辦？",
    "questions": [
@@ -21287,7 +21357,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1447",
+   "id": "Q1452",
    "kind": "faq",
    "title": "立欣診所では日本語で診察を受けられますか？",
    "questions": [
@@ -21301,7 +21371,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1448",
+   "id": "Q1453",
    "kind": "faq",
    "title": "立欣診所の受診に予約は必要ですか？",
    "questions": [
@@ -21315,7 +21385,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1449",
+   "id": "Q1454",
    "kind": "faq",
    "title": "台湾の健康保険がなくても受診できますか？",
    "questions": [
@@ -21329,7 +21399,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1450",
+   "id": "Q1455",
    "kind": "faq",
    "title": "はじめての受診で持っていくものは？",
    "questions": [
@@ -21343,7 +21413,35 @@
    "seasonal": false
   },
   {
-   "id": "Q1451",
+   "id": "Q1456",
+   "kind": "faq",
+   "title": "台南で子どもの発熱・せき・鼻水・嘔吐・下痢を日本語で診てもらえますか？",
+   "questions": [
+    "台南で子どもの発熱・せき・鼻水・嘔吐・下痢を日本語で診てもらえますか？"
+   ],
+   "answer": "はい。医師2名とも日本語で診察できます。一般小児科で発熱、せき、かぜ、胃腸炎、皮膚の発疹を診療しており、予約は不要です。当院は外来診療のみで、救急外来ではありません。呼吸が苦しい、意識がはっきりしない、けいれんが止まらないなどの場合は、救急外来へ行くか119番に電話してください。",
+   "kb_answer": "はい。医師2名とも日本語で診察できます。一般小児科で発熱、せき、かぜ、胃腸炎、皮膚の発疹を診療しており、予約は不要です。当院は外来診療のみで、救急外来ではありません。呼吸が苦しい、意識がはっきりしない、けいれんが止まらないなどの場合は、救急外来へ行くか119番に電話してください。",
+   "page": "立欣診所",
+   "source_url": "https://lhpedclinic.com.tw/ja/index.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q1457",
+   "kind": "faq",
+   "title": "子どものアレルギーや喘息も診てもらえますか？",
+   "questions": [
+    "子どものアレルギーや喘息も診てもらえますか？"
+   ],
+   "answer": "はい。小児アレルギー・喘息を診療しており、院内で呼吸機能検査ができます。アレルギー検査（自費）も行っています。院長の蔡宗儒医師の専門は小児のアレルギー・喘息です。",
+   "kb_answer": "はい。小児アレルギー・喘息を診療しており、院内で呼吸機能検査ができます。アレルギー検査（自費）も行っています。院長の蔡宗儒医師の専門は小児のアレルギー・喘息です。",
+   "page": "立欣診所",
+   "source_url": "https://lhpedclinic.com.tw/ja/index.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q1458",
    "kind": "faq",
    "title": "立欣診所の診療時間は？",
    "questions": [
@@ -21357,7 +21455,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1452",
+   "id": "Q1459",
    "kind": "faq",
    "title": "立欣診所の場所は？",
    "questions": [
@@ -21371,7 +21469,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1453",
+   "id": "Q1460",
    "kind": "faq",
    "title": "大人も受診できますか？",
    "questions": [
