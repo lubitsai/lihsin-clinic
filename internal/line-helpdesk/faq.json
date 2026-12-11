@@ -2,13 +2,13 @@
  "meta": {
   "source": {
    "kb": "AI客服知識庫_立欣診所_正本_20260924.md",
-   "kb_sha256": "1e426edf4a1e00f9ef9f8c452a01ad5096ef6f204a897934d004f379d0621191"
+   "kb_sha256": "a7b85326d313b42f2775dc47dbae2be70e82bcff8d8af44e7e19d0d9fdea6063"
   },
-  "knowledge_sha256": "e069a3cd2a89250d2d6c6d5dd2e89c78eac565083f8c83b7b288745d59774619",
+  "knowledge_sha256": "57cb41d0b745024fba58483496e5ed67466bd7ce7b28345d7e424fac9fe45c6f",
   "reviewed_at": "2026-09-24",
   "site": "https://lhpedclinic.com.tw",
   "counts": {
-   "faq": 1474,
+   "faq": 1478,
    "ops": 8,
    "notice": 3,
    "navigation": 1
@@ -21149,6 +21149,34 @@
   {
    "id": "Q1437",
    "kind": "faq",
+   "title": "Can my child see an English-speaking doctor in Tainan for fever, cough, a runny nose, vomiting or diarrhea?",
+   "questions": [
+    "Can my child see an English-speaking doctor in Tainan for fever, cough, a runny nose, vomiting or diarrhea?"
+   ],
+   "answer": "Yes. Both of our doctors speak English. Our general pediatrics covers fever, cough, colds, stomach bugs and skin rashes, and no appointment is needed. We are an outpatient clinic, not an emergency room: for trouble breathing, loss of consciousness, or a seizure that won't stop, go to the nearest emergency department or call 119.",
+   "kb_answer": "Yes. Both of our doctors speak English. Our general pediatrics covers fever, cough, colds, stomach bugs and skin rashes, and no appointment is needed. We are an outpatient clinic, not an emergency room: for trouble breathing, loss of consciousness, or a seizure that won't stop, go to the nearest emergency department or call 119.",
+   "page": "LiHsin Clinic",
+   "source_url": "https://lhpedclinic.com.tw/en/index.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q1438",
+   "kind": "faq",
+   "title": "Does LiHsin Clinic treat childhood allergies and asthma?",
+   "questions": [
+    "Does LiHsin Clinic treat childhood allergies and asthma?"
+   ],
+   "answer": "Yes. We see childhood allergies and asthma, with in-clinic lung function testing, and offer allergy testing on a self-pay basis. Our director, Dr. Tsai Tsung-Ju, focuses on childhood allergies and asthma.",
+   "kb_answer": "Yes. We see childhood allergies and asthma, with in-clinic lung function testing, and offer allergy testing on a self-pay basis. Our director, Dr. Tsai Tsung-Ju, focuses on childhood allergies and asthma.",
+   "page": "LiHsin Clinic",
+   "source_url": "https://lhpedclinic.com.tw/en/index.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q1439",
+   "kind": "faq",
    "title": "What are LiHsin Clinic's opening hours?",
    "questions": [
     "What are LiHsin Clinic's opening hours?"
@@ -21161,7 +21189,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1438",
+   "id": "Q1440",
    "kind": "faq",
    "title": "Where is LiHsin Clinic?",
    "questions": [
@@ -21175,7 +21203,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1439",
+   "id": "Q1441",
    "kind": "faq",
    "title": "Does LiHsin Clinic see adults as well as children?",
    "questions": [
@@ -21189,7 +21217,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1440",
+   "id": "Q1442",
    "kind": "faq",
    "title": "小鹿醫師 3D 看診趣是什麼？需要下載嗎？",
    "questions": [
@@ -21203,7 +21231,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1441",
+   "id": "Q1443",
    "kind": "faq",
    "title": "適合幾歲的孩子玩？",
    "questions": [
@@ -21217,7 +21245,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1442",
+   "id": "Q1444",
    "kind": "faq",
    "title": "遊戲裡的六個步驟，和真的看診一樣嗎？",
    "questions": [
@@ -21231,7 +21259,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1443",
+   "id": "Q1445",
    "kind": "faq",
    "title": "孩子玩過就不會怕看醫生了嗎？",
    "questions": [
@@ -21245,7 +21273,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1444",
+   "id": "Q1446",
    "kind": "faq",
    "title": "要收費嗎？會蒐集孩子的資料嗎？",
    "questions": [
@@ -21259,7 +21287,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1445",
+   "id": "Q1447",
    "kind": "faq",
    "title": "可以加到手機主畫面，像 App 一樣打開嗎？",
    "questions": [
@@ -21273,7 +21301,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1446",
+   "id": "Q1448",
    "kind": "faq",
    "title": "沒有聲音、聽不到小鹿醫師說話怎麼辦？",
    "questions": [
@@ -21287,7 +21315,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1447",
+   "id": "Q1449",
    "kind": "faq",
    "title": "立欣診所では日本語で診察を受けられますか？",
    "questions": [
@@ -21301,7 +21329,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1448",
+   "id": "Q1450",
    "kind": "faq",
    "title": "立欣診所の受診に予約は必要ですか？",
    "questions": [
@@ -21315,7 +21343,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1449",
+   "id": "Q1451",
    "kind": "faq",
    "title": "台湾の健康保険がなくても受診できますか？",
    "questions": [
@@ -21329,7 +21357,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1450",
+   "id": "Q1452",
    "kind": "faq",
    "title": "はじめての受診で持っていくものは？",
    "questions": [
@@ -21343,7 +21371,35 @@
    "seasonal": false
   },
   {
-   "id": "Q1451",
+   "id": "Q1453",
+   "kind": "faq",
+   "title": "台南で子どもの発熱・せき・鼻水・嘔吐・下痢を日本語で診てもらえますか？",
+   "questions": [
+    "台南で子どもの発熱・せき・鼻水・嘔吐・下痢を日本語で診てもらえますか？"
+   ],
+   "answer": "はい。医師2名とも日本語で診察できます。一般小児科で発熱、せき、かぜ、胃腸炎、皮膚の発疹を診療しており、予約は不要です。当院は外来診療のみで、救急外来ではありません。呼吸が苦しい、意識がはっきりしない、けいれんが止まらないなどの場合は、救急外来へ行くか119番に電話してください。",
+   "kb_answer": "はい。医師2名とも日本語で診察できます。一般小児科で発熱、せき、かぜ、胃腸炎、皮膚の発疹を診療しており、予約は不要です。当院は外来診療のみで、救急外来ではありません。呼吸が苦しい、意識がはっきりしない、けいれんが止まらないなどの場合は、救急外来へ行くか119番に電話してください。",
+   "page": "立欣診所",
+   "source_url": "https://lhpedclinic.com.tw/ja/index.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q1454",
+   "kind": "faq",
+   "title": "子どものアレルギーや喘息も診てもらえますか？",
+   "questions": [
+    "子どものアレルギーや喘息も診てもらえますか？"
+   ],
+   "answer": "はい。小児アレルギー・喘息を診療しており、院内で呼吸機能検査ができます。アレルギー検査（自費）も行っています。院長の蔡宗儒医師の専門は小児のアレルギー・喘息です。",
+   "kb_answer": "はい。小児アレルギー・喘息を診療しており、院内で呼吸機能検査ができます。アレルギー検査（自費）も行っています。院長の蔡宗儒医師の専門は小児のアレルギー・喘息です。",
+   "page": "立欣診所",
+   "source_url": "https://lhpedclinic.com.tw/ja/index.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q1455",
    "kind": "faq",
    "title": "立欣診所の診療時間は？",
    "questions": [
@@ -21357,7 +21413,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1452",
+   "id": "Q1456",
    "kind": "faq",
    "title": "立欣診所の場所は？",
    "questions": [
@@ -21371,7 +21427,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1453",
+   "id": "Q1457",
    "kind": "faq",
    "title": "大人も受診できますか？",
    "questions": [
