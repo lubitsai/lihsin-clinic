@@ -119,7 +119,8 @@ class CatalogTests(unittest.TestCase):
             self.assertFalse(action == 'answer' and x['answer'] in msg['text'], x['id'])
 
     def test_line_wording(self):
-        q56 = next(i for i in DATA['items'] if i['id'] == 'Q056')
+        # 以標題定位（Q 編號會隨頁面 FAQ 增減順移；2026-12-11 首頁 FAQ +2 題時 Q056 位移）
+        q56 = next(i for i in DATA['items'] if i['questions'][0].startswith('台南北區有提供兒童一般診療的兒科診所嗎'))
         self.assertIn('在此聊天室輸入「專人服務」', q56['answer'])
         shown = [i['answer'] for i in DATA['items']] + [DATA['replies']['greeting_reference']]
         self.assertFalse([t for t in shown if '加 LINE @lhpedclinic' in t])
