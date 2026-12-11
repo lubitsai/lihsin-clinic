@@ -165,6 +165,11 @@
 body{padding-bottom:76px}
 #fab-group{bottom:88px!important}
 }
+/* 2026-12-11 桌機主選單不斷行：1280 以上完整選單；768–1279 只留電話鈕，其餘收進 ☰ */
+nav[aria-label="主選單"] .container>div>:first-child{flex-shrink:0;white-space:nowrap}
+nav[aria-label="主選單"] .hidden.md\:flex>a{white-space:nowrap}
+@media (min-width:768px) and (max-width:1279px){nav[aria-label="主選單"] .hidden.md\:flex>:not([href^="tel:"]){display:none!important}nav[aria-label="主選單"] .hidden.md\:flex{margin-left:auto;margin-right:10px}#mobile-menu-btn{display:flex!important}}
+@media (min-width:1280px){nav[aria-label="主選單"]>.container{max-width:none}nav[aria-label="主選單"] .hidden.md\:flex{gap:16px!important;margin-left:24px}nav[aria-label="主選單"] .hidden.md\:flex>a{font-size:15px}}
 </style>
  <script src="/cta-track.js" defer></script>
  <script src="/clarity.js" defer></script>
