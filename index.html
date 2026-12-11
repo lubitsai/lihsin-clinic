@@ -1055,6 +1055,13 @@
 <noscript></noscript>
  <style>
 details.lang-switch>summary::-webkit-details-marker{display:none}
+/* 2026-12-11 桌機主選單不斷行：1440 以上完整選單；768–1439 只留電話鈕，其餘收進 ☰ */
+#navbar .text-2xl{white-space:nowrap}
+#navbar .container>div>div:first-child{flex-shrink:0}
+#nav-desktop>a,#nav-desktop>span{white-space:nowrap}
+@media (min-width:768px) and (max-width:1439px){#nav-desktop>:not(.btn-primary){display:none!important}#nav-desktop{margin-left:auto;margin-right:10px}#mobile-menu-btn{display:flex!important}}
+@media (min-width:768px){#navbar details.lang-switch{margin-left:0!important}}
+@media (min-width:1440px){#nav-desktop{margin:0 16px 0 24px}#navbar>.container{max-width:none}#nav-desktop{gap:16px!important}#nav-desktop>a{font-size:15px}#nav-desktop>a.btn-primary{padding:.6rem 1.1rem!important}}
  /* ===== 行動版體驗優化 ===== */
 
  /* iOS Safari 字體大小不會因橫豎屏改變 */
@@ -2263,7 +2270,7 @@ details.lang-switch>summary::-webkit-details-marker{display:none}
  </div>
 
  <!-- Desktop Menu -->
- <div class="hidden md:flex items-center gap-6">
+ <div id="nav-desktop" class="hidden md:flex items-center gap-6">
  <a href="#schedule" class="text-gray-700 hover:text-[#587449] transition font-chinese font-medium">門診時間</a>
  <a href="#services" class="text-gray-700 hover:text-[#587449] transition font-chinese font-medium">服務項目</a>
  <a href="#team" class="text-gray-700 hover:text-[#587449] transition font-chinese font-medium">醫療團隊</a>
