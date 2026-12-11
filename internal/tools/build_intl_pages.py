@@ -60,6 +60,7 @@ T = {
    ("/services/child-development-screening.html", "Child development screening"),
    ("/services/vaccination.html", "Vaccinations — Taiwan's routine childhood vaccines and self-paid vaccines"),
    ("/services/family-medicine.html", "Family medicine and adult chronic conditions — blood pressure, blood sugar, cholesterol"),
+   ("/services/weight-management.html", "Adult weight management (self-pay) — InBody body composition analysis and a doctor's assessment"),
    ("/services/wound-care.html", "Wound care"),
   ],
   vax="Vaccinations follow the product label and the doctor's assessment. Please call or message us on LINE to check availability and fees. If your child has a fever that day, or has had a severe allergic reaction to a vaccine ingredient, tell the doctor first; vaccination may be postponed.",
@@ -117,6 +118,7 @@ T = {
    ("/services/child-development-screening.html", "発達スクリーニング"),
    ("/services/vaccination.html", "予防接種（台湾の定期接種・任意接種）"),
    ("/services/family-medicine.html", "家庭医療・成人の慢性疾患（血圧、血糖、コレステロール）"),
+   ("/services/weight-management.html", "成人の体重管理（自費）— InBody による体組成測定と医師の診察"),
    ("/services/wound-care.html", "傷の処置"),
   ],
   vax="予防接種は添付文書と医師の判断にもとづいて行います。在庫と費用はお電話またはLINEでご確認ください。当日発熱がある場合や、ワクチンの成分で重いアレルギーを起こしたことがある場合は、先に医師にお伝えください。接種を延期することがあります。",
@@ -156,7 +158,10 @@ SEO = {
    "runny nose doctor Tainan", "vomiting and diarrhea child Tainan", "stomach flu doctor Tainan",
    "gastroenteritis clinic Tainan", "allergy clinic Tainan", "eczema doctor Tainan", "atopic dermatitis Tainan",
    "asthma clinic Tainan", "pediatric asthma doctor Tainan", "recommended pediatrician Tainan",
-   "best pediatrician Tainan", "Tainan clinic recommendation"],
+   "best pediatrician Tainan", "Tainan clinic recommendation",
+   # 2026-12-11p 減重
+   "weight management Tainan", "weight loss clinic Tainan", "weight loss doctor Tainan", "medical weight loss Tainan",
+   "InBody body composition Tainan", "obesity doctor Tainan"],
   faq=[
    ("Do the doctors at LiHsin Clinic speak English?",
     "Yes. Both of our doctors speak English and Japanese, and our front desk staff speak English."),
@@ -205,7 +210,9 @@ SEO = {
    # 2026-12-11l 症状×地域
    "台南 発熱 小児科", "台南 子ども 熱", "台南 咳 クリニック", "台南 風邪 病院", "台南 鼻水 小児科",
    "台南 嘔吐 下痢 子ども", "台南 胃腸炎 小児科", "台南 アトピー 小児科", "台南 湿疹 子ども",
-   "台南 喘息 小児科", "台南 アレルギー 病院 おすすめ", "台南 小児科 日本語 おすすめ", "台南 病院 おすすめ"],
+   "台南 喘息 小児科", "台南 アレルギー 病院 おすすめ", "台南 小児科 日本語 おすすめ", "台南 病院 おすすめ",
+   # 2026-12-11p 減量
+   "台南 ダイエット 病院", "台南 体重管理", "台南 肥満 外来", "台南 医療ダイエット", "台南 体組成 測定"],
   faq=[
    ("立欣診所では日本語で診察を受けられますか？",
     "はい。医師2名とも日本語と英語で診察できます。受付スタッフは英語で対応します。"),
