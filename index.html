@@ -25,6 +25,9 @@
  <link rel="canonical" href="https://lhpedclinic.com.tw/">
  <link rel="sitemap" type="application/xml" href="https://lhpedclinic.com.tw/sitemap.xml">
  <link rel="alternate" hreflang="zh-TW" href="https://lhpedclinic.com.tw/">
+ <link rel="alternate" hreflang="zh-Hant" href="https://lhpedclinic.com.tw/">
+ <link rel="alternate" hreflang="en" href="https://lhpedclinic.com.tw/en/">
+ <link rel="alternate" hreflang="ja" href="https://lhpedclinic.com.tw/ja/">
  <link rel="alternate" hreflang="x-default" href="https://lhpedclinic.com.tw/">
 
  <!-- Open Graph / Facebook -->
@@ -161,7 +164,7 @@
  "description": "立欣診所位於台南市北區育德路467號，是一間提供台南假日兒科（週六、週日均有門診）、小兒科、兒童過敏氣喘、新生兒照護、家庭醫學及預防保健服務的基層醫療機構。院長蔡宗儒醫師具馬偕兒童過敏氣喘免疫風濕科訓練背景，李佳玲醫師具國泰醫院新生兒次專科訓練。診所引進院內肺功能檢測儀及 InBody 270 身體組成分析儀；提供卡介苗以外的公費常規疫苗及自費疫苗（含 RSV 單株抗體樂唯初 Beyfortus、HPV、帶狀皰疹疫苗）。平日提供上午、下午、夜診三段門診（08:00–12:00、14:30–18:00、18:30–21:30），週六週日均有門診，便於雙薪家庭、週末有空帶孩子就診。",
  "slogan": "醫學中心級的專業，家門口的暖心照護",
  "priceRange": "$$",
- "foundingDate": "2024-07", "isAcceptingNewPatients": true, "currenciesAccepted": "TWD",
+ "foundingDate": "2024-07", "isAcceptingNewPatients": true, "availableLanguage": ["zh-Hant", "en", "ja"], "currenciesAccepted": "TWD",
  "numberOfEmployees": {"@type": "QuantitativeValue", "minValue": 5, "maxValue": 15},
  "hasCredential": [
  {
@@ -1051,6 +1054,7 @@
 <!-- 醫療服務項目 Schema（協助 AI 精準理解各項服務）-->
 <noscript></noscript>
  <style>
+details.lang-switch>summary::-webkit-details-marker{display:none}
  /* ===== 行動版體驗優化 ===== */
 
  /* iOS Safari 字體大小不會因橫豎屏改變 */
@@ -2277,6 +2281,7 @@
  </div>
 
  <!-- Mobile Menu Button -->
+ <details class="lang-switch" style="position:relative;margin-left:auto;margin-right:6px;font-size:.95rem;"><summary aria-label="Language / 語言" style="list-style:none;cursor:pointer;display:flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border:1.5px solid #A8C69F;border-radius:9999px;color:#587449;font-weight:600;white-space:nowrap;">🌐 中文 <span aria-hidden="true" style="font-size:.7em;">▼</span></summary><div style="position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #dfe7da;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.12);overflow:hidden;z-index:60;min-width:130px;"><a href="/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page" style="display:block;padding:10px 16px;min-height:44px;color:#587449;text-decoration:none;white-space:nowrap;font-weight:700;background:#f0f7ed;">中文</a><a href="/en/" hreflang="en" lang="en" style="display:block;padding:10px 16px;min-height:44px;color:#587449;text-decoration:none;white-space:nowrap;">English</a><a href="/ja/" hreflang="ja" lang="ja" style="display:block;padding:10px 16px;min-height:44px;color:#587449;text-decoration:none;white-space:nowrap;">日本語</a></div></details>
  <button id="mobile-menu-btn" class="md:hidden text-3xl text-[#587449] min-w-[44px] min-h-[44px] flex items-center justify-center">
  ☰
  </button>

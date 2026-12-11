@@ -1,0 +1,410 @@
+#!/usr/bin/env python3
+"""產生外語版首頁 /en/index.html、/ja/index.html（同一模板，2026-12-11 建立）。
+
+用法：python3 internal/tools/build_intl_pages.py .
+- 兩頁的可見文字在 T 字典裡，**逐字經院長核可**才改（稿：internal/外語首頁_三語對照稿_20261211.md）。
+- 不要手改 en/、ja/ 的 HTML，改這支再重跑。
+- 門診時間表於瀏覽器端讀 /notices/schedule.json；HTML 內的靜態表只是備援，
+  常態門診時間變更時（clinic-schedule skill）要一併改 rows 並重跑。
+"""
+import json, sys, html
+from pathlib import Path
+
+ROOT = Path(sys.argv[1])
+SITE = "https://lhpedclinic.com.tw"
+MAP = "https://maps.google.com/?q=23.0145625,120.2064375"
+BOOK = "https://lhpedclinic.booknow.com.tw/"
+QUEUE = "https://www.mainpi.com/query?i=2935"
+DATE = "2026-12-11T12:00:00+08:00"
+
+T = {
+ "en": dict(
+  lang="en", og_locale="en_US", path="/en/",
+  title="LiHsin Clinic | English-Speaking Pediatrics & Family Medicine in Tainan",
+  desc="Pediatrics and family medicine in North District, Tainan. Our doctors speak English and Japanese, and our front desk speaks English. Open evenings and weekends. Self-pay available without NHI.",
+  font="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans TC',sans-serif",
+  name="LiHsin Clinic", name_sub="立欣診所",
+  h1_sub="Pediatrics &amp; Family Medicine in North District, Tainan",
+  lead_strong="Consultations available in English.",
+  lead="Both of our doctors speak English and Japanese, and our front desk staff speak English.",
+  btn=["Get directions", "Call us", "Book online", "Check queue status"],
+  nav_label="Language",
+  first_h="Your first visit",
+  first=[
+   "<strong>No appointment needed.</strong> Just come to the front desk during clinic hours. You can also book a time slot online.",
+   "<strong>With a Taiwan NHI card</strong> (for ARC holders enrolled in National Health Insurance): please bring your card, and your visit is covered by NHI.",
+   "<strong>Without NHI:</strong> you are welcome to see a doctor on a self-pay basis. Please call or message us on LINE for fees.",
+   "<strong>Payment:</strong> cash or bank transfer.",
+   "<strong>Please bring:</strong> your NHI card, or your passport/ARC; any medicine you are currently taking; your child's vaccination record (Taiwan Children's Health Booklet or your home-country record).",
+  ],
+  er="We are an outpatient clinic, not an emergency room. For trouble breathing, loss of consciousness, or a seizure that won't stop, go to the nearest emergency department or call 119.",
+  hours_h="Clinic hours",
+  days=["Mon–Fri", "Sat", "Sun"], cols=["", "Morning", "Afternoon", "Evening"],
+  hours_note="Evening registration opens at 18:00; consultations start at 18:30. Temporary closures and holiday changes are posted on our Chinese homepage and on our LINE account (@lhpedclinic).",
+  doc_h="Our doctors",
+  docs=[
+   ("dr-tsai", "Dr. Tsai Tsung-Ju, MD, MPH", "Director",
+    "MD and MPH, China Medical University. Pediatric residency at National Cheng Kung University Hospital; chief resident in pediatrics at Shin Kong Wu Ho-Su Memorial Hospital; fellowship in Pediatric Allergy, Asthma, Immunology and Rheumatology at MacKay Memorial Hospital, Taipei; attending pediatrician at Fu Jen Catholic University Hospital. Clinical training in pediatrics at Juntendo University Hospital, Japan.",
+    "Focus: childhood allergies and asthma, obesity medicine."),
+   ("dr-li", "Dr. Lee Chia-Ling, MD", "Attending Physician",
+    "MD, National Defense Medical Center. Pediatric residency, chief residency, neonatology fellowship, and attending pediatrician at Cathay General Hospital, Taipei.",
+    "Focus: newborn care, jaundice follow-up, child growth and development."),
+  ],
+  svc_h="Services",
+  svc=[
+   ("/services/", "General pediatrics — fever, cough, colds, stomach bugs, skin rashes"),
+   ("/services/weekend-pediatrics.html", "Weekend pediatric clinic (Saturday and Sunday)"),
+   ("/services/pediatric-allergy-asthma.html", "Childhood allergies and asthma, with in-clinic lung function testing"),
+   ("/services/allergy-testing.html", "Allergy testing (self-pay)"),
+   ("/services/newborn-care.html", "Newborn care and jaundice follow-up"),
+   ("/services/child-development-screening.html", "Child development screening"),
+   ("/services/vaccination.html", "Vaccinations — Taiwan's routine childhood vaccines and self-paid vaccines"),
+   ("/services/family-medicine.html", "Family medicine and adult chronic conditions — blood pressure, blood sugar, cholesterol"),
+   ("/services/wound-care.html", "Wound care"),
+  ],
+  vax="Vaccinations follow the product label and the doctor's assessment. Please call or message us on LINE to check availability and fees. If your child has a fever that day, or has had a severe allergic reaction to a vaccine ingredient, tell the doctor first; vaccination may be postponed.",
+  contact_h="Getting here &amp; contact",
+  addr_l="Address", addr="No. 467, Yude Rd., North Dist., Tainan City 70457, Taiwan",
+  addr_zh_note="In Chinese (show this to your taxi driver):",
+  near="Near National Cheng Kung University Hospital and Tainan Park.",
+  phone_l="Phone", line_note="You can message us in English.",
+  footer="This page is a summary for international patients. For full details, see our Chinese website.",
+  zh_link="中文版",
+  chg_h="Changes in the next 2 weeks", closed="Closed",
+  wd=["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+  mon=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  datefmt="en",
+ ),
+ "ja": dict(
+  lang="ja", og_locale="ja_JP", path="/ja/",
+  title="立欣診所｜台南の小児科・家庭医（日本語・英語で診察）",
+  desc="台南市北区の小児科・家庭医療クリニック。医師は日本語・英語で診察し、受付は英語で対応します。平日夜間・土日も診療。健康保険がない方も自費で受診できます。",
+  font="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif",
+  name="立欣診所", name_sub="LiHsin Clinic（リーシン・クリニック）",
+  h1_sub="台南市北区の小児科・家庭医療クリニック",
+  lead_strong="日本語で診察を受けられます。",
+  lead="医師2名とも日本語と英語で診察できます。受付スタッフは英語で対応します。",
+  btn=["地図で見る", "電話する", "オンライン予約", "診察の進み具合を見る"],
+  nav_label="言語",
+  first_h="はじめて受診される方へ",
+  first=[
+   "<strong>予約は不要です。</strong>診療時間内に受付へお越しください。オンラインで時間枠を予約することもできます。",
+   "<strong>台湾の健康保険証（NHIカード）をお持ちの方</strong>（居留証があり健康保険に加入している方）：保険証をお持ちください。健康保険で受診できます。",
+   "<strong>健康保険がない方：</strong>自費で受診できます。費用はお電話またはLINEでお問い合わせください。",
+   "<strong>お支払い：</strong>現金・銀行振込。",
+   "<strong>お持ちいただくもの：</strong>健康保険証、またはパスポート／居留証。服用中のお薬。お子さまの予防接種記録（台湾の「児童健康手帳」または母子手帳など母国の記録）。",
+  ],
+  er="当院は外来診療のみで、救急外来ではありません。呼吸が苦しい、意識がはっきりしない、けいれんが止まらないなどの場合は、救急外来へ行くか119番に電話してください。",
+  hours_h="診療時間",
+  days=["月〜金", "土", "日"], cols=["", "午前", "午後", "夜間"],
+  hours_note="夜間診療の受付は18:00から、診察は18:30からです。臨時休診や祝日の変更は、中国語のトップページとLINE公式アカウント（@lhpedclinic）でお知らせします。",
+  doc_h="医師紹介",
+  docs=[
+   ("dr-tsai", "蔡宗儒（ツァイ・ゾンルー）医師", "院長",
+    "中国医薬大学 医学部卒業・公衆衛生学修士。成功大学医院 小児科レジデント、新光医院 小児科チーフレジデント、台北馬偕記念医院 小児アレルギー・喘息・免疫・リウマチ科フェロー、輔仁大学医院 小児科主治医を経て、日本の順天堂大学医学部附属順天堂医院で小児科臨床研修。",
+    "専門：小児のアレルギー・喘息、肥満医学。"),
+   ("dr-li", "李佳玲（リー・ジャーリン）医師", "主治医",
+    "国防医学院 医学部卒業。国泰総合医院（台北）で小児科レジデント、チーフレジデント、新生児科フェロー、小児科主治医。",
+    "専門：新生児ケア、黄疸のフォローアップ、お子さまの成長・発達。"),
+  ],
+  svc_h="診療内容",
+  svc=[
+   ("/services/", "一般小児科 — 発熱、せき、かぜ、胃腸炎、皮膚の発疹"),
+   ("/services/weekend-pediatrics.html", "土日の小児科診療"),
+   ("/services/pediatric-allergy-asthma.html", "小児アレルギー・喘息（院内で呼吸機能検査）"),
+   ("/services/allergy-testing.html", "アレルギー検査（自費）"),
+   ("/services/newborn-care.html", "新生児ケア・黄疸のフォローアップ"),
+   ("/services/child-development-screening.html", "発達スクリーニング"),
+   ("/services/vaccination.html", "予防接種（台湾の定期接種・任意接種）"),
+   ("/services/family-medicine.html", "家庭医療・成人の慢性疾患（血圧、血糖、コレステロール）"),
+   ("/services/wound-care.html", "傷の処置"),
+  ],
+  vax="予防接種は添付文書と医師の判断にもとづいて行います。在庫と費用はお電話またはLINEでご確認ください。当日発熱がある場合や、ワクチンの成分で重いアレルギーを起こしたことがある場合は、先に医師にお伝えください。接種を延期することがあります。",
+  contact_h="アクセス・お問い合わせ",
+  addr_l="住所", addr="〒70457 台湾 台南市北区育徳路467号",
+  addr_zh_note="中国語表記（タクシーの運転手さんにお見せください）：",
+  near="成功大学医院、台南公園の近くです。",
+  phone_l="電話", line_note="LINEは英語・中国語で対応します。",
+  footer="このページは外国籍の方向けの概要です。詳しくは中国語のサイトをご覧ください。",
+  zh_link="中文版",
+  chg_h="今後2週間の変更", closed="休診",
+  wd=["日", "月", "火", "水", "木", "金", "土"], mon=None, datefmt="ja",
+ ),
+}
+
+def page(k):
+    t = T[k]
+    url = SITE + t["path"]
+    alts = "\n".join(
+        f' <link rel="alternate" hreflang="{h}" href="{u}">' for h, u in
+        [("zh-TW", SITE + "/"), ("zh-Hant", SITE + "/"), ("en", SITE + "/en/"), ("ja", SITE + "/ja/"), ("x-default", SITE + "/")])
+    other_locale = {"en": ["zh_TW", "ja_JP"], "ja": ["zh_TW", "en_US"]}[k]
+    schema_page = {
+        "@context": "https://schema.org", "@type": "WebPage", "@id": url + "#webpage", "url": url,
+        "name": t["title"], "description": t["desc"], "inLanguage": t["lang"],
+        "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#organization"},
+        "dateModified": DATE, "datePublished": DATE,
+    }
+    schema_org = {
+        "@context": "https://schema.org", "@type": "MedicalClinic", "@id": SITE + "/#organization",
+        "name": "立欣診所", "alternateName": ["LiHsin Clinic", "LiHsin Pediatric Clinic"],
+        "url": SITE + "/", "telephone": "+886-6-2516086", "email": "lhpedclinic@gmail.com",
+        "address": {"@type": "PostalAddress", "streetAddress": "No. 467, Yude Rd." if k == "en" else "育徳路467号",
+                    "addressLocality": "North District" if k == "en" else "北区",
+                    "addressRegion": "Tainan City" if k == "en" else "台南市",
+                    "postalCode": "70457", "addressCountry": "TW"},
+        "geo": {"@type": "GeoCoordinates", "latitude": 23.0145625, "longitude": 120.2064375},
+        "hasMap": MAP,
+        "availableLanguage": ["zh-Hant", "en", "ja"],
+        "isAcceptingNewPatients": True,
+    }
+    schema_bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "立欣診所", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "English" if k == "en" else "日本語", "item": url}]}
+    ld = "\n".join(f'<script type="application/ld+json">\n{json.dumps(s, ensure_ascii=False)}\n</script>'
+                   for s in (schema_page, schema_org, schema_bc))
+
+    def lang_nav():
+        items = [("/", "中文", "zh-Hant"), ("/en/", "English", "en"), ("/ja/", "日本語", "ja")]
+        cur = {"en": "English", "ja": "日本語"}[k]
+        li = "".join(f'<a href="{h}" hreflang="{l}" lang="{l}"' + (' aria-current="page" class="cur"' if l == t["lang"] else '') + f'>{x}</a>' for h, x, l in items)
+        return f'<details class="langs"><summary aria-label="Language / 語言">🌐 {cur} <span aria-hidden="true">▼</span></summary><div class="menu">{li}</div></details>'
+
+    rows = [
+        (t["days"][0], "08:00–12:00", "14:30–18:00", "18:30–21:30"),
+        (t["days"][1], "08:00–11:30", "14:30–18:00", "—"),
+        (t["days"][2], "08:00–11:30", "—", "18:30–21:00"),
+    ]
+    tbody = "\n".join("<tr>" + f'<th scope="row">{r[0]}</th>' + "".join(f"<td>{c}</td>" for c in r[1:]) + "</tr>" for r in rows)
+    thead = "<tr>" + "".join(f'<th scope="col">{c}</th>' for c in t["cols"]) + "</tr>"
+
+    first = "\n".join(f"<li>{x}</li>" for x in t["first"])
+    docs = "\n".join(f'''<article class="doc">
+ <picture><source srcset="/images/{img}-portrait.webp" type="image/webp"><img src="/images/{img}-portrait.jpg" width="500" height="500" alt="{html.escape(n)}" loading="lazy" decoding="async"></picture>
+ <div>
+ <h3>{n}</h3>
+ <p class="role">{role}</p>
+ <p>{bio}</p>
+ <p class="focus">{focus}</p>
+ </div>
+</article>''' for img, n, role, bio, focus in t["docs"])
+    svc = "\n".join(f'<li><a href="{h}" lang="{t["lang"]}">{s}</a></li>' for h, s in t["svc"])
+    i18n = json.dumps({"cols": t["cols"][1:], "days": t["days"], "wd": t["wd"], "mon": t["mon"],
+                       "closed": t["closed"], "fmt": t["datefmt"]}, ensure_ascii=False)
+    b = t["btn"]
+    return f'''<!DOCTYPE html>
+<html lang="{t["lang"]}" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>{t["title"]}</title>
+<meta name="description" content="{t["desc"]}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="{url}">
+{alts}
+<link rel="icon" type="image/png" href="/images/logo.png">
+<link rel="apple-touch-icon" href="/images/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{t["og_locale"]}">
+{chr(10).join(f'<meta property="og:locale:alternate" content="{l}">' for l in other_locale)}
+<meta property="og:url" content="{url}">
+<meta property="og:site_name" content="立欣診所 LiHsin Clinic">
+<meta property="og:title" content="{t["title"]}">
+<meta property="og:description" content="{t["desc"]}">
+<meta property="og:image" content="{SITE}/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{t["title"]}">
+<meta name="twitter:description" content="{t["desc"]}">
+<meta name="twitter:image" content="{SITE}/images/og-image.jpg">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#7C9A6E">
+<style>
+*{{box-sizing:border-box}}
+body{{margin:0;font-family:{t["font"]};color:#333;line-height:1.7;background:#fff}}
+[lang="zh-Hant"]{{font-family:'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif}}
+a{{color:#587449}}
+.wrap{{max-width:960px;margin:0 auto;padding:0 1rem}}
+header.top{{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}}
+header.top .wrap{{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-top:.75rem;padding-bottom:.75rem;flex-wrap:wrap}}
+.brand{{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:#587449;font-weight:700}}
+.brand img{{width:36px;height:36px;object-fit:contain}}
+.langs{{position:relative;font-size:.95rem}}
+.langs summary{{list-style:none;cursor:pointer;display:flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border:1.5px solid #A8C69F;border-radius:999px;color:#587449;font-weight:600;white-space:nowrap}}
+.langs summary::-webkit-details-marker{{display:none}}
+.langs summary span{{font-size:.7em}}
+.langs .menu{{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #dfe7da;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.12);overflow:hidden;z-index:30;min-width:130px}}
+.langs .menu a{{display:block;padding:10px 16px;min-height:44px;text-decoration:none;white-space:nowrap}}
+.langs .menu a.cur{{font-weight:700;background:#f0f7ed}}
+.hero{{background:linear-gradient(180deg,#f0f7ed,#fff);padding:2.5rem 0 2rem}}
+h1{{color:#587449;font-size:2.2rem;line-height:1.25;margin:0 0 .25rem}}
+.h1sub{{display:block;font-size:1.15rem;font-weight:600;color:#4a5b40;margin-top:.4rem}}
+.alt{{color:#666;margin:.1rem 0 1rem}}
+.lead{{font-size:1.15rem;background:#fff;border-left:5px solid #7C9A6E;padding:.9rem 1rem;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.06)}}
+.lead strong{{display:block;font-size:1.35rem;color:#587449}}
+.btns{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:1.25rem}}
+.btns a{{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:.6rem .8rem;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid #7C9A6E;color:#587449;background:#fff}}
+.btns a.pri{{background:linear-gradient(135deg,#7C9A6E,#A8C69F);color:#fff;border-color:transparent}}
+section{{padding:2rem 0;border-top:1px solid #eef2ec}}
+h2{{color:#587449;font-size:1.6rem;margin:0 0 1rem}}
+h3{{margin:0;color:#333;font-size:1.15rem}}
+ol.first{{padding-left:1.3rem;margin:0}}
+ol.first li{{margin:.55rem 0}}
+.er{{margin-top:1rem;background:#fff7ed;border:1px solid #fdba74;border-radius:8px;padding:.8rem 1rem}}
+table{{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}}
+th,td{{border:1px solid #dfe7da;padding:.55rem .4rem;text-align:center}}
+thead th{{background:#f0f7ed;color:#587449}}
+tbody th{{background:#fafcf9;white-space:nowrap}}
+.note{{font-size:.95rem;color:#555}}
+#chg{{display:none;margin-top:1rem;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:.8rem 1rem}}
+#chg h3{{font-size:1rem;margin-bottom:.4rem}}
+#chg ul{{margin:0;padding-left:1.2rem}}
+.doc{{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.5rem}}
+.doc img{{width:110px;height:110px;border-radius:50%;object-fit:cover;flex-shrink:0}}
+.doc .role{{margin:.1rem 0 .4rem;color:#587449;font-weight:600}}
+.doc p{{margin:.3rem 0}}
+.focus{{font-weight:600}}
+ul.svc{{padding-left:1.2rem;margin:0}}
+ul.svc li{{margin:.45rem 0}}
+.small{{font-size:.9rem;color:#555;margin-top:1rem}}
+dl.contact{{display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1rem;margin:0}}
+dl.contact dt{{font-weight:700;color:#587449}}
+dl.contact dd{{margin:0;overflow-wrap:anywhere}}
+.zh{{display:inline-block;margin-top:.3rem;font-size:1.2rem;font-weight:700;background:#f0f7ed;padding:.2rem .6rem;border-radius:6px}}
+footer{{background:#f8faf7;padding:1.5rem 0 5rem;font-size:.9rem;color:#555;border-top:1px solid #eef2ec}}
+@media (max-width:480px){{table{{font-size:.88rem}} th,td{{padding:.5rem .2rem}} td{{white-space:nowrap}} .doc{{flex-direction:column;align-items:center;text-align:center}} dl.contact{{grid-template-columns:1fr}} h1{{font-size:1.9rem}}}}
+@media (min-width:768px){{.btns{{grid-template-columns:repeat(4,minmax(0,1fr))}} h1{{font-size:2.8rem}}}}
+</style>
+{ld}
+<script src="/pwa-register.js" defer></script>
+<script src="/cta-track.js" defer></script>
+<script src="/clarity.js" defer></script>
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="{t["path"]}"><img src="/images/logo.png" width="36" height="36" alt=""><span>{t["name"]}</span></a>
+{lang_nav()}
+</div>
+</header>
+<main>
+<div class="hero">
+<div class="wrap">
+<h1>{t["name"]}<span class="h1sub">{t["h1_sub"]}</span></h1>
+<p class="alt">{t["name_sub"]}</p>
+<p class="lead"><strong>{t["lead_strong"]}</strong>{t["lead"]}</p>
+<div class="btns">
+<a class="pri" href="{MAP}" target="_blank" rel="noopener">{b[0]}</a>
+<a class="pri" href="tel:+88662516086">{b[1]}</a>
+<a href="{BOOK}" target="_blank" rel="noopener">{b[2]}</a>
+<a href="{QUEUE}" target="_blank" rel="noopener">{b[3]}</a>
+</div>
+</div>
+</div>
+
+<section id="first-visit" aria-labelledby="first-h"><div class="wrap">
+<h2 id="first-h">{t["first_h"]}</h2>
+<ol class="first">
+{first}
+</ol>
+<p class="er">{t["er"]}</p>
+</div></section>
+
+<section id="hours" aria-labelledby="hours-h"><div class="wrap">
+<h2 id="hours-h">{t["hours_h"]}</h2>
+<table id="hours-table">
+<thead>{thead}</thead>
+<tbody>
+{tbody}
+</tbody>
+</table>
+<div id="chg" aria-live="polite"><h3>{t["chg_h"]}</h3><ul></ul></div>
+<p class="note">{t["hours_note"]}</p>
+</div></section>
+
+<section id="doctors" aria-labelledby="doc-h"><div class="wrap">
+<h2 id="doc-h">{t["doc_h"]}</h2>
+{docs}
+</div></section>
+
+<section id="services" aria-labelledby="svc-h"><div class="wrap">
+<h2 id="svc-h">{t["svc_h"]}</h2>
+<ul class="svc">
+{svc}
+</ul>
+<p class="small">{t["vax"]}</p>
+</div></section>
+
+<section id="contact" aria-labelledby="contact-h"><div class="wrap">
+<h2 id="contact-h">{t["contact_h"]}</h2>
+<dl class="contact">
+<dt>{t["addr_l"]}</dt>
+<dd>{t["addr"]}<br>{t["addr_zh_note"]}<br><span class="zh" lang="zh-Hant">台南市北區育德路467號</span><br>{t["near"]}<br><a href="{MAP}" target="_blank" rel="noopener">Google Maps</a></dd>
+<dt>{t["phone_l"]}</dt>
+<dd><a href="tel:+88662516086">+886-6-251-6086</a></dd>
+<dt>LINE</dt>
+<dd><a href="https://line.me/R/ti/p/@lhpedclinic" target="_blank" rel="noopener">@lhpedclinic</a><br>{t["line_note"]}</dd>
+<dt>Email</dt>
+<dd><a href="mailto:lhpedclinic@gmail.com">lhpedclinic@gmail.com</a></dd>
+</dl>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>{t["footer"]} <a href="/" hreflang="zh-Hant" lang="zh-Hant">{t["zh_link"]}</a></p>
+<p>© 2024–2026 立欣診所 LiHsin Clinic</p>
+</div></footer>
+
+<script>
+(function(){{
+ var L={i18n};
+ var SES=['MORNING','AFTERNOON','EVENING'];
+ function merge(list){{
+  var m={{}};
+  (list||[]).forEach(function(s){{
+   var c=m[s.session];
+   if(!c){{m[s.session]={{start:s.start,end:s.end}};return;}}
+   if(s.start<c.start)c.start=s.start; if(s.end>c.end)c.end=s.end;
+  }});
+  return m;
+ }}
+ function cell(m,k){{return m[k]?m[k].start+'–'+m[k].end:'—';}}
+ function sig(m){{return SES.map(function(k){{return cell(m,k);}}).join('|');}}
+ fetch('/notices/schedule.json',{{cache:'no-cache'}}).then(function(r){{return r.json();}}).then(function(d){{
+  var w=d.weekly||{{}};
+  var mf=[1,2,3,4,5].map(function(i){{return sig(merge(w[i]));}});
+  var allSame=mf.every(function(s){{return s===mf[0];}});
+  if(!allSame)return; /* 平日不一致時保留靜態表，避免誤導 */
+  var groups=[[L.days[0],merge(w[1])],[L.days[1],merge(w[6])],[L.days[2],merge(w[0])]];
+  var tb=document.querySelector('#hours-table tbody');
+  tb.innerHTML=groups.map(function(g){{
+   return '<tr><th scope="row">'+g[0]+'</th>'+SES.map(function(k){{return '<td>'+cell(g[1],k)+'</td>';}}).join('')+'</tr>';
+  }}).join('');
+  /* 未來 14 天與常態不同的日子 */
+  var ex=d.exceptions||{{}}, out=[];
+  var now=new Date(Date.now()+8*3600*1000); /* 台灣時間 */
+  for(var i=0;i<14;i++){{
+   var dt=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+i));
+   var key=dt.toISOString().slice(0,10);
+   if(!(key in ex))continue;
+   var dow=dt.getUTCDay(), em=merge(ex[key]);
+   if(sig(em)===sig(merge(w[dow])))continue;
+   var date=L.fmt==='ja'?(dt.getUTCMonth()+1)+'月'+dt.getUTCDate()+'日（'+L.wd[dow]+'）'
+                        :L.wd[dow]+', '+L.mon[dt.getUTCMonth()]+' '+dt.getUTCDate();
+   var desc=ex[key].length===0?L.closed:SES.filter(function(k){{return em[k];}}).map(function(k){{return L.cols[SES.indexOf(k)]+' '+cell(em,k);}}).join(L.fmt==='ja'?'、':', ');
+   out.push('<li>'+date+' — '+desc+'</li>');
+  }}
+  if(out.length){{var c=document.getElementById('chg');c.querySelector('ul').innerHTML=out.join('');c.style.display='block';}}
+ }}).catch(function(){{}});
+}})();
+</script>
+</body>
+</html>
+'''
+
+for k in T:
+    p = ROOT / k / "index.html"
+    p.parent.mkdir(exist_ok=True)
+    p.write_text(page(k), encoding="utf-8")
+    print("wrote", p)

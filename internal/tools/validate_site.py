@@ -274,7 +274,7 @@ HIDDEN_SELF_PROMO_PATTERNS = [
 EXEMPT = {
     # app.html 已於 2026-07-07 對齊 07-06 政策（lang=zh-Hant-TW、desc 75 字、og 同步），
     # 不再豁免，回歸與其他頁相同的完整檢查。
-    "lang":       {"404.html", "privacy.html", "offline.html"},
+    "lang":       {"404.html", "privacy.html", "offline.html", "en/index.html", "ja/index.html"},  # 2026-12-11 外語版首頁
     "twcard":     {"404.html", "privacy.html", "offline.html",
                    "game/game.html",
                    "members/nutrition/index.html"},  # 學員專區：noindex、不分享
