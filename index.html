@@ -1054,6 +1054,7 @@
 <!-- 醫療服務項目 Schema（協助 AI 精準理解各項服務）-->
 <noscript></noscript>
  <style>
+details.lang-switch>summary::-webkit-details-marker{display:none}
  /* ===== 行動版體驗優化 ===== */
 
  /* iOS Safari 字體大小不會因橫豎屏改變 */
@@ -2276,12 +2277,11 @@
  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg>
  官方臉書
  </a>
- <span class="text-gray-700 font-medium" style="white-space:nowrap;"><a href="/en/" hreflang="en" lang="en" class="hover:text-[#587449] transition">EN</a> ｜ <a href="/ja/" hreflang="ja" lang="ja" class="hover:text-[#587449] transition">日本語</a></span>
  <a href="tel:062516086" class="btn-primary px-6 py-3 rounded-full font-chinese font-medium">📞 電話掛號: 06-2516086</a>
  </div>
 
  <!-- Mobile Menu Button -->
- <span class="md:hidden flex items-center text-sm font-medium" style="margin-left:auto;margin-right:4px;white-space:nowrap;"><a href="/en/" hreflang="en" lang="en" class="text-[#587449] min-h-[44px] flex items-center" style="padding:0 6px;">EN</a><span class="text-gray-400" aria-hidden="true">｜</span><a href="/ja/" hreflang="ja" lang="ja" class="text-[#587449] min-h-[44px] flex items-center" style="padding:0 6px;">日本語</a></span>
+ <details class="lang-switch" style="position:relative;margin-left:auto;margin-right:6px;font-size:.95rem;"><summary aria-label="Language / 語言" style="list-style:none;cursor:pointer;display:flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border:1.5px solid #A8C69F;border-radius:9999px;color:#587449;font-weight:600;white-space:nowrap;">🌐 中文 <span aria-hidden="true" style="font-size:.7em;">▼</span></summary><div style="position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #dfe7da;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.12);overflow:hidden;z-index:60;min-width:130px;"><a href="/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page" style="display:block;padding:10px 16px;min-height:44px;color:#587449;text-decoration:none;white-space:nowrap;font-weight:700;background:#f0f7ed;">中文</a><a href="/en/" hreflang="en" lang="en" style="display:block;padding:10px 16px;min-height:44px;color:#587449;text-decoration:none;white-space:nowrap;">English</a><a href="/ja/" hreflang="ja" lang="ja" style="display:block;padding:10px 16px;min-height:44px;color:#587449;text-decoration:none;white-space:nowrap;">日本語</a></div></details>
  <button id="mobile-menu-btn" class="md:hidden text-3xl text-[#587449] min-w-[44px] min-h-[44px] flex items-center justify-center">
  ☰
  </button>

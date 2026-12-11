@@ -166,12 +166,9 @@ def page(k):
 
     def lang_nav():
         items = [("/", "中文", "zh-Hant"), ("/en/", "English", "en"), ("/ja/", "日本語", "ja")]
-        out = []
-        for href, label, hl in items:
-            cur = (hl == t["lang"])
-            a = f'<a href="{href}" hreflang="{hl}" lang="{hl}"' + (' aria-current="page" class="cur"' if cur else '') + f'>{label}</a>'
-            out.append(a)
-        return f'<nav class="langs" aria-label="{t["nav_label"]}">' + '<span aria-hidden="true">｜</span>'.join(out) + '</nav>'
+        cur = {"en": "English", "ja": "日本語"}[k]
+        li = "".join(f'<a href="{h}" hreflang="{l}" lang="{l}"' + (' aria-current="page" class="cur"' if l == t["lang"] else '') + f'>{x}</a>' for h, x, l in items)
+        return f'<details class="langs"><summary aria-label="Language / 語言">🌐 {cur} <span aria-hidden="true">▼</span></summary><div class="menu">{li}</div></details>'
 
     rows = [
         (t["days"][0], "08:00–12:00", "14:30–18:00", "18:30–21:30"),
@@ -233,10 +230,13 @@ header.top{{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 3p
 header.top .wrap{{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-top:.75rem;padding-bottom:.75rem;flex-wrap:wrap}}
 .brand{{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:#587449;font-weight:700}}
 .brand img{{width:36px;height:36px;object-fit:contain}}
-.langs{{font-size:.95rem;display:flex;align-items:center;gap:.25rem}}
-.langs a{{text-decoration:none;padding:.35rem .4rem;border-radius:6px;min-height:44px;display:inline-flex;align-items:center}}
-.langs a.cur{{font-weight:700;background:#f0f7ed}}
-.langs span{{color:#bbb}}
+.langs{{position:relative;font-size:.95rem}}
+.langs summary{{list-style:none;cursor:pointer;display:flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border:1.5px solid #A8C69F;border-radius:999px;color:#587449;font-weight:600;white-space:nowrap}}
+.langs summary::-webkit-details-marker{{display:none}}
+.langs summary span{{font-size:.7em}}
+.langs .menu{{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #dfe7da;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.12);overflow:hidden;z-index:30;min-width:130px}}
+.langs .menu a{{display:block;padding:10px 16px;min-height:44px;text-decoration:none;white-space:nowrap}}
+.langs .menu a.cur{{font-weight:700;background:#f0f7ed}}
 .hero{{background:linear-gradient(180deg,#f0f7ed,#fff);padding:2.5rem 0 2rem}}
 h1{{color:#587449;font-size:2.2rem;line-height:1.25;margin:0 0 .25rem}}
 .h1sub{{display:block;font-size:1.15rem;font-weight:600;color:#4a5b40;margin-top:.4rem}}
