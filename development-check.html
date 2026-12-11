@@ -331,6 +331,10 @@
     .item{break-inside:avoid}
     .about-tool{display:none}
   }
+/* 2026-12-11 桌機主選單不斷行：1280 以上完整選單；768–1279 只留電話鈕，其餘收進 ☰ */
+.site-nav .brand-link{flex-shrink:0}.site-nav .brand-name{white-space:nowrap}.nav-links a{white-space:nowrap}
+@media (min-width:768px) and (max-width:1279px){.site-nav .nav-links>:not(.nav-tel){display:none!important}.site-nav .nav-links{margin-left:auto;margin-right:10px}.site-nav .nav-burger{display:flex}}
+@media (min-width:1280px){.site-nav .nav-inner{max-width:none}.nav-links{gap:16px;margin-left:24px}.nav-links a{font-size:15px}}
 </style>
 <script type="application/ld+json">
 {
