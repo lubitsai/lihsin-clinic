@@ -24,8 +24,13 @@ jobs:
         run: |
           BASE="https://lhpedclinic.com.tw"
           fail=0
+          # 2026-12-11：網路瞬斷防呆。12-10 一次 curl 逾時(exit 28)在 bash -e 下直接中斷整支檢查;
+          # 12-11 一次抓頁失敗讓內容哨兵回 0 而誤報 FAIL(2 分鐘後下一輪全綠)。
+          # 本檔所有 curl 都經過這個包裝:逾時／連線失敗時最多重試 2 次。只重試網路層錯誤,
+          # 不改任何預期狀態碼或內容判準(404／301 在 curl 眼中是成功,不會被重試)。
+          curl() { command curl --retry 2 --retry-delay 5 --retry-connrefused "$@"; }
           check() {  # $1=path $2=expected_code
-            out=$(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" --max-time 20 "$BASE$1")
+            out=$(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" --max-time 20 "$BASE$1" || true)
             code="${out%% *}"; loc="${out#* }"
             if [ "$code" = "$2" ]; then mark="OK  "; else mark="FAIL"; fail=1; fi
             printf "%s  %-3s (expect %s)  %-45s %s\n" "$mark" "$code" "$2" "$1" "$loc"
@@ -33,7 +38,7 @@ jobs:
           echo "=== 內部檔案攔截(應 404)==="
           check_gone() {  # $1=path;跟隨轉址後最終須為 404(如 /health/README.md
                           # 已刪檔,經 §4 通用規則 301 至不存在的 .html 再 404)
-            code=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 20 "$BASE$1")
+            code=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 20 "$BASE$1" || true)
             if [ "$code" = "404" ]; then mark="OK  "; else mark="FAIL"; fail=1; fi
             printf "%s  %-3s (expect 404 final)  %s\n" "$mark" "$code" "$1"
           }
@@ -98,7 +103,7 @@ jobs:
             if [ "$cs" -ge 1 ]; then echo "OK    無斜線 /$d 的 canonical 指向 /$d/"; else echo "FAIL  無斜線 /$d 未見指向 /$d/ 的 canonical——雙版本收斂前提失效"; fail=1; fi
           done
           check_final_200() {  # $1=path 跟隨轉址後須為 200(兼作迴圈偵測)
-            code=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 20 "$BASE$1")
+            code=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 20 "$BASE$1" || true)
             if [ "$code" = "200" ]; then mark="OK  "; else mark="FAIL"; fail=1; fi
             printf "%s  %-3s (expect 200 final)  %s\n" "$mark" "$code" "$1"
           }
@@ -769,7 +774,7 @@ jobs:
           # 家長看到的內容一字不差,沒有任何人會發現,只能靠這裡回報。
           # 上面的 200 檢查盯「頁還在」,以下兩條盯「本批補的實體層還在」。
           # ⚠️ 若日後刻意改這些 schema 或措辭,請連同本檢查一起改,不要直接刪掉。
-          at=$(curl -s --max-time 20 "$BASE/services/allergy-testing.html")
+          at=$(curl -s --max-time 20 "$BASE/services/allergy-testing.html" || true)
           atm=$(printf '%s' "$at" | grep -c 'MedicalTest' || true)
           atr=$(printf '%s' "$at" | grep -c 'relatedLink' || true)
           if [ "$atm" -ge 1 ] && [ "$atr" -ge 1 ]; then echo "OK    過敏原檢測頁實體層已上線(MedicalTest × $atm、relatedLink × $atr)"; else echo "FAIL  過敏原檢測頁實體層未見(MedicalTest × $atm、relatedLink × $atr)——JSON-LD 疑遭舊版覆蓋"; fail=1; fi
@@ -833,7 +838,7 @@ jobs:
           # 全部消失、SEO 層靜默歸零,不會有任何人發現。
           # 刻意盯「結構」而非可見文案:canonical 與 JSON-LD 不隨文案改寫變動,維護成本低;
           # 兩者任一消失即 FAIL。單次 curl 合併判定。
-          gp=$(curl -s --max-time 20 "$BASE/game/")
+          gp=$(curl -s --max-time 20 "$BASE/game/" || true)
           gc=$(printf '%s' "$gp" | grep -c 'rel="canonical"' || true)
           gj=$(printf '%s' "$gp" | grep -c 'application/ld+json' || true)
           if [ "$gc" -ge 1 ] && [ "$gj" -ge 1 ]; then echo "OK    遊戲頁 SEO 層已上線(canonical × $gc、JSON-LD × $gj)"; else echo "FAIL  遊戲頁 SEO 層未見(canonical × $gc、JSON-LD × $gj)——/game/ 疑遭舊版純 iframe 外框覆蓋"; fail=1; fi
