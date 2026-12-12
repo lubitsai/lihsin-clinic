@@ -518,6 +518,16 @@ jobs:
           check /health/swallowing-pills.html 200
           check /images/swallowing-pills-infographic.jpg 200
           check /health/stiff-neck-low-back-pain.html 200
+          check /health/child-head-injury.html 200
+          check /health/adult-headache-dizziness.html 200
+          check /health/conjunctivitis-stye.html 200
+          check /health/child-sore-throat-antibiotics.html 200
+          check /health/swallowed-objects.html 200
+          check /health/diaper-rash.html 200
+          check /health/cradle-cap.html 200
+          check /health/paronychia-impetigo.html 200
+          check /health/japanese-encephalitis-vaccine.html 200
+          check /health/hepatitis-a-vaccine.html 200
           check /health/nasolacrimal-duct-obstruction.html 200
           check /images/nasolacrimal-duct-obstruction-infographic.jpg 200
           check /health/yellow-mucus-antibiotics.html 200
@@ -1475,6 +1485,36 @@ jobs:
           # 2026-12-08：衛教文「黑色棘皮症」新頁的速覽句（純中文；防呆 17：改寫時同批改本檢查）
           an1=$(curl -s --max-time 20 "$BASE/health/acanthosis-nigricans.html" | grep -c '跟有沒有洗乾淨無關' || true)
           if [ "$an1" -ge 1 ]; then echo "OK    黑色棘皮症衛教文已上線"; else echo "FAIL  /health/acanthosis-nigricans.html 未見『跟有沒有洗乾淨無關』——12-08 新頁內文疑未上線或已回退"; fail=1; fi
+          # 2026-12-12：衛教文「孩子撞到頭」新頁（純中文；防呆 17：改寫時同批改本檢查）
+          nb0=$(curl -s --max-time 20 "$BASE/health/child-head-injury.html" | grep -c '睡著後看看呼吸和臉色是否正常' || true)
+          if [ "$nb0" -ge 1 ]; then echo "OK    孩子撞到頭衛教文已上線"; else echo "FAIL  /health/child-head-injury.html 未見『睡著後看看呼吸和臉色是否正常』——12-12 新頁內文疑未上線或已回退"; fail=1; fi
+          # 2026-12-12：衛教文「成人頭痛、頭暈」新頁（純中文；防呆 17：改寫時同批改本檢查）
+          nb1=$(curl -s --max-time 20 "$BASE/health/adult-headache-dizziness.html" | grep -c '頭的兩側或整圈有壓迫感、緊緊的' || true)
+          if [ "$nb1" -ge 1 ]; then echo "OK    成人頭痛、頭暈衛教文已上線"; else echo "FAIL  /health/adult-headache-dizziness.html 未見『頭的兩側或整圈有壓迫感、緊緊的』——12-12 新頁內文疑未上線或已回退"; fail=1; fi
+          # 2026-12-12：衛教文「結膜炎與針眼」新頁（純中文；防呆 17：改寫時同批改本檢查）
+          nb2=$(curl -s --max-time 20 "$BASE/health/conjunctivitis-stye.html" | grep -c '從內眼角往外擦掉眼屎，擦一次換一塊' || true)
+          if [ "$nb2" -ge 1 ]; then echo "OK    結膜炎與針眼衛教文已上線"; else echo "FAIL  /health/conjunctivitis-stye.html 未見『從內眼角往外擦掉眼屎，擦一次換一塊』——12-12 新頁內文疑未上線或已回退"; fail=1; fi
+          # 2026-12-12：衛教文「孩子喉嚨痛、扁桃腺發炎」新頁（純中文；防呆 17：改寫時同批改本檢查）
+          nb3=$(curl -s --max-time 20 "$BASE/health/child-sore-throat-antibiotics.html" | grep -c '扁桃腺化膿，不一定是細菌' || true)
+          if [ "$nb3" -ge 1 ]; then echo "OK    孩子喉嚨痛、扁桃腺發炎衛教文已上線"; else echo "FAIL  /health/child-sore-throat-antibiotics.html 未見『扁桃腺化膿，不一定是細菌』——12-12 新頁內文疑未上線或已回退"; fail=1; fi
+          # 2026-12-12：衛教文「孩子吞到東西、誤食」新頁（純中文；防呆 17：改寫時同批改本檢查）
+          nb4=$(curl -s --max-time 20 "$BASE/health/swallowed-objects.html" | grep -c '鈕扣電池卡在食道時會放電' || true)
+          if [ "$nb4" -ge 1 ]; then echo "OK    孩子吞到東西、誤食衛教文已上線"; else echo "FAIL  /health/swallowed-objects.html 未見『鈕扣電池卡在食道時會放電』——12-12 新頁內文疑未上線或已回退"; fail=1; fi
+          # 2026-12-12：衛教文「尿布疹」新頁（純中文；防呆 17：改寫時同批改本檢查）
+          nb5=$(curl -s --max-time 20 "$BASE/health/diaper-rash.html" | grep -c '下次換尿布時只擦掉髒的部分' || true)
+          if [ "$nb5" -ge 1 ]; then echo "OK    尿布疹衛教文已上線"; else echo "FAIL  /health/diaper-rash.html 未見『下次換尿布時只擦掉髒的部分』——12-12 新頁內文疑未上線或已回退"; fail=1; fi
+          # 2026-12-12：衛教文「乳痂（嬰兒脂漏性皮膚炎）」新頁（純中文；防呆 17：改寫時同批改本檢查）
+          nb6=$(curl -s --max-time 20 "$BASE/health/cradle-cap.html" | grep -c '油留在頭皮上反而容易再結痂' || true)
+          if [ "$nb6" -ge 1 ]; then echo "OK    乳痂（嬰兒脂漏性皮膚炎）衛教文已上線"; else echo "FAIL  /health/cradle-cap.html 未見『油留在頭皮上反而容易再結痂』——12-12 新頁內文疑未上線或已回退"; fail=1; fi
+          # 2026-12-12：衛教文「甲溝炎與膿痂疹」新頁（純中文；防呆 17：改寫時同批改本檢查）
+          nb7=$(curl -s --max-time 20 "$BASE/health/paronychia-impetigo.html" | grep -c '破掉後結成像蜂蜜一樣的黃色痂' || true)
+          if [ "$nb7" -ge 1 ]; then echo "OK    甲溝炎與膿痂疹衛教文已上線"; else echo "FAIL  /health/paronychia-impetigo.html 未見『破掉後結成像蜂蜜一樣的黃色痂』——12-12 新頁內文疑未上線或已回退"; fail=1; fi
+          # 2026-12-12：衛教文「日本腦炎疫苗」新頁（純中文；防呆 17：改寫時同批改本檢查）
+          nb8=$(curl -s --max-time 20 "$BASE/health/japanese-encephalitis-vaccine.html" | grep -c '豬是病毒主要的增幅宿主' || true)
+          if [ "$nb8" -ge 1 ]; then echo "OK    日本腦炎疫苗衛教文已上線"; else echo "FAIL  /health/japanese-encephalitis-vaccine.html 未見『豬是病毒主要的增幅宿主』——12-12 新頁內文疑未上線或已回退"; fail=1; fi
+          # 2026-12-12：衛教文「A 型肝炎疫苗」新頁（純中文；防呆 17：改寫時同批改本檢查）
+          nb9=$(curl -s --max-time 20 "$BASE/health/hepatitis-a-vaccine.html" | grep -c '幼兒感染多半沒有症狀，卻可能把病毒傳給家人' || true)
+          if [ "$nb9" -ge 1 ]; then echo "OK    A 型肝炎疫苗衛教文已上線"; else echo "FAIL  /health/hepatitis-a-vaccine.html 未見『幼兒感染多半沒有症狀，卻可能把病毒傳給家人』——12-12 新頁內文疑未上線或已回退"; fail=1; fi
           # 2026-12-11：衛教文「落枕、閃到腰」新頁的居家段（純中文；防呆 17：改寫時同批改本檢查）
           sn1=$(curl -s --max-time 20 "$BASE/health/stiff-neck-low-back-pain.html" | grep -c '落枕時不要用力扳脖子' || true)
           if [ "$sn1" -ge 1 ]; then echo "OK    落枕閃到腰衛教文已上線"; else echo "FAIL  /health/stiff-neck-low-back-pain.html 未見『落枕時不要用力扳脖子』——12-11 新頁內文疑未上線或已回退"; fail=1; fi
