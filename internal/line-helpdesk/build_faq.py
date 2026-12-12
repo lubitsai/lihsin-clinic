@@ -103,7 +103,8 @@ def present(row, kb):
     if PRICE.search(core.normalize(row['title'])) and row.get('path') != STATUTORY_COPAY_PATH:   # 院長 2026-11-18：健保署法定部分負擔可答，限此頁
         return '費用依項目與當日狀況不同，' + CONTACT
     text, all_text = row['answer'], row['title'] + row['answer']
-    if re.search('疫苗|接種', all_text) and not ('仿單' in all_text and '醫師評估' in all_text
+    ja = re.search('[\u3041-\u3096\u30a1-\u30fa]', all_text)  # 平假名／片假名字母，不含中文也用的「・」「ー」   # search.js present()：日文題不接中文提醒（2026-12-12）
+    if not ja and re.search('疫苗|接種', all_text) and not ('仿單' in all_text and '醫師評估' in all_text
             and re.search('來電|LINE', all_text) and re.search('暫緩|急性', all_text)):
         text += '\n\n' + VACCINE_NOTE
     if COVID.search(core.normalize(all_text)):

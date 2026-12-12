@@ -293,7 +293,9 @@ export function createAssistant(kb) {
     if (PRICE.test(normalize(row.title)) && row.path !== STATUTORY_COPAY_PATH) return '費用依項目與當日狀況不同，' + CONTACT;
     let text = row.answer;
     const all = row.title + row.answer;
-    if (/疫苗|接種/.test(all) && !(/仿單/.test(all) && /醫師評估/.test(all) && /來電|LINE/.test(all) && /暫緩|急性/.test(all))) text += '\n\n' + VACCINE_NOTE;
+    // 日文題（/ja/ 外語頁 FAQ）不接中文提醒：「予防接種」含「接種」會誤觸（2026-12-12）
+    const ja = /[\u3041-\u3096\u30a1-\u30fa]/.test(all); // 平假名／片假名字母，不含中文也用的「・」「ー」
+    if (!ja && /疫苗|接種/.test(all) && !(/仿單/.test(all) && /醫師評估/.test(all) && /來電|LINE/.test(all) && /暫緩|急性/.test(all))) text += '\n\n' + VACCINE_NOTE;
     if (COVID.test(normalize(all))) text += '\n\n' + COVID_NOTE;
     // 答案寫「公費…免費」的題，補上掛號費說明，免得家長到櫃檯才知道要付掛號費
     if (pub && /公費/.test(all) && /免費/.test(row.answer) && /疫苗|接種/.test(all)) text += '\n\n' + pub;

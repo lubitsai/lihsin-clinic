@@ -1,3 +1,9 @@
+2026-12-12 第二版 2.98（題庫重產：英日外語 FAQ＋12/10～12/12 新內容；日文題不接中文接種提醒；程式同 2.97；取代未部署的 2.97）
+- LINE unittest 完整版（requirements.lock.txt）：129 項全過（新增 test_japanese_answers_get_no_chinese_vaccine_note）。
+- sync_assistants.py：官網 412 項、一致性比對 627 句全部一致；validate_site 通過（WARN 1＝/en/ description 192 字，12-11b 已核可）。
+- --ask「What should I bring to my first visit?」「はじめての受診で持っていくものは？」兩邊皆命中對應外語題，日文答案無中文提醒。
+- 未對真實 Google Cloud／LINE 執行；尚未部署。
+
 2026-12-10 第二版 2.97（提醒訂閱／分眾標籤：家長自選 6 個標籤、封鎖即刪除、員工 /客服 分眾 看人數與建立受眾；SUBSCRIBE_MODE；main.py 有改；取代未部署的 2.96）
 - LINE unittest 完整版（requirements.lock.txt）：128 項全過（新增 SegmentTests 8 項）。
 - sync_assistants.py --check：官網 409 assertions 全過；LINE 128 項全過；一致性比對 573 句全部一致；validate_site 通過（core.py 與題庫未改）。
