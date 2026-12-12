@@ -285,6 +285,8 @@ def build(kb_bytes, aliases, overrides=None):
                  'reviewed_at': kb['reviewed_at'], 'site': kb['site'],
                  'counts': {k: sum(i['kind'] == k for i in items) for k in ('faq', 'ops', 'notice', 'navigation')}},
         'replies': replies,
+        'replies_intl': {k: v for k, v in json.loads((ROOT / 'replies_intl.json').read_text(encoding='utf-8')).items()
+                         if not k.startswith('_')},   # 院長 2026-12-12 核可的英日固定回覆
         'prices': prices,
         'schedule': {'weekly': kb['schedule']['weekly'], 'exceptions': kb['schedule']['exceptions'],
                      'legend': '，'.join(f'{n.strip()[0]}＝{n.strip()}' for n in re.split('[（(]', fx['醫師'])[0].split('、'))},

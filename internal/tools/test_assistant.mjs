@@ -33,6 +33,10 @@ kind('2個月大發燒', 'urgent');
 kind('孩子發燒抽筋', 'urgent');
 kind('我叫王小明，孩子抽搐', 'urgent'); // 急症壓過個資
 kind('高燒不退', 'soon');
+// 英日文急症（院長 2026-12-12 核可外語三系統對照稿 §1-3；LINE core.py 同一組）
+for (const q of ["My baby can't breathe", 'she is not breathing', 'his lips are turning blue', 'having a seizure',
+  'My 2 months old has a fever', 'I want to die', '息ができない', 'けいれんしています', '生後2ヶ月で熱があります', '死にたい']) kind(q, 'urgent');
+for (const q of ['Do you have a fitting room?', 'Is the clinic open on Sunday?']) { n++; assert.notEqual(ask(q).kind, 'urgent', q); }
 
 // ── 個資（第 13、14 條） ──
 kind('A123456789', 'privacy');
