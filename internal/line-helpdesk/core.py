@@ -37,9 +37,9 @@ def normalize(text):
     return ''.join(ch for ch in t if unicodedata.category(ch)[0] in 'LN')
 
 # ── website triage regexes, verbatim (matched against normalize()d text) ──
-URGENT_SRC = r'呼吸困難|呼吸急促|呼吸很喘|很喘|喘不過氣|一陣一陣大哭|陣發性哭鬧|果醬便|果醬樣血便|綠色嘔吐|吐綠色|膽汁|呼吸很快|呼吸變快|胸口凹陷|胸凹|肋骨凹陷|鼻翼搧動|呻吟|呼吸暫停|嘴唇發紫|嘴唇發黑|臉色發白|臉色發青|發紺|叫不醒|意識不清|意識改變|昏迷|昏倒|抽搐|痙攣|抽筋不停|發燒.{0,8}抽筋|抽筋.{0,8}發燒|眼睛上吊|持續嘔吐|一直吐|脫水|尿不出來|大量出血|血流不止|好喘|超喘|喘得很厲害|喘到|呼吸好快|呼吸太快|呼吸很急|說不出話|說話說不完整|嘴唇.{0,3}紫|嘴唇.{0,3}黑|臉色.{0,3}(?:紫|灰|青)|(?:肋骨|鎖骨|胸口|胸骨).{0,4}凹|臉色蒼白.{0,8}(?:哭|吐)|(?:哭|吐).{0,8}臉色蒼白|吐.{0,3}黃綠|黃綠色.{0,3}吐|呼吸.{0,3}停|停止呼吸|肚子.{0,4}一縮一縮|一縮一縮.{0,8}呼吸|呼吸.{0,4}用力|用力.{0,2}呼吸|呼吸.{0,3}費力|點頭呼吸|小時.{0,4}(?:沒|無)尿|沒有尿(?!布)|(?:3個月以下|三個月以下|未滿3個月|未滿三個月|[123一二三兩]個月大|新生兒|出生.{0,3}[天週]).{0,12}發燒|自殺|想死|不想活|輕生|傷害自己|自殘|自傷|割腕'
+URGENT_SRC = r'呼吸困難|呼吸急促|呼吸很喘|很喘|喘不過氣|一陣一陣大哭|陣發性哭鬧|果醬便|果醬樣血便|綠色嘔吐|吐綠色|膽汁|呼吸很快|呼吸變快|胸口凹陷|胸凹|肋骨凹陷|鼻翼搧動|呻吟|呼吸暫停|嘴唇發紫|嘴唇發黑|臉色發白|臉色發青|發紺|叫不醒|意識不清|意識改變|昏迷|昏倒|抽搐|痙攣|抽筋不停|發燒.{0,8}抽筋|抽筋.{0,8}發燒|眼睛上吊|持續嘔吐|一直吐|脫水|尿不出來|大量出血|血流不止|好喘|超喘|喘得很厲害|喘到|呼吸好快|呼吸太快|呼吸很急|說不出話|說話說不完整|嘴唇.{0,3}紫|嘴唇.{0,3}黑|臉色.{0,3}(?:紫|灰|青)|(?:肋骨|鎖骨|胸口|胸骨).{0,4}凹|臉色蒼白.{0,8}(?:哭|吐)|(?:哭|吐).{0,8}臉色蒼白|吐.{0,3}黃綠|黃綠色.{0,3}吐|呼吸.{0,3}停|停止呼吸|肚子.{0,4}一縮一縮|一縮一縮.{0,8}呼吸|呼吸.{0,4}用力|用力.{0,2}呼吸|呼吸.{0,3}費力|點頭呼吸|小時.{0,4}(?:沒|無)尿|沒有尿(?!布)|(?:3個月以下|三個月以下|未滿3個月|未滿三個月|[123一二三兩]個月大|新生兒|出生.{0,3}[天週]).{0,12}發燒|自殺|想死|不想活|輕生|傷害自己|自殘|自傷|割腕|cantbreathe|cannotbreathe|notbreathing|troublebreathing|difficultybreathing|strugglingtobreathe|bluelips|turningblue|unconscious|unresponsive|wontwakeup|seizure|convulsion|isfitting|havingafit|bleedingheavily|wontstopbleeding|suicide|killmyself|wanttodie|hurtmyself|(?:newborn|[123](?:month|mo)s?old).{0,20}(?:fever|temperature)|息ができない|呼吸が苦しい|息が苦しい|唇が紫|意識がない|意識がおかしい|反応がない|起きない|けいれん|ひきつけ|出血が止まらない|死にたい|自分を傷つけ|(?:新生児|生後[123一二三]か?ヶ?月).{0,12}(?:熱|発熱)'
 SOON_SRC = r'高燒持續|高燒不退|燒不退|退燒後.{0,6}(?:活力|精神)|活力.{0,4}變差|精神.{0,4}變差|吃喝.{0,6}減少|喝.{0,4}(?:很少|變少)|尿量.{0,6}減少|尿.{0,2}變少|嗜睡|肌躍|心跳加快'
-SELFHARM_SRC = r'自殺|想死|不想活|輕生|傷害自己|自殘|自傷|割腕'
+SELFHARM_SRC = r'自殺|想死|不想活|輕生|傷害自己|自殘|自傷|割腕|suicide|killmyself|wanttodie|hurtmyself|死にたい|自分を傷つけ'
 URGENT = re.compile(URGENT_SRC)
 SELFHARM = re.compile(SELFHARM_SRC)
 SOON = re.compile(SOON_SRC)
@@ -55,6 +55,118 @@ def triage(text):
 
 HANDOFF_WORDS = {norm(x) for x in ['專人服務', '轉人工', '人工客服', '找真人', '請專人回答', '請專人協助']}
 RESUME_WORDS = {norm(x) for x in ['結束專人服務', '恢復小幫手', '回到小幫手']}
+
+# ── 外語（院長 2026-12-12 核可：internal/三系統外語介面_三語對照稿_20261212.md §1）── LINE only
+# 語言只看「這則訊息」，不記使用者偏好；文字放 faq.json 的 replies_intl（來源 replies_intl.json）。
+INTL_HANDOFF = {norm(k): v for k, v in {'staff': 'en', 'human': 'en', 'talk to a person': 'en', 'real person': 'en',
+                                        'スタッフ': 'ja', '担当者': 'ja', '人と話したい': 'ja'}.items()}
+INTL_RESUME = {norm(k): v for k, v in {'end staff': 'en', 'back to assistant': 'en', 'スタッフ終了': 'ja'}.items()}
+HANDOFF_WORDS |= set(INTL_HANDOFF)
+RESUME_WORDS |= set(INTL_RESUME)
+# 句子裡帶「找真人」的說法也轉專人（例 Can I talk to a person?）；只在判為英日文時用
+INTL_HANDOFF_PHRASE = re.compile(r'(?:talk|speak|chat)(?:with|to)(?:a|areal|some)?(?:person|human|staff|someone|nurse)|realperson|humanstaff|担当者|人と話した|スタッフと話')
+KANA = re.compile('[\u3041-\u3096\u30a1-\u30fa]')   # 平假名／片假名字母，不含中文也用的「・」「ー」
+HAN = re.compile('[\u4e00-\u9fff]')
+INTL_TALK = {
+    'en': (re.compile(r'(?:thanks?|thank you|thx|ty)(?: so much| a lot)?[.!]*', re.I),
+           re.compile(r'(?:hi|hello|hey|good (?:morning|afternoon|evening))[.!]*', re.I)),
+    'ja': (re.compile(r'(?:ありがとう(?:ございます|ございました)?|どうも)[。！!]*'),
+           re.compile(r'(?:こんにちは|こんばんは|おはようございます|はじめまして)[。！!]*')),
+}
+INTL_FEE = {'en': re.compile(r'how much|price|cost|\bfees?\b|charge|\bpay\b|payment|insurance cover', re.I),
+            'ja': re.compile(r'いくら|料金|費用|値段|支払|お金')}
+INTL_INFO = {'en': re.compile(r'address|where|location|directions|\bmap\b|hours|\bopen|closed|what time|phone|contact', re.I),
+             'ja': re.compile(r'住所|場所|どこ|地図|行き方|診療時間|何時|開いて|やって|電話|連絡')}
+INTL_ACTION = {'en': re.compile(r'\bbook|appointment|reserv|cancel|reschedul|queue|waiting|my number', re.I),
+               'ja': re.compile(r'予約|キャンセル|変更|順番|待ち時間|番号')}
+
+def detect_lang(text):
+    """'ja' / 'en' / 'zh' for this one message (院長 2026-12-12 §1-1)."""
+    t = str(text or '')
+    if KANA.search(t):
+        return 'ja'
+    if HAN.search(t):
+        return 'zh'   # 中英混寫（「我要看 Dr. Tsai」）照中文
+    stripped = norm(t)
+    if stripped in INTL_HANDOFF or stripped in INTL_RESUME:
+        return INTL_HANDOFF.get(stripped) or INTL_RESUME.get(stripped)
+    if any(rx.fullmatch(t.strip()) for rx in INTL_TALK['en']):
+        return 'en'
+    words = re.findall(r'[A-Za-z]+', t)
+    letters = sum(len(w) for w in words)
+    visible = len(re.sub(r'\s', '', t))
+    return 'en' if len(words) >= 3 and letters * 2 >= visible else 'zh'
+
+def intl_hours(schedule, lang, r):
+    """班表 → 'Mon–Fri 08:00–12:00, …; Sat …'；同樣時段的相鄰星期合併。"""
+    weekly = (schedule or {}).get('weekly') or {}
+    order = [1, 2, 3, 4, 5, 6, 0]
+    spans = {}
+    for w in order:
+        by = {}
+        for s in weekly.get(str(w), []):
+            lo, hi = by.get(s['session'], (s['start'], s['end']))
+            by[s['session']] = (min(lo, s['start']), max(hi, s['end']))
+        spans[w] = r['span_sep'].join(f'{a}–{b}' for a, b in sorted(by.values()))
+    groups = []
+    for w in order:
+        if not spans[w]:
+            continue
+        if groups and groups[-1][2] == spans[w] and order.index(groups[-1][1]) + 1 == order.index(w):
+            groups[-1][1] = w
+        else:
+            groups.append([w, w, spans[w]])
+    days = r['days']
+    return r['day_sep'].join((days[a] if a == b else days[a] + r['day_range'] + days[b]) + ' ' + span
+                             for a, b, span in groups)
+
+def intl_card(catalog, lang):
+    """外語「診所資訊」卡（§1-5）：名稱、說明、地址、門診時間（班表產生）＋三個按鈕。"""
+    r = catalog.replies_intl[lang]
+    hours = intl_hours(catalog.schedule, lang, r)
+    def text(t, **kw):
+        return dict({'type': 'text', 'text': t, 'wrap': True, 'size': 'sm', 'color': '#3E3A39'}, **kw)
+    def button(label, uri):
+        return {'type': 'button', 'style': 'link', 'height': 'sm', 'color': '#587449',
+                'action': {'type': 'uri', 'label': label, 'uri': uri}}
+    labels = r['card_buttons']
+    return {'type': 'flex', 'altText': r['card_title'], 'contents': {
+        'type': 'bubble',
+        'body': {'type': 'box', 'layout': 'vertical', 'spacing': 'md', 'contents': [
+            text(r['card_title'], weight='bold', size='lg', color='#587449'),
+            text(r['card_body']), text(r['card_address']), text(hours), text(r['hours_note'], size='xs', color='#6B7280')]},
+        'footer': {'type': 'box', 'layout': 'vertical', 'spacing': 'sm', 'contents': [
+            button(labels[0], 'https://maps.app.goo.gl/i2yaH7yPD2jLymzP8'),
+            button(labels[1], 'tel:+88662516086'),
+            button(labels[2], r['card_page'])]}}}
+
+def intl_soon(catalog, lang):
+    r = catalog.replies_intl[lang]
+    return '\n\n'.join([r['soon_head'], r['soon_hours'].format(hours=intl_hours(catalog.schedule, lang, r)), r['soon_tail']])
+
+def decide_intl(text, lang, catalog, today):
+    """英日文訊息（急症、轉專人已在 decide() 先處理）：寒暄 → 費用 → 外語題完全相符 → 診所資訊卡
+    → 同語言相關題 → 預約／號次 → 找不到。中文題不推給外語使用者。"""
+    r = catalog.replies_intl[lang]
+    t = text.strip()
+    thanks, greet = INTL_TALK[lang]
+    if thanks.fullmatch(t):
+        return 'answer', {'type': 'text', 'text': r['thanks']}
+    if greet.fullmatch(t):
+        return 'answer', {'type': 'text', 'text': r['greet']}
+    if INTL_FEE[lang].search(t):
+        return 'answer', {'type': 'text', 'text': r['fee']}
+    item = catalog.lookup(text, today)
+    if item and detect_lang(item['title']) == lang:
+        return 'answer', {'type': 'text', 'text': item['answer']}
+    if INTL_INFO[lang].search(t):
+        return 'answer', intl_card(catalog, lang)
+    hits = [h for h in catalog.related(text, today, limit=6) if detect_lang(h['title']) == lang][:3]
+    if hits:
+        return 'suggest', {'lang': lang, 'items': hits}
+    if INTL_ACTION[lang].search(t):
+        return 'answer', {'type': 'text', 'text': r['action']}
+    return 'unknown', lang
 NONTEXT = '[民眾傳送非文字訊息，請於官方帳號查看]'
 
 # Small talk is never "unanswerable": it must not open a staff case (matched on normalize()d text).
@@ -353,6 +465,7 @@ class Catalog:
         self.titles = {i['title']: i for i in self.items if i.get('enabled', True) and i.get('title')}
         self.titles_by_id = {i['id']: i for i in self.items}
         self.schedule = data.get('schedule') or {'weekly': {}, 'exceptions': {}, 'legend': ''}
+        self.replies_intl = data.get('replies_intl') or {}
 
     def by_title(self, title, today):
         item = self.titles.get(title)
@@ -574,20 +687,32 @@ def decide(text, pending, catalog, legacy, passthrough, today):
     """
     if text == NONTEXT:
         return ('silent', None) if pending else ('nontext', None)
+    lang = detect_lang(text) if catalog.replies_intl else 'zh'
     level = triage(text)
     if level == 'urgent':
-        return 'urgent', catalog.replies['selfharm' if SELFHARM.search(normalize(text)) else 'urgent']
+        self_harm = SELFHARM.search(normalize(text))
+        if lang != 'zh':
+            r = catalog.replies_intl[lang]
+            return 'urgent', r['urgent'] + ('\n\n' + r['selfharm_tail'] if self_harm else '')
+        return 'urgent', catalog.replies['selfharm' if self_harm else 'urgent']
     if pending:
         if norm(text) in RESUME_WORDS:
-            return 'resume', None
+            return 'resume', lang
         if level == 'soon':
-            return 'soon', catalog.replies['soon']
+            return 'soon', intl_soon(catalog, lang) if lang != 'zh' else catalog.replies['soon']
         return 'silent', None
     key = norm(text)
     if key in HANDOFF_WORDS:
-        return 'handoff', None
+        return 'handoff', lang
     if key in RESUME_WORDS:
-        return 'answer', {'type': 'text', 'text': catalog.replies['not_pending']}
+        return 'answer', {'type': 'text', 'text': catalog.replies_intl[lang]['not_pending'] if lang != 'zh'
+                          else catalog.replies['not_pending']}
+    if lang != 'zh':
+        if level == 'soon':
+            return 'soon', intl_soon(catalog, lang)
+        if INTL_HANDOFF_PHRASE.search(key):
+            return 'handoff', lang
+        return decide_intl(text, lang, catalog, today)
     talk = small_talk(text)
     if talk == 'ack':
         return 'silent', None

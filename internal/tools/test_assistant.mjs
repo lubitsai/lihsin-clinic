@@ -33,6 +33,10 @@ kind('2個月大發燒', 'urgent');
 kind('孩子發燒抽筋', 'urgent');
 kind('我叫王小明，孩子抽搐', 'urgent'); // 急症壓過個資
 kind('高燒不退', 'soon');
+// 英日文急症（院長 2026-12-12 核可外語三系統對照稿 §1-3；LINE core.py 同一組）
+for (const q of ["My baby can't breathe", 'she is not breathing', 'his lips are turning blue', 'having a seizure',
+  'My 2 months old has a fever', 'I want to die', '息ができない', 'けいれんしています', '生後2ヶ月で熱があります', '死にたい']) kind(q, 'urgent');
+for (const q of ['Do you have a fitting room?', 'Is the clinic open on Sunday?']) { n++; assert.notEqual(ask(q).kind, 'urgent', q); }
 
 // ── 個資（第 13、14 條） ──
 kind('A123456789', 'privacy');
@@ -345,4 +349,12 @@ n++; assert(!ask('點滴多少錢', '2026-11-30').blocks.some((b) => b.type === 
 kind('2個月大的嬰仔咧燒', 'urgent');
 kind('今仔日有看無', 'schedule');
 kind('掛號愛按怎', 'results');
+// 外語頁 FAQ（2026-12-12）：日文「予防接種」不得接中文接種提醒；中文疫苗題照接
+{
+  const jaRow = JSON.stringify(createAssistant(live).ask('はじめての受診で持っていくものは？', DAY));
+  n++; assert(jaRow.includes('予防接種記録'), '日文初診題要找得到');
+  n++; assert(!jaRow.includes('接種提醒'), '日文答案不接中文接種提醒');
+  const zh = JSON.stringify(createAssistant(live).ask('水痘疫苗要打幾劑', DAY));
+  n++; assert(zh.includes('接種提醒') || zh.includes('仿單'), '中文疫苗題仍有但書');
+}
 console.log(`✓ ${n} assertions passed`);

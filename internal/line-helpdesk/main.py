@@ -14,7 +14,7 @@ from urllib.error import HTTPError
 from zoneinfo import ZoneInfo
 
 from google.cloud import firestore
-from core import Catalog, NONTEXT, RESUME_WORDS, decide, norm
+from core import Catalog, NONTEXT, RESUME_WORDS, decide, detect_lang, norm
 
 ROOT = Path(__file__).parent
 CATALOG = Catalog(json.loads((ROOT / 'faq.json').read_text(encoding='utf-8')))
@@ -22,6 +22,9 @@ LEGACY = json.loads((ROOT / 'legacy_messages.json').read_text(encoding='utf-8'))
 REPLIES = CATALOG.replies
 TAIPEI = ZoneInfo('Asia/Taipei')
 STAFF_BUTTON = {'type':'action','action':{'type':'message','label':'請專人協助','text':'專人服務'}}
+# 外語轉專人按鈕：標籤與送出文字都是核可的關鍵字（staff／スタッフ；院長 2026-12-12）
+STAFF_BUTTONS = {'zh': STAFF_BUTTON, **{lang: {'type':'action','action':{'type':'message','label':r['staff_word'],
+                 'text':r['staff_word']}} for lang, r in CATALOG.replies_intl.items()}}
 DEFAULT_PASSTHROUGH = ('流感疫苗資訊', '過敏氣喘諮詢', '減重營養諮詢')
 LATEST_NOTICE_BUTTON = '最新門診異動'   # 「診所資訊」卡片按鈕；2.37 起由程式回答，後台該組關鍵字回應關閉
 DB = None
@@ -53,18 +56,22 @@ def reply(token, messages):
 def message(text):
     return {'type':'text','text':text}
 
-def with_staff_button(msg, extra=()):
-    return dict(msg, quickReply={'items':[*extra, STAFF_BUTTON]})
+def with_staff_button(msg, extra=(), lang='zh'):
+    return dict(msg, quickReply={'items':[*extra, STAFF_BUTTONS.get(lang, STAFF_BUTTON)]})
+
+def intl(lang, key):
+    """英日固定回覆；中文或沒有該語言時用原本的中文。"""
+    return CATALOG.replies_intl.get(lang, {}).get(key) if lang != 'zh' else None
 
 def utf16_clip(text, limit):
     return text.encode('utf-16-le')[:limit*2].decode('utf-16-le', errors='ignore')
 
-def suggestion_message(items):
-    lines = [REPLIES['suggest_head']] + [f"{i}. {item['title']}" for i, item in enumerate(items, 1)]
+def suggestion_message(items, lang='zh'):
+    lines = [intl(lang, 'suggest_head') or REPLIES['suggest_head']] + [f"{i}. {item['title']}" for i, item in enumerate(items, 1)]
     buttons = [{'type':'action','action':{'type':'message',
                 'label':utf16_clip(f"{i}. {item['title']}", 20), 'text':item['title']}}
                for i, item in enumerate(items, 1)]
-    return with_staff_button(message('\n'.join(lines)), buttons)
+    return with_staff_button(message('\n'.join(lines)), buttons, lang)
 
 def question_buttons(texts):
     """Quick-reply buttons that send a follow-up question (or a rich-menu keyword) as the user."""
@@ -268,7 +275,9 @@ def segment_command(args):
                 '\n人數太少時 LINE 可能不會送出。')
     return '用法：/客服 分眾（看人數）或 /客服 分眾 受眾 疫苗'
 
-def handoff_message(case):
+def handoff_message(case, lang='zh'):
+    if intl(lang, 'handoff'):
+        return message(intl(lang, 'handoff').format(case=case))
     return message('您好，我是立欣診所小鹿客服。這個問題需要由專人確認，已登記待處理（案件編號：' + case + '）。\n機器人將暫停回覆，請留下您的問題，由診所人員於服務時間查看後回覆；此處非即時醫療諮詢。\n若需即時聯繫，請致電 06-2516086；不需要專人協助了，可輸入「結束專人服務」。')
 
 @firestore.transactional
@@ -293,6 +302,14 @@ def plan_event(tx, event_ref, session_ref, uid, text, event, stats=None):
         action, answer = 'resume', None
     else:
         action, answer = decide(text, pending, CATALOG, LEGACY, passthrough, now().astimezone(TAIPEI).date())
+    # 外語（院長 2026-12-12）：decide() 對 handoff／resume／unknown 回傳語言；圖片、語音看不出語言，沿用上一則外語訊息
+    lang = answer if action in ('handoff', 'resume', 'unknown') and answer else detect_lang(text)
+    if action == 'nontext':
+        lang = state.get('lang', 'zh')
+    if action == 'suggest' and isinstance(answer, dict):
+        lang, answer = answer['lang'], answer['items']
+    remember = {'lang': lang, 'intl_welcome': True} if lang != 'zh' and action not in ('silent',) else {}
+    welcome = [message(intl(lang, 'welcome'))] if remember and not state.get('intl_welcome') and action != 'urgent' else []
     stat_action = action
     if action in ('unknown', 'nontext') and auto_handoff():
         # Nothing approved to say, not even a related question: hand over instead of a dead end.
@@ -305,28 +322,34 @@ def plan_event(tx, event_ref, session_ref, uid, text, event, stats=None):
         if state.get('status') == 'pending':
             # Past the auto-resume window and asking again: same case, waiting again.
             case = state['case_id']
-            tx.update(session_ref, {'pending_since':now(), 'updated_at':now(), 'latest_question':text[:500]})
+            tx.update(session_ref, {'pending_since':now(), 'updated_at':now(), 'latest_question':text[:500], **remember})
         else:
             case = hashlib.sha256((uid + event['webhookEventId']).encode()).hexdigest()[:16].upper()
             tx.set(session_ref, {'status':'pending','case_id':case,'created_at':now(),'pending_since':now(),
-                'updated_at':now(),'question':text[:500], 'latest_question':text[:500]})
-        messages = [handoff_message(case)]
+                'updated_at':now(),'question':text[:500], 'latest_question':text[:500], **remember})
+        messages = [handoff_message(case, lang)]
+        remember = {}
     elif action == 'resume':
         tx.update(session_ref, {'status':'bot','closed_at':now(),'closed_by':'user',
-                                'question':firestore.DELETE_FIELD,'latest_question':firestore.DELETE_FIELD})
-        messages = [message(REPLIES['resumed'])]
+                                'question':firestore.DELETE_FIELD,'latest_question':firestore.DELETE_FIELD, **remember})
+        messages = [message(intl(lang, 'resumed') or REPLIES['resumed'])]
+        remember = {}
     elif action in ('urgent', 'soon'):
         messages = [message(answer)]
     elif action == 'suggest':
-        messages = [suggestion_message(answer)]
+        messages = [suggestion_message(answer, lang)]
     elif action in ('unknown', 'nontext'):
-        messages = [with_staff_button(message(REPLIES[action]))]
+        messages = [with_staff_button(message(intl(lang, action) or REPLIES[action]), (), lang)]
     elif action == 'answer':
         if answer.get('type') == 'text':
             body = {k: v for k, v in answer.items() if k != 'buttons'}
-            messages = [with_staff_button(body, question_buttons(answer.get('buttons', ())))]
+            messages = [with_staff_button(body, question_buttons(answer.get('buttons', ())), lang)]
         else:
             messages = [answer]
+    if messages and welcome:
+        messages = welcome + messages
+    if remember:
+        tx.set(session_ref, {**remember, 'updated_at': now()}, merge=True)
     tx.set(event_ref, {'done':not bool(messages),'messages':messages,'action':action,
                        'expires_at':now()+timedelta(days=7)})
     if stats:

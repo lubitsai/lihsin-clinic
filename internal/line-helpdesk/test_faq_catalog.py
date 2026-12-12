@@ -302,6 +302,13 @@ class UnknownQuestionTests(unittest.TestCase):
             self.assertNotEqual(route(text)[0], 'unknown', text)
 
 class BuildTests(unittest.TestCase):
+    def test_japanese_answers_get_no_chinese_vaccine_note(self):
+        # 外語頁 FAQ（2026-12-12）：「予防接種」含「接種」，不得接上中文接種提醒（與 search.js present() 同）
+        items = DATA['items'] if isinstance(DATA, dict) else DATA
+        ja = [i for i in items if i.get('title', '').startswith('はじめての受診')]
+        self.assertTrue(ja)
+        self.assertNotIn('接種提醒', ja[0]['answer'])
+
     def test_faq_json_is_up_to_date_with_knowledge(self):
         kb = Path(os.getenv('KB_PATH', ROOT.parents[1] / 'clinic-assistant' / 'knowledge.json'))
         if not kb.exists():
