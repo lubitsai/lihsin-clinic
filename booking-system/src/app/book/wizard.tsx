@@ -15,6 +15,8 @@ import {
   isWeekdayAfternoon,
 } from "@/lib/clinic-notes";
 import { CLINIC } from "@/lib/clinic-info";
+import { Sub } from "@/components/lang";
+import { t, withLang, type Lang } from "@/lib/i18n";
 
 interface ClinicTypeDto {
   id: string;
@@ -63,6 +65,7 @@ export function BookingWizard({
   lineConfigured,
   devLogin,
   checkinGraceMinutes,
+  lang = "zh",
 }: {
   clinicTypes: ClinicTypeDto[];
   /** 已完成 LINE 登入；未登入時整個精靈不開始（見 LoginGate） */
@@ -72,6 +75,8 @@ export function BookingWizard({
   devLogin: boolean;
   /** 報到保留分鐘數（booking.checkin_grace_minutes） */
   checkinGraceMinutes: number;
+  /** 外語小字（?lang=en|ja；院長 2026-12-12 核可對照稿 §3-2） */
+  lang?: Lang;
 }) {
   const [step, setStep] = useState(1);
   const [clinicType, setClinicType] = useState<ClinicTypeDto | null>(null);
@@ -206,7 +211,7 @@ export function BookingWizard({
 
   // 身分是 LINE 登入，且登入會離開本頁——所以擋在最前面，
   // 不能讓家長把七步驟填完才被導走（回來時填的東西都不見了）。
-  if (!loggedIn) return <LoginGate lineConfigured={lineConfigured} devLogin={devLogin} />;
+  if (!loggedIn) return <LoginGate lineConfigured={lineConfigured} devLogin={devLogin} lang={lang} />;
 
   return (
     <div>
@@ -219,7 +224,10 @@ export function BookingWizard({
 
       {step === 1 && (
         <div className="space-y-3">
-          <h1 className="text-xl font-bold text-sage-700">請選擇門診類型</h1>
+          <h1 className="text-xl font-bold text-sage-700">
+            請選擇門診類型
+            <Sub k="stepType" lang={lang} />
+          </h1>
           {clinicTypes.map((t) => (
             <button
               key={t.id}
@@ -245,7 +253,10 @@ export function BookingWizard({
 
       {step === 2 && clinicType && (
         <div className="space-y-3">
-          <h1 className="text-xl font-bold text-sage-700">請選擇醫師</h1>
+          <h1 className="text-xl font-bold text-sage-700">
+            請選擇醫師
+            <Sub k="stepDoctor" lang={lang} />
+          </h1>
           {/* 合規與已公告的固定規則（疫苗但書、篩檢施測規則）；不受後台編輯影響 */}
           {(() => {
             const note = clinicNoteOf(clinicType.code);
@@ -309,13 +320,16 @@ export function BookingWizard({
               )}
             </button>
           ))}
-          <BackButton onClick={() => goto(1)} />
+          <BackButton lang={lang} onClick={() => goto(1)} />
         </div>
       )}
 
       {step === 3 && (
         <div className="space-y-3">
-          <h1 className="text-xl font-bold text-sage-700">請選擇日期</h1>
+          <h1 className="text-xl font-bold text-sage-700">
+            請選擇日期
+            <Sub k="stepDate" lang={lang} />
+          </h1>
           <p className="text-sm text-ink-700">開放今日起 {openDates.length} 天內預約；灰色表示休診或額滿。</p>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {openDates.map((d) => {
@@ -339,7 +353,7 @@ export function BookingWizard({
               );
             })}
           </div>
-          <BackButton onClick={() => goto(2)} />
+          <BackButton lang={lang} onClick={() => goto(2)} />
         </div>
       )}
 
@@ -378,13 +392,16 @@ export function BookingWizard({
             );
           })}
           {slots.length === 0 && <Alert tone="warn">此日期目前沒有可預約時段，請返回選擇其他日期。</Alert>}
-          <BackButton onClick={() => goto(3)} />
+          <BackButton lang={lang} onClick={() => goto(3)} />
         </div>
       )}
 
       {step === 5 && (
         <div className="space-y-4">
-          <h1 className="text-xl font-bold text-sage-700">請填寫看診病人資料</h1>
+          <h1 className="text-xl font-bold text-sage-700">
+            請填寫看診病人資料
+            <Sub k="stepPatient" lang={lang} />
+          </h1>
           <Card className="space-y-4">
             <Field label="病人姓名（必填）">
               <input
@@ -493,7 +510,10 @@ export function BookingWizard({
           {clinicType?.allowCompanions && (
             <Card className="space-y-3">
               <div>
-                <h2 className="font-bold text-sage-700">同行看診的家人（選填）</h2>
+                <h2 className="font-bold text-sage-700">
+                  同行看診的家人（選填）
+                  <Sub k="companions" lang={lang} />
+                </h2>
                 <p className="text-sm text-ink-700 mt-1">
                   同一個家庭、同一診次有多位要看診時，由 1 位代表預約 1 個時段即可，
                   到診後一起報到、依序看診，不必每人各佔一個名額。
@@ -584,9 +604,10 @@ export function BookingWizard({
             </Card>
           )}
           <div className="flex gap-3">
-            <BackButton onClick={() => goto(4)} />
-            <button onClick={toConfirm} className="btn-primary flex-1">
+            <BackButton lang={lang} onClick={() => goto(4)} />
+            <button onClick={toConfirm} className="btn-primary flex-1 flex-col">
               下一步：確認預約內容
+              {t("nextConfirm", lang) && <span lang={lang} className="block text-sm font-normal">{t("nextConfirm", lang)}</span>}
             </button>
           </div>
         </div>
@@ -594,7 +615,10 @@ export function BookingWizard({
 
       {step === 6 && clinicType && (
         <div className="space-y-4">
-          <h1 className="text-xl font-bold text-sage-700">請確認預約內容</h1>
+          <h1 className="text-xl font-bold text-sage-700">
+            請確認預約內容
+            <Sub k="stepConfirm" lang={lang} />
+          </h1>
           <Card>
             <dl className="space-y-2 text-lg">
               <Row label="門診">{clinicType.name}</Row>
@@ -612,7 +636,7 @@ export function BookingWizard({
             <Alert tone="warn">此門診預約送出後為「待確認」，櫃檯確認後會再通知您。</Alert>
           )}
           <div className="flex gap-3">
-            <BackButton onClick={() => goto(5)} />
+            <BackButton lang={lang} onClick={() => goto(5)} />
             <button
               onClick={submit}
               disabled={pending}
@@ -746,26 +770,32 @@ export function BookingWizard({
  * 未登入時的入口：線上預約只認 LINE 身分。
  * 沒有 LINE 的家長不是被拒於門外——電話與現場掛號照舊，這裡要講清楚。
  */
-function LoginGate({ lineConfigured, devLogin }: { lineConfigured: boolean; devLogin: boolean }) {
+function LoginGate({ lineConfigured, devLogin, lang }: { lineConfigured: boolean; devLogin: boolean; lang: Lang }) {
+  // 登入會離開本頁：把語言放進登入後返回的路徑
+  const next = encodeURIComponent(withLang("/book", lang));
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-bold text-sage-700">線上預約請先以 LINE 登入</h1>
+      <h1 className="text-xl font-bold text-sage-700">
+        線上預約請先以 LINE 登入
+        <Sub k="signIn" lang={lang} />
+      </h1>
       <Card className="space-y-3 text-center">
         <p className="text-ink-900">
           登入後才能送出預約，並在 LINE 收到預約成立與看診前一天的提醒。
         </p>
         {lineConfigured ? (
           <a
-            href="/api/line/login?next=/book"
+            href={`/api/line/login?next=${next}`}
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#06C755] px-6 py-3 font-bold text-white"
           >
             以 LINE 登入
+            {t("signIn", lang) && <span lang={lang} className="text-sm font-normal">／{t("signIn", lang)}</span>}
           </a>
         ) : (
           <Alert tone="warn">LINE 登入目前無法使用，請致電 {CLINIC.phone} 預約。</Alert>
         )}
         {devLogin && (
-          <a href="/api/line/dev-login?next=/book" className="btn-secondary inline-block">
+          <a href={`/api/line/dev-login?next=${next}`} className="btn-secondary inline-block">
             測試登入（示範環境專用）
           </a>
         )}
@@ -778,7 +808,7 @@ function LoginGate({ lineConfigured, devLogin }: { lineConfigured: boolean; devL
         </ul>
       </Alert>
       <div className="text-center">
-        <Link href="/" className="text-sm text-ink-500 underline underline-offset-2">
+        <Link href={withLang("/", lang)} className="text-sm text-ink-500 underline underline-offset-2">
           回首頁
         </Link>
       </div>
@@ -786,10 +816,11 @@ function LoginGate({ lineConfigured, devLogin }: { lineConfigured: boolean; devL
   );
 }
 
-function BackButton({ onClick }: { onClick: () => void }) {
+function BackButton({ onClick, lang }: { onClick: () => void; lang: Lang }) {
   return (
-    <button onClick={onClick} className="btn-secondary">
+    <button onClick={onClick} className="btn-secondary flex-col">
       ← 上一步
+      {t("back", lang) && <span lang={lang} className="block text-xs font-normal">{t("back", lang)}</span>}
     </button>
   );
 }

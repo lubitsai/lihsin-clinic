@@ -7,6 +7,8 @@ import { CLINIC } from "@/lib/clinic-info";
 import { WALK_IN_REGISTRATION, AFTERNOON_REGISTRATION } from "@/lib/clinic-notes";
 import { Card, Alert } from "@/components/ui";
 import { isLineLoginConfigured } from "@/lib/line";
+import { LangSwitch, Sub } from "@/components/lang";
+import { parseLang, UI, withLang } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +25,8 @@ async function getRecentNotices() {
   return rows;
 }
 
-export default async function HomePage() {
+export default async function HomePage({ searchParams }: { searchParams: Promise<{ lang?: string | string[] }> }) {
+  const lang = parseLang((await searchParams).lang);
   const today = todayStr();
   const [blocks, notices, doctors] = await Promise.all([
     getDayScheduleBlocks(today),
@@ -62,6 +65,17 @@ export default async function HomePage() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-white to-sage-50">
       <div className="mx-auto max-w-2xl px-4 py-8 space-y-6">
+      {/* 外語提示＋語言切換（院長 2026-12-12 核可對照稿 §3-2） */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+        <div className="flex flex-col gap-1">
+          {(lang === "ja" ? (["ja", "en"] as const) : (["en", "ja"] as const)).map((l) => (
+            <Link key={l} href={`/guide?lang=${l}`} lang={l} className="text-sage-600 underline underline-offset-2">
+              {UI.hint[l]}
+            </Link>
+          ))}
+        </div>
+        <LangSwitch path="/" lang={lang} />
+      </div>
       {/*
         封面橫幅（院長 2026-08-07 提供）。圖內已有診所名、英文名與標語，
         故不再重複輸出頁首文字；H1 改為視覺隱藏但螢幕閱讀器讀得到。
@@ -88,16 +102,18 @@ export default async function HomePage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Link
-          href="/book"
+          href={withLang("/book", lang)}
           className="rounded-full bg-gradient-to-br from-sage-500 to-sage-700 text-white text-center py-5 text-2xl font-bold shadow-lg transition hover:shadow-xl active:scale-[0.98]"
         >
           🗓️ 立即預約
+          <Sub k="bookNow" lang={lang} />
         </Link>
         <Link
-          href="/my"
+          href={withLang("/my", lang)}
           className="rounded-full bg-gradient-to-br from-wood-400 to-wood-600 text-white text-center py-5 text-2xl font-bold shadow-lg transition hover:shadow-xl active:scale-[0.98]"
         >
           🔍 查詢／取消預約
+          <Sub k="myBookings" lang={lang} />
         </Link>
       </div>
 
@@ -171,6 +187,7 @@ export default async function HomePage() {
           className="underline underline-offset-2 font-bold mx-1"
         >
           即時看診進度
+          {lang !== "zh" && <span lang={lang} className="font-normal">（{UI.queueStatus[lang]}）</span>}
         </a>
         ，掌握目前叫到幾號。
       </Alert>
@@ -203,6 +220,7 @@ export default async function HomePage() {
         <footer className="text-center text-sm text-ink-500 space-x-3 pb-4">
         <Link href="/rules" className="underline underline-offset-2">
           預約規則與個資告知
+          {lang !== "zh" && <span lang={lang}>（{UI.rules[lang]}）</span>}
         </Link>
         <span>·</span>
         <span>
