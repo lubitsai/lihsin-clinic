@@ -528,6 +528,10 @@ jobs:
           check /health/paronychia-impetigo.html 200
           check /health/japanese-encephalitis-vaccine.html 200
           check /health/hepatitis-a-vaccine.html 200
+          check /health/adult-gastroenteritis.html 200
+          check /health/irritable-bowel-syndrome.html 200
+          check /health/helicobacter-pylori.html 200
+          check /health/adult-constipation-blood-stool.html 200
           check /health/nasolacrimal-duct-obstruction.html 200
           check /images/nasolacrimal-duct-obstruction-infographic.jpg 200
           check /health/yellow-mucus-antibiotics.html 200
@@ -1515,6 +1519,18 @@ jobs:
           # 2026-12-12：衛教文「A 型肝炎疫苗」新頁（純中文；防呆 17：改寫時同批改本檢查）
           nb9=$(curl -s --max-time 20 "$BASE/health/hepatitis-a-vaccine.html" | grep -c '幼兒感染多半沒有症狀，卻可能把病毒傳給家人' || true)
           if [ "$nb9" -ge 1 ]; then echo "OK    A 型肝炎疫苗衛教文已上線"; else echo "FAIL  /health/hepatitis-a-vaccine.html 未見『幼兒感染多半沒有症狀，卻可能把病毒傳給家人』——12-12 新頁內文疑未上線或已回退"; fail=1; fi
+          # 2026-12-12：衛教文「成人腸胃炎、急性腹瀉」新頁（純中文；防呆 17：改寫時同批改本檢查）
+          gi0=$(curl -s --max-time 20 "$BASE/health/adult-gastroenteritis.html" | grep -c '吐完先休息 15 到 30 分鐘' || true)
+          if [ "$gi0" -ge 1 ]; then echo "OK    成人腸胃炎、急性腹瀉衛教文已上線"; else echo "FAIL  /health/adult-gastroenteritis.html 未見『吐完先休息 15 到 30 分鐘』——12-12 新頁內文疑未上線或已回退"; fail=1; fi
+          # 2026-12-12：衛教文「腸躁症」新頁（純中文；防呆 17：改寫時同批改本檢查）
+          gi1=$(curl -s --max-time 20 "$BASE/health/irritable-bowel-syndrome.html" | grep -c '上完廁所後常會緩解' || true)
+          if [ "$gi1" -ge 1 ]; then echo "OK    腸躁症衛教文已上線"; else echo "FAIL  /health/irritable-bowel-syndrome.html 未見『上完廁所後常會緩解』——12-12 新頁內文疑未上線或已回退"; fail=1; fi
+          # 2026-12-12：衛教文「幽門螺旋桿菌」新頁（純中文；防呆 17：改寫時同批改本檢查）
+          gi2=$(curl -s --max-time 20 "$BASE/health/helicobacter-pylori.html" | grep -c '檢查前 4 週內沒有吃抗生素' || true)
+          if [ "$gi2" -ge 1 ]; then echo "OK    幽門螺旋桿菌衛教文已上線"; else echo "FAIL  /health/helicobacter-pylori.html 未見『檢查前 4 週內沒有吃抗生素』——12-12 新頁內文疑未上線或已回退"; fail=1; fi
+          # 2026-12-12：衛教文「成人便秘與血便」新頁（純中文；防呆 17：改寫時同批改本檢查）
+          gi3=$(curl -s --max-time 20 "$BASE/health/adult-constipation-blood-stool.html" | grep -c '光看顏色無法分辨' || true)
+          if [ "$gi3" -ge 1 ]; then echo "OK    成人便秘與血便衛教文已上線"; else echo "FAIL  /health/adult-constipation-blood-stool.html 未見『光看顏色無法分辨』——12-12 新頁內文疑未上線或已回退"; fail=1; fi
           # 2026-12-11：衛教文「落枕、閃到腰」新頁的居家段（純中文；防呆 17：改寫時同批改本檢查）
           sn1=$(curl -s --max-time 20 "$BASE/health/stiff-neck-low-back-pain.html" | grep -c '落枕時不要用力扳脖子' || true)
           if [ "$sn1" -ge 1 ]; then echo "OK    落枕閃到腰衛教文已上線"; else echo "FAIL  /health/stiff-neck-low-back-pain.html 未見『落枕時不要用力扳脖子』——12-11 新頁內文疑未上線或已回退"; fail=1; fi
