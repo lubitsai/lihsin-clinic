@@ -520,6 +520,11 @@ jobs:
           check /images/allergy-headache-infographic.jpg 200
           check /images/adult-gerd-infographic.jpg 200
           check /images/growing-pains-infographic.jpg 200
+          check /images/heat-illness-infographic.jpg 200
+          check /images/mpox-infographic.jpg 200
+          check /images/wound-care-infographic.jpg 200
+          check /images/skin-conditions-infographic.jpg 200
+          check /images/ent-care-infographic.jpg 200
           check /health/swallowing-pills.html 200
           check /images/swallowing-pills-infographic.jpg 200
           check /health/stiff-neck-low-back-pain.html 200

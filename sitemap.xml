@@ -399,18 +399,21 @@
   </url>
   <url>
     <loc>https://lhpedclinic.com.tw/services/wound-care.html</loc>
+    <image:image><image:loc>https://lhpedclinic.com.tw/images/wound-care-infographic.jpg</image:loc></image:image>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lhpedclinic.com.tw/services/ent-care.html</loc>
+    <image:image><image:loc>https://lhpedclinic.com.tw/images/ent-care-infographic.jpg</image:loc></image:image>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lhpedclinic.com.tw/services/skin-conditions.html</loc>
+    <image:image><image:loc>https://lhpedclinic.com.tw/images/skin-conditions-infographic.jpg</image:loc></image:image>
     <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -803,6 +806,7 @@
   </url>
   <url>
     <loc>https://lhpedclinic.com.tw/health/mpox.html</loc>
+    <image:image><image:loc>https://lhpedclinic.com.tw/images/mpox-infographic.jpg</image:loc></image:image>
     <lastmod>2026-10-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -937,6 +941,7 @@
   </url>
   <url>
     <loc>https://lhpedclinic.com.tw/health/heat-illness.html</loc>
+    <image:image><image:loc>https://lhpedclinic.com.tw/images/heat-illness-infographic.jpg</image:loc></image:image>
     <lastmod>2026-08-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
