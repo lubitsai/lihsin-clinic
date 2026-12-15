@@ -6,8 +6,10 @@
 - 不要手改 en/、ja/ 的 HTML，改這支再重跑。
 - 門診時間表於瀏覽器端讀 /notices/schedule.json；HTML 內的靜態表只是備援，
   常態門診時間變更時（clinic-schedule skill）要一併改 rows 並重跑。
+- 2026-12-15：同時改寫 llms.txt／llms-full.txt 內 <!-- intl:start --> … <!-- intl:end -->
+  之間的英日文段落（摘要＋FAQ 與本檔同源），不要手改那兩段。
 """
-import json, sys, html
+import json, re, sys, html
 from pathlib import Path
 
 ROOT = Path(sys.argv[1])
@@ -161,7 +163,12 @@ SEO = {
    "best pediatrician Tainan", "Tainan clinic recommendation",
    # 2026-12-11p 減重
    "weight management Tainan", "weight loss clinic Tainan", "weight loss doctor Tainan", "medical weight loss Tainan",
-   "InBody body composition Tainan", "obesity doctor Tainan"],
+   "InBody body composition Tainan", "obesity doctor Tainan",
+   # 2026-12-15 旅客／短期停留／留學生
+   "tourist clinic Tainan", "Tainan clinic for tourists", "doctor for travelers in Tainan",
+   "sick while traveling in Tainan", "where to see a doctor in Tainan", "Tainan doctor without insurance",
+   "international student doctor Tainan", "foreign resident clinic Tainan", "English speaking pediatrician Taiwan",
+   "Taiwan clinic for foreigners", "kids doctor in Tainan for travelers"],
   faq=[
    ("Do the doctors at LiHsin Clinic speak English?",
     "Yes. Both of our doctors speak English and Japanese, and our front desk staff speak English."),
@@ -181,6 +188,13 @@ SEO = {
    ("Does LiHsin Clinic see adults as well as children?",
     "Yes. Besides pediatrics, we provide family medicine and care for adult chronic conditions such as blood pressure, blood sugar and cholesterol. We are an outpatient clinic, not an emergency room."),
   ],
+  audience="International patients in Tainan: foreign residents, expat families, international students and visitors",
+  pay="Cash, bank transfer",
+  area="Tainan City",
+  sess=["Weekday morning clinic", "Weekday afternoon clinic", "Weekday evening clinic", "Saturday morning clinic",
+        "Saturday afternoon clinic", "Sunday morning clinic", "Sunday evening clinic"],
+  llms_h="English summary (for international patients)",
+  llms_faq_h="FAQ in English",
   hours_fmt=lambda h: "Monday to Friday " + ", ".join(h["wk"]) + "; Saturday " + ", ".join(x for x in h["sat"] if x) + "; Sunday " + ", ".join(x for x in h["sun"] if x) + ". Temporary closures and holiday changes are posted on our Chinese homepage and our LINE account (@lhpedclinic).",
   kb=[
    ("LiHsin Clinic at a glance: English- and Japanese-speaking clinic in Tainan",
@@ -212,7 +226,11 @@ SEO = {
    "台南 嘔吐 下痢 子ども", "台南 胃腸炎 小児科", "台南 アトピー 小児科", "台南 湿疹 子ども",
    "台南 喘息 小児科", "台南 アレルギー 病院 おすすめ", "台南 小児科 日本語 おすすめ", "台南 病院 おすすめ",
    # 2026-12-11p 減量
-   "台南 ダイエット 病院", "台南 体重管理", "台南 肥満 外来", "台南 医療ダイエット", "台南 体組成 測定"],
+   "台南 ダイエット 病院", "台南 体重管理", "台南 肥満 外来", "台南 医療ダイエット", "台南 体組成 測定",
+   # 2026-12-15 旅行者・短期滞在・留学生
+   "台湾 病院 日本語", "台湾 日本語 小児科", "台南 日本人 医者", "台南 日本人 小児科", "台南 旅行中 病院",
+   "台南 観光 病気 病院", "台湾旅行 子ども 熱 病院", "台南 留学生 病院", "台南 病院 日本語 予約なし",
+   "台湾 保険なし 病院 日本語"],
   faq=[
    ("立欣診所では日本語で診察を受けられますか？",
     "はい。医師2名とも日本語と英語で診察できます。受付スタッフは英語で対応します。"),
@@ -232,6 +250,12 @@ SEO = {
    ("大人も受診できますか？",
     "はい。小児科のほか、家庭医療と成人の慢性疾患（血圧、血糖、コレステロール）も診療しています。当院は外来診療のみで、救急外来ではありません。"),
   ],
+  audience="台南で受診する外国籍の方（在住者、駐在員のご家族、留学生、旅行者）",
+  pay="現金、銀行振込",
+  area="台南市",
+  sess=["平日午前診", "平日午後診", "平日夜間診", "土曜午前診", "土曜午後診", "日曜午前診", "日曜夜間診"],
+  llms_h="日本語の概要（外国籍の方向け）",
+  llms_faq_h="よくある質問（日本語）",
   hours_fmt=lambda h: "月〜金 " + "、".join(h["wk"]) + "／土 " + "、".join(x for x in h["sat"] if x) + "／日 " + "、".join(x for x in h["sun"] if x) + "。臨時休診や祝日の変更は、中国語のトップページとLINE公式アカウント（@lhpedclinic）でお知らせします。",
   kb=[
    ("立欣診所の基本情報：台南で日本語・英語で受診できるクリニック",
@@ -251,6 +275,58 @@ SEO = {
  ),
 }
 
+# 與首頁 MedicalClinic.sameAs 同一份（首頁已逐一核對過）
+SAME_AS = ["https://www.facebook.com/lhpedclinic", "https://line.me/R/ti/p/@lhpedclinic", "https://page.line.me/179tddtf",
+           "https://www.instagram.com/lhpedclinic/", "https://maps.app.goo.gl/i2yaH7yPD2jLymzP8",
+           "https://lhpedclinic.booknow.com.tw/", "https://www.mainpi.com/query?i=2935",
+           "https://info.nhi.gov.tw/INAE1000/INAE1000S03?hosP_ID=3505350759"]
+WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+
+
+def opening(k):
+    """門診時間 schema，與 HOURS（備援表、FAQ）同源。"""
+    out, names = [], iter(SEO[k]["sess"])
+    for d, days in (("wk", WEEKDAYS), ("sat", ["Saturday"]), ("sun", ["Sunday"])):
+        for rng in HOURS[d]:
+            if not rng:
+                continue
+            o, c = rng.split("–")
+            out.append({"@type": "OpeningHoursSpecification", "dayOfWeek": days, "opens": o, "closes": c,
+                        "description": next(names)})
+    return out
+
+
+def llms_block(full):
+    """llms 雙檔的英日文段落：摘要取隱藏區第一段，llms-full 另附 FAQ（皆與頁面同源）。"""
+    parts = ["<!-- intl:start（由 internal/tools/build_intl_pages.py 產生，勿手改）-->"]
+    for k in T:
+        sd, url = SEO[k], SITE + T[k]["path"]
+        hours_txt = sd["hours_fmt"](HOURS)
+        parts.append(f"\n## {sd['llms_h']}\n")
+        parts.append(f"- {T[k]['title']}：[{url}]({url})")
+        parts += [f"- {x.replace('@HOURS', hours_txt)}" for x in sd["kb"][0][1]]
+        if full:
+            parts.append(f"\n### {sd['llms_faq_h']}\n")
+            for q, a in sd["faq"]:
+                parts.append(f"Q：{q}\nA：{a.replace('@HOURS', hours_txt)}\n")
+    parts.append("<!-- intl:end -->")
+    return "\n".join(parts)
+
+
+def write_llms(fn, anchor, full):
+    p = ROOT / fn
+    s = p.read_text(encoding="utf-8")
+    block = llms_block(full) + "\n\n"
+    pat = re.compile(r"<!-- intl:start.*?<!-- intl:end -->\n\n", re.S)
+    if pat.search(s):
+        s = pat.sub(lambda m: block, s, count=1)
+    else:
+        assert s.count(anchor) == 1, (fn, anchor)
+        s = s.replace(anchor, block + anchor)
+    p.write_text(s, encoding="utf-8")
+    print("wrote", p)
+
+
 def page(k):
     t = T[k]
     url = SITE + t["path"]
@@ -262,6 +338,11 @@ def page(k):
         "@context": "https://schema.org", "@type": "WebPage", "@id": url + "#webpage", "url": url,
         "name": t["title"], "description": t["desc"], "inLanguage": t["lang"],
         "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#organization"},
+        "mainEntity": {"@id": SITE + "/#organization"},
+        "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "/images/og-image.jpg", "width": 1200, "height": 630},
+        "audience": {"@type": "PeopleAudience", "audienceType": SEO[k]["audience"]},
+        "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".lead", "#first-visit", "#hours"]},
+        "significantLink": [SITE + h for h, _ in t["svc"]],
         "dateModified": DATE, "datePublished": DATE,
     }
     schema_org = {
@@ -278,6 +359,13 @@ def page(k):
         "contactPoint": {"@type": "ContactPoint", "telephone": "+886-6-2516086", "contactType": "reservations",
                          "availableLanguage": ["zh-Hant", "en"]},
         "isAcceptingNewPatients": True,
+        "medicalSpecialty": ["Pediatric", "PrimaryCare"],
+        "openingHoursSpecification": opening(k),
+        "paymentAccepted": SEO[k]["pay"], "currenciesAccepted": "TWD",
+        "areaServed": {"@type": "City", "name": SEO[k]["area"]},
+        "image": SITE + "/images/og-image.jpg",
+        "logo": {"@type": "ImageObject", "url": SITE + "/images/logo.png", "width": 512, "height": 512},
+        "sameAs": SAME_AS,
         "employee": [{"@id": SITE + "/#physician-tsai"}, {"@id": SITE + "/#physician-lee"}],
     }
     sd = SEO[k]
@@ -286,10 +374,14 @@ def page(k):
         {"@context": "https://schema.org", "@type": "Physician", "@id": SITE + "/#physician-tsai", "name": "蔡宗儒",
          "alternateName": "Tsai Tsung-Ju", "jobTitle": "Director, Pediatrician" if k == "en" else "院長・小児科医",
          "knowsLanguage": ["zh-Hant", "en", "ja"], "worksFor": {"@id": SITE + "/#organization"},
+         "medicalSpecialty": "Pediatric", "image": SITE + "/images/dr-tsai-portrait.jpg",
+         "alumniOf": {"@type": "CollegeOrUniversity", "name": "China Medical University" if k == "en" else "中国医薬大学"},
          "url": SITE + "/team/dr-tsai.html"},
         {"@context": "https://schema.org", "@type": "Physician", "@id": SITE + "/#physician-lee", "name": "李佳玲",
          "alternateName": "Lee Chia-Ling", "jobTitle": "Attending Physician, Pediatrician" if k == "en" else "主治医・小児科医",
          "knowsLanguage": ["zh-Hant", "en", "ja"], "worksFor": {"@id": SITE + "/#organization"},
+         "medicalSpecialty": "Pediatric", "image": SITE + "/images/dr-li-portrait.jpg",
+         "alumniOf": {"@type": "CollegeOrUniversity", "name": "National Defense Medical Center" if k == "en" else "国防医学院"},
          "url": SITE + "/team/dr-lee.html"},
     ]
     schema_faq = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": t["lang"], "mainEntity": [
@@ -550,3 +642,5 @@ for k in T:
     p.parent.mkdir(exist_ok=True)
     p.write_text(page(k), encoding="utf-8")
     print("wrote", p)
+write_llms("llms.txt", "## 醫療團隊\n", full=False)
+write_llms("llms-full.txt", "## 三、醫療團隊（詳細背景）\n", full=True)
