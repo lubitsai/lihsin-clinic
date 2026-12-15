@@ -546,6 +546,7 @@ jobs:
           check /images/nasolacrimal-duct-obstruction-infographic.jpg 200
           check /health/yellow-mucus-antibiotics.html 200
           check /images/yellow-mucus-antibiotics-infographic.jpg 200
+          check /health/chubby-kids-outgrow.html 200
           check /images/dyshidrotic-eczema-infographic.jpg 200
           check /images/eczema-relapse-infographic.jpg 200
           check /health/gastroenteritis-milk.html 200
@@ -1547,6 +1548,9 @@ jobs:
           # 2026-12-08：衛教文「孩子學吞藥」新頁的速覽句（純中文；防呆 17：改寫時同批改本檢查）
           sp1=$(curl -s --max-time 20 "$BASE/health/swallowing-pills.html" | grep -c '膠囊會往喉嚨方向浮' || true)
           if [ "$sp1" -ge 1 ]; then echo "OK    孩子學吞藥衛教文已上線"; else echo "FAIL  /health/swallowing-pills.html 未見『膠囊會往喉嚨方向浮』——12-08 新頁內文疑未上線或已回退"; fail=1; fi
+          # 2026-12-15：迷思大破解 #11 新頁哨兵（純中文、全站僅該頁命中；防呆 17：改寫時同批改本檢查）
+          ck1=$(curl -s --max-time 20 "$BASE/health/chubby-kids-outgrow.html" | grep -c '減重時脂肪細胞變小，數量沒有變少' || true)
+          if [ "$ck1" -ge 1 ]; then echo "OK    小時候胖迷思文已上線"; else echo "FAIL  /health/chubby-kids-outgrow.html 未見『減重時脂肪細胞變小，數量沒有變少』——12-15 新頁內文疑未上線或已回退"; fail=1; fi
           # 2026-12-06：迷思大破解 #10 新頁哨兵（純中文、全站僅該頁命中；防呆 17：改寫時同批改本檢查）
           ym1=$(curl -s --max-time 20 "$BASE/health/yellow-mucus-antibiotics.html" | grep -c '指引允許醫師和家長討論後，再觀察 3 天' || true)
           if [ "$ym1" -ge 1 ]; then echo "OK    黃鼻涕抗生素迷思文已上線"; else echo "FAIL  /health/yellow-mucus-antibiotics.html 未見『指引允許醫師和家長討論後，再觀察 3 天』——12-06 新頁內文疑未上線或已回退"; fail=1; fi
