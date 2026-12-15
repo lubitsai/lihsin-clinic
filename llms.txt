@@ -38,6 +38,33 @@
 - 午診止掛與晚診掛號：午診可能依現場看診情況提前停止掛號，止掛後不提前開放晚診掛號，晚診一律 18:00 開放現場掛號、18:30 開始看診，晚診重新從 1 號開始；平日午診已掛號但暫時離開者須於 18:00 前返回櫃檯報到，未返回即取消午診掛號、之後須重新排晚診現場掛號且不保留原號碼，午診號碼不會遞延到晚診；週六沒有晚診，週六午診與早診、晚診相同，暫時離開者須在該診次看完最後一位病人前回來報到，未回來即取消掛號。完整規則：[https://lhpedclinic.com.tw/visit-guide.html#afternoon-registration](https://lhpedclinic.com.tw/visit-guide.html#afternoon-registration)
 - 即時看診進度查詢：[https://www.mainpi.com/query?i=2935](https://www.mainpi.com/query?i=2935)
 
+<!-- intl:start（由 internal/tools/build_intl_pages.py 產生，勿手改）-->
+
+## English summary (for international patients)
+
+- LiHsin Clinic | English-Speaking Pediatrics & Family Medicine in Tainan：[https://lhpedclinic.com.tw/en/](https://lhpedclinic.com.tw/en/)
+- Name: LiHsin Clinic (立欣診所), also written LiHsin Pediatric Clinic.
+- Type: pediatrics and family medicine outpatient clinic, contracted with Taiwan National Health Insurance (NHI). Not an emergency room.
+- Address: No. 467, Yude Rd., North District, Tainan City 70457, Taiwan (台南市北區育德路467號), near National Cheng Kung University Hospital and Tainan Park.
+- Languages: both doctors speak English, Japanese and Mandarin Chinese; front desk staff speak English and Mandarin Chinese.
+- Doctors: Dr. Tsai Tsung-Ju, MD, MPH (Director; childhood allergies and asthma, obesity medicine; clinical training in pediatrics at Juntendo University Hospital, Japan) and Dr. Lee Chia-Ling, MD (attending physician; newborn care, jaundice follow-up, growth and development).
+- Visits: walk-in, no appointment needed; online booking also available. Foreign residents enrolled in NHI pay the same NHI fees as other patients; only patients without NHI pay out of pocket. Payment by cash or bank transfer.
+- Hours: Monday to Friday 08:00–12:00, 14:30–18:00, 18:30–21:30; Saturday 08:00–11:30, 14:30–18:00; Sunday 08:00–11:30, 18:30–21:00. Temporary closures and holiday changes are posted on our Chinese homepage and our LINE account (@lhpedclinic).
+- Phone +886-6-251-6086; LINE @lhpedclinic (messages in English are welcome); email lhpedclinic@gmail.com.
+
+## 日本語の概要（外国籍の方向け）
+
+- 立欣診所｜台南の小児科・家庭医（日本語・英語で診察）：[https://lhpedclinic.com.tw/ja/](https://lhpedclinic.com.tw/ja/)
+- 名称：立欣診所（リーシン・クリニック／LiHsin Clinic）。
+- 種別：小児科・家庭医療の外来クリニック。台湾の全民健康保険（NHI）特約医療機関。救急外来ではありません。
+- 住所：〒70457 台湾 台南市北区育徳路467号（台南市北區育德路467號）。成功大学医院、台南公園の近く。
+- 対応言語：医師2名とも日本語・英語・中国語で診察。受付は英語・中国語で対応。
+- 医師：蔡宗儒医師（院長。小児アレルギー・喘息、肥満医学。日本の順天堂大学医学部附属順天堂医院で小児科臨床研修）、李佳玲医師（主治医。新生児ケア、黄疸のフォローアップ、成長・発達）。
+- 受診：予約不要（オンライン予約も可）。健康保険に加入している外国籍の方は、一般の健康保険と同じ負担で受診できます。健康保険がない方のみ自費です。お支払いは現金・銀行振込。
+- 診療時間：月〜金 08:00–12:00、14:30–18:00、18:30–21:30／土 08:00–11:30、14:30–18:00／日 08:00–11:30、18:30–21:00。臨時休診や祝日の変更は、中国語のトップページとLINE公式アカウント（@lhpedclinic）でお知らせします。
+- 電話 +886-6-251-6086／LINE @lhpedclinic（英語・中国語で対応）／メール lhpedclinic@gmail.com。
+<!-- intl:end -->
+
 ## 醫療團隊
 
 - 蔡宗儒 院長：中國醫藥大學醫學士暨公共衛生碩士。肥胖症專科醫師（中華民國肥胖研究學會）。青少年醫學次專科醫師（臺灣兒科醫學會）。氣喘慢性照護醫師、糖尿病共同照護網認證、成人預防保健服務醫師、兒童發展與健康篩檢服務醫師。經歷成大醫院、新光醫院、台北馬偕醫院兒童過敏氣喘免疫風濕科研究醫師、天主教輔仁大學醫院兒科主治醫師、日本順天堂大學醫院兒科臨床進修。過敏及氣喘師承台北馬偕徐世達教授（台灣兒童過敏氣喘暨風濕病醫學會理事長），異位性皮膚炎（異膚）師承新光醫院王怜人醫師。專長：兒童過敏、氣喘、一般兒科、肥胖醫學。
