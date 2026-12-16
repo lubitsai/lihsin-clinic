@@ -22,6 +22,7 @@ DATE = "2026-12-11T12:00:00+08:00"
 T = {
  "en": dict(
   lang="en", og_locale="en_US", path="/en/",
+  og_img="og-image-en.jpg",  # 2026-12-16 院長交付英文分享圖
   title="LiHsin Clinic | English-Speaking Pediatrics & Family Medicine in Tainan",
   desc="Pediatrics and family medicine in North District, Tainan. Our doctors speak English and Japanese, and our front desk speaks English. Open evenings and weekends. Self-pay available without NHI.",
   font="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans TC',sans-serif",
@@ -80,6 +81,7 @@ T = {
  ),
  "ja": dict(
   lang="ja", og_locale="ja_JP", path="/ja/",
+  og_img="og-image-ja.jpg",  # 2026-12-16 院長交付日文分享圖
   title="立欣診所｜台南の小児科・家庭医（日本語・英語で診察）",
   desc="台南市北区の小児科・家庭医療クリニック。医師は日本語・英語で診察し、受付は英語で対応します。平日夜間・土日も診療。健康保険がない方も自費で受診できます。",
   font="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif",
@@ -339,7 +341,7 @@ def page(k):
         "name": t["title"], "description": t["desc"], "inLanguage": t["lang"],
         "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#organization"},
         "mainEntity": {"@id": SITE + "/#organization"},
-        "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "/images/og-image.jpg", "width": 1200, "height": 630},
+        "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "/images/" + t["og_img"], "width": 1200, "height": 630},
         "audience": {"@type": "PeopleAudience", "audienceType": SEO[k]["audience"]},
         "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".lead", "#first-visit", "#hours"]},
         "significantLink": [SITE + h for h, _ in t["svc"]],
@@ -440,13 +442,13 @@ def page(k):
 <meta property="og:site_name" content="立欣診所 LiHsin Clinic">
 <meta property="og:title" content="{t["title"]}">
 <meta property="og:description" content="{t["desc"]}">
-<meta property="og:image" content="{SITE}/images/og-image.jpg">
+<meta property="og:image" content="{SITE}/images/{t["og_img"]}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{t["title"]}">
 <meta name="twitter:description" content="{t["desc"]}">
-<meta name="twitter:image" content="{SITE}/images/og-image.jpg">
+<meta name="twitter:image" content="{SITE}/images/{t["og_img"]}">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#7C9A6E">
 <style>
