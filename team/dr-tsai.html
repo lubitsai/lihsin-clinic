@@ -124,6 +124,17 @@
 
 /* mobile menu: 44px tap targets */
 .mobile-menu a.text-gray-700{min-height:44px;display:flex;align-items:center}
+/* Sticky 底部 CTA bar（行動版）*/
+#mobile-cta-bar{display:none}
+@media (max-width:768px){
+#mobile-cta-bar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:49;background:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:.5rem .5rem max(.5rem,env(safe-area-inset-bottom));gap:.5rem}
+#mobile-cta-bar .mobile-cta{flex:1;display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.85rem .5rem;border-radius:9999px;font-family:'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif;font-weight:700;font-size:.95rem;text-decoration:none;color:#fff;min-height:48px;transition:transform .15s,box-shadow .15s}
+#mobile-cta-bar .mobile-cta:active{transform:scale(.97)}
+#mobile-cta-bar .mobile-cta-phone{background:linear-gradient(135deg,#7C9A6E 0%,#5a7a50 100%);box-shadow:0 4px 12px rgba(124,154,110,.4)}
+#mobile-cta-bar .mobile-cta-line{background:linear-gradient(135deg,#06C755 0%,#00B900 100%);box-shadow:0 4px 12px rgba(6,199,85,.4)}#mobile-cta-bar .mobile-cta-book{background:linear-gradient(135deg,#9a6b1e 0%,#7d5716 100%);box-shadow:0 4px 12px rgba(154,107,30,.4)}@media (max-width:389px){#mobile-cta-bar .mobile-cta{font-size:.85rem;gap:.25rem;padding:.85rem .3rem}#mobile-cta-bar .mobile-cta svg{width:18px;height:18px}}
+body{padding-bottom:76px}
+#fab-group{bottom:88px!important}
+}
 /* 2026-12-11 桌機主選單不斷行：1280 以上完整選單；768–1279 只留電話鈕，其餘收進 ☰ */
 nav[aria-label="主選單"] .container>div>:first-child{flex-shrink:0;white-space:nowrap}
 nav[aria-label="主選單"] .hidden.md\:flex>a{white-space:nowrap}
@@ -412,6 +423,7 @@ nav[aria-label="主選單"] .hidden.md\:flex>a{white-space:nowrap}
  <div class="mt-6 bg-gradient-to-r from-[#7C9A6E] to-[#A8C69F] rounded-2xl p-6 text-center text-white">
  <p class="font-chinese mb-4">想讓蔡醫師為孩子的過敏、氣喘或一般兒科問題評估嗎？</p>
  <div class="flex flex-col sm:flex-row gap-3 justify-center">
+ <a href="https://lhpedclinic.booknow.com.tw/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-white text-[#587449] px-6 py-3 rounded-full font-chinese font-bold hover:-translate-y-0.5 transition">📅 前往網路預約</a>
  <a href="tel:062516086" class="inline-flex items-center justify-center gap-2 bg-white text-[#587449] px-6 py-3 rounded-full font-chinese font-bold hover:-translate-y-0.5 transition">📞 06-2516086</a>
  <a href="https://line.me/R/ti/p/@lhpedclinic" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-[#06C755] text-white px-6 py-3 rounded-full font-chinese font-bold hover:-translate-y-0.5 transition">LINE 洽詢 @lhpedclinic</a>
  </div>
@@ -468,5 +480,23 @@ nav[aria-label="主選單"] .hidden.md\:flex>a{white-space:nowrap}
  })();
 </script>
 
+<div id="mobile-cta-bar" aria-label="快速聯絡按鈕">
+ <a href="tel:062516086" class="mobile-cta mobile-cta-phone" aria-label="撥打電話 06-2516086">
+ <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+ <path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.58l2.2-2.21c.28-.27.36-.66.25-1.01C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1zM19 12h2c0-4.97-4.03-9-9-9v2c3.87 0 7 3.13 7 7zm-4 0h2c0-2.76-2.24-5-5-5v2c1.66 0 3 1.34 3 3z"/>
+ </svg>
+ <span>撥打電話</span>
+ </a>
+ <a href="https://line.me/R/ti/p/@lhpedclinic" target="_blank" rel="noopener" class="mobile-cta mobile-cta-line" aria-label="加入 LINE 洽詢">
+ <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+ <path d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+ </svg>
+ <span>LINE 洽詢</span>
+ </a>
+ <a href="https://lhpedclinic.booknow.com.tw/" target="_blank" rel="noopener" class="mobile-cta mobile-cta-book" aria-label="線上預約掛號（另開 BookNow 預約頁）">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>
+  <span>線上預約</span>
+ </a>
+ </div>
 </body>
 </html>
