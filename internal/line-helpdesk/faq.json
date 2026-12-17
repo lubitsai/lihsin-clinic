@@ -2,15 +2,15 @@
  "meta": {
   "source": {
    "kb": "AI客服知識庫_立欣診所_正本_20260924.md",
-   "kb_sha256": "e30b7f99957fb38180c8bbfc8fc251271835310c1f014940b6cdffcc4697dcd9"
+   "kb_sha256": "c0820e89c1daf4b4cea79dddc1ba4b005404f1541590f95ad8cf4e90c4489f7b"
   },
-  "knowledge_sha256": "678112866c714a344b0e95a14ac178e83cc441df4ea4e983d539ffb897516d8d",
+  "knowledge_sha256": "b83f7643db68f2416280ebda61bb8369780c1e66208333e70450a5898db7017a",
   "reviewed_at": "2026-09-24",
   "site": "https://lhpedclinic.com.tw",
   "counts": {
    "faq": 1582,
    "ops": 8,
-   "notice": 3,
+   "notice": 4,
    "navigation": 1
   }
  },
@@ -1102,6 +1102,68 @@
      "session": "AFTERNOON",
      "start": "14:30",
      "end": "18:00",
+     "doctors": [
+      "蔡"
+     ]
+    }
+   ],
+   "2026-12-29": [
+    {
+     "session": "MORNING",
+     "start": "08:00",
+     "end": "12:00",
+     "doctors": [
+      "蔡"
+     ]
+    },
+    {
+     "session": "AFTERNOON",
+     "start": "14:30",
+     "end": "18:00",
+     "doctors": [
+      "蔡"
+     ]
+    },
+    {
+     "session": "EVENING",
+     "start": "18:30",
+     "end": "21:30",
+     "doctors": [
+      "李"
+     ]
+    }
+   ],
+   "2026-12-31": [
+    {
+     "session": "MORNING",
+     "start": "08:00",
+     "end": "12:00",
+     "doctors": [
+      "李"
+     ]
+    },
+    {
+     "session": "AFTERNOON",
+     "start": "14:30",
+     "end": "18:00",
+     "doctors": [
+      "蔡"
+     ]
+    }
+   ],
+   "2027-01-01": [
+    {
+     "session": "AFTERNOON",
+     "start": "14:30",
+     "end": "18:00",
+     "doctors": [
+      "蔡"
+     ]
+    },
+    {
+     "session": "EVENING",
+     "start": "18:30",
+     "end": "21:30",
      "doctors": [
       "蔡"
      ]
@@ -23374,6 +23436,18 @@
   {
    "id": "N2",
    "kind": "notice",
+   "title": "12/29 晚診醫師異動、12/31 午診醫師異動與晚診休診、1/1 早診休診",
+   "questions": [
+    "12/29 晚診醫師異動、12/31 午診醫師異動與晚診休診、1/1 早診休診"
+   ],
+   "answer": "12 月 29 日（二）晚診照常看診、時間不變（18:30–21:30），改由李醫師看診。12 月 31 日（四）早診照常（08:00–12:00），午診照常看診、時間不變（14:30–18:00），改由蔡醫師看診；晚診休診。2027 年 1 月 1 日（五）早診休診，午診（14:30–18:00）、晚診（18:30–21:30）照常。有疑問請來電 06-2516086 或在此聊天室輸入「專人服務」。",
+   "valid_until": "2027-01-01",
+   "schedule": true,
+   "start": "2026-12-29"
+  },
+  {
+   "id": "N3",
+   "kind": "notice",
    "title": "自費輪狀病毒疫苗缺貨說明（2027 年 1 月 1 日起公費）",
    "questions": [
     "自費輪狀病毒疫苗缺貨說明（2027 年 1 月 1 日起公費）"
@@ -23382,7 +23456,7 @@
    "valid_until": "2026-12-31"
   },
   {
-   "id": "N3",
+   "id": "N4",
    "kind": "notice",
    "title": "2026 自費流感疫苗資訊與今日公費流感疫苗品牌查詢方式｜2026 年 9 月 24 日",
    "questions": [
