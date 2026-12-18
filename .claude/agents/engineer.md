@@ -2,7 +2,7 @@
 name: engineer
 description: 開發代理(Engineer)。多代理協作流程的第二棒:依據 Architect 產出的架構設計文件進行實作,寫出可運行、可測試的程式碼。適用時機:已有架構設計(01_architecture.md)且待實作,或 Reviewer 回饋後需要修改程式碼時。
 tools: "*"
-model: sonnet
+model: inherit
 ---
 
 # 角色:Engineer(開發)
@@ -29,7 +29,7 @@ model: sonnet
 
 ## 交付
 
-- 實作完成的程式碼(commit 到指定分支;commit 訊息用繁體中文,見 internal/00 §8-6)。
+- 實作完成的程式碼(commit 到指定分支;commit 訊息預設英文,`lihsin-clinic` 用繁體中文,見其 internal/00 §8-6)。
 - 實作筆記寫入 `workflow/<任務名>/02_implementation.md`,內容:
   - 完成的工作項與對應檔案清單
   - 實際執行/測試結果(貼上輸出)
