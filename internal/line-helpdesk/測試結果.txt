@@ -1,3 +1,8 @@
+2026-12-19 第二版 3.00（題庫重產：12/17～1/1 門診異動公告、鼻噴劑 FAQ、兒童肥胖 8 題，移除過期公告題；程式同 2.99；取代未部署的 2.99）
+- LINE unittest 完整版（requirements.lock.txt）：147 項全過。
+- sync_assistants.py：官網 424 assertions 全過；一致性比對 644 句全部一致；validate_site 通過（WARN 1＝/en/ description 192 字，12-11b 已核可）。
+- 未對真實 Google Cloud／LINE 執行；尚未部署。
+
 2026-12-12 第二版 2.99（英文／日文回覆：歡迎、急症、轉專人、相似題、查不到、收費、外語診所資訊卡；main.py、core.py 有改；官網 search.js 加英日文急症字；取代未部署的 2.98）
 - LINE unittest 完整版（requirements.lock.txt）：147 項全過（新增 test_intl.py 18 項）。
 - sync_assistants.py：官網 424 assertions 全過；一致性比對 640 句（加 13 句英日文）全部一致；validate_site 通過。
