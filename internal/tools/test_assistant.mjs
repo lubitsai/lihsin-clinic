@@ -197,6 +197,7 @@ n++; assert.equal(A.search('聽說門診時間要改', '2099-01-01').some((h) =>
 const price = (q, re, msg) => { const r = ask(q); n++; assert.equal(r.kind, 'price_item', `「${q}」應為 price_item`); n++; assert(re.test(r.text), msg || `「${q}」回覆不符：${r.text}`); return r; };
 price('水痘疫苗多少錢', /2,400 元/);
 price('MMR多少', /1,000 元/);
+price('麻腮風疫苗多少錢', /1,000 元/);
 price('20價肺炎鏈球菌多少', /20 價.*4,500 元/);
 price('肺炎疫苗多少錢', /15 價.*4,000.*20 價.*4,500.*哪一種/, '肺炎鏈球菌不分價數要先問');
 price('RSV多少錢', /快篩.*單株抗體.*孕婦或長者/, 'RSV 要先問哪一種');

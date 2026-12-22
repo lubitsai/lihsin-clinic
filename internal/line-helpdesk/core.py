@@ -29,6 +29,8 @@ SYNONYMS = [
     (r'今仔日有看無|有開無', '今天有看診嗎'), (r'咧燒', '發燒'), (r'咧嗽', '咳嗽'),
     # 異體寫法（2026-12-07e；與 search.js 逐字相同）
     (r'汗疱疹|汗泡疹', '汗皰疹'),
+    # 麻腮風＝MMR（與 search.js 逐字相同）
+    (r'麻腮風|麻風腮', 'mmr'),
 ]
 def normalize(text):
     t = unicodedata.normalize('NFKC', str(text or '')).lower()

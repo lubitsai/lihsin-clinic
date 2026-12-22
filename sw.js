@@ -75,7 +75,7 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 'lhpc-pwa-v18';
+const VERSION = 'lhpc-pwa-v19';
 const PRECACHE = [
   '/offline.html',
   '/tailwind.css',
