@@ -169,4 +169,5 @@ https://www.lhpedclinic.com.tw/*  https://lhpedclinic.com.tw/:splat  301!
 /health      /health/      301
 /news        /news/        301
 /services    /services/    301
+/products    /products/    301
 /team        /team/        301
