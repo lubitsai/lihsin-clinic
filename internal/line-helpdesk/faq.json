@@ -2,9 +2,9 @@
  "meta": {
   "source": {
    "kb": "AI客服知識庫_立欣診所_正本_20260924.md",
-   "kb_sha256": "d8b1f1f108f5289e490d5445e808255f9b821d29c807a6a7e7588c279122dea7"
+   "kb_sha256": "53244828e3b38f36326698d9667d3ee634b18512916eb521c000600f44983d1c"
   },
-  "knowledge_sha256": "414bae5ab74b4e292e5dd033dceef02dfe637943f59dd5218204d95688bce2b0",
+  "knowledge_sha256": "b135e052bbeece5d4cfa023580d424d786e6030e06fd3c41cc218d2ed3893dc5",
   "reviewed_at": "2026-09-24",
   "site": "https://lhpedclinic.com.tw",
   "counts": {
@@ -23359,8 +23359,8 @@
    "questions": [
     "孩子已經在吃維生素 D，還可以吃 D-Plus 或 D3 滴液嗎？"
    ],
-   "answer": "先不要疊加。寶乖亞 D-Plus、妙可適 D3 滴液、綜合維他命與鈣粉都含維生素 D，請把正在吃的產品外盒帶來或拍照，由醫師或藥師算過每日總量再決定。",
-   "kb_answer": "先不要疊加。寶乖亞 D-Plus、妙可適 D3 滴液、綜合維他命與鈣粉都含維生素 D，請把正在吃的產品外盒帶來或拍照，由醫師或藥師算過每日總量再決定。",
+   "answer": "先不要疊加。寶乖亞 D-Plus、寶乖亞飛樂適、妙可適 D3 滴液、綜合維他命與鈣粉都含維生素 D，請把正在吃的產品外盒帶來或拍照，由醫師或藥師算過每日總量再決定。",
+   "kb_answer": "先不要疊加。寶乖亞 D-Plus、寶乖亞飛樂適、妙可適 D3 滴液、綜合維他命與鈣粉都含維生素 D，請把正在吃的產品外盒帶來或拍照，由醫師或藥師算過每日總量再決定。",
    "page": "兒童與家庭營養補充食品",
    "source_url": "https://lhpedclinic.com.tw/products/nutrition.html",
    "core": false,
