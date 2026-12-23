@@ -2,13 +2,13 @@
  "meta": {
   "source": {
    "kb": "AI客服知識庫_立欣診所_正本_20260924.md",
-   "kb_sha256": "53244828e3b38f36326698d9667d3ee634b18512916eb521c000600f44983d1c"
+   "kb_sha256": "c2d49dc72684aca40f3c7226ca018d8850e97e5ccf217c1f439f6995a5af52c9"
   },
-  "knowledge_sha256": "b135e052bbeece5d4cfa023580d424d786e6030e06fd3c41cc218d2ed3893dc5",
+  "knowledge_sha256": "d12c7e1156affc78175e6489f57e0c6bb9bf5d4f7320c43d193b0709b2c7cc3b",
   "reviewed_at": "2026-09-24",
   "site": "https://lhpedclinic.com.tw",
   "counts": {
-   "faq": 1613,
+   "faq": 1623,
    "ops": 8,
    "notice": 4,
    "navigation": 1
@@ -23355,41 +23355,41 @@
   {
    "id": "Q1585",
    "kind": "faq",
-   "title": "孩子已經在吃維生素 D，還可以吃 D-Plus 或 D3 滴液嗎？",
+   "title": "立欣診所有哪些產品？",
    "questions": [
-    "孩子已經在吃維生素 D，還可以吃 D-Plus 或 D3 滴液嗎？"
+    "立欣診所有哪些產品？"
    ],
-   "answer": "先不要疊加。寶乖亞 D-Plus、寶乖亞飛樂適、妙可適 D3 滴液、綜合維他命與鈣粉都含維生素 D，請把正在吃的產品外盒帶來或拍照，由醫師或藥師算過每日總量再決定。",
-   "kb_answer": "先不要疊加。寶乖亞 D-Plus、寶乖亞飛樂適、妙可適 D3 滴液、綜合維他命與鈣粉都含維生素 D，請把正在吃的產品外盒帶來或拍照，由醫師或藥師算過每日總量再決定。",
-   "page": "兒童與家庭營養補充食品",
-   "source_url": "https://lhpedclinic.com.tw/products/nutrition.html",
+   "answer": "有兩類，共 17 項。營養補充食品 11 項，品牌包括寶乖亞、妙可適、益妙兒與六鵬；清潔、保濕與防曬用品 6 項，都是舒特膚（Cetaphil）。",
+   "kb_answer": "有兩類，共 17 項。營養補充食品 11 項，品牌包括寶乖亞、妙可適、益妙兒與六鵬；清潔、保濕與防曬用品 6 項，都是舒特膚（Cetaphil）。",
+   "page": "產品介紹：寶乖亞、妙可適、舒特膚",
+   "source_url": "https://lhpedclinic.com.tw/products/index.html",
    "core": false,
    "seasonal": false
   },
   {
    "id": "Q1586",
    "kind": "faq",
-   "title": "益生菌可以和抗生素一起吃嗎？",
+   "title": "可以在網站上訂購嗎？",
    "questions": [
-    "益生菌可以和抗生素一起吃嗎？"
+    "可以在網站上訂購嗎？"
    ],
-   "answer": "請先告訴醫師或藥師目前用的藥，由他們說明能不能一起用、要不要隔開時間。",
-   "kb_answer": "請先告訴醫師或藥師目前用的藥，由他們說明能不能一起用、要不要隔開時間。",
-   "page": "兒童與家庭營養補充食品",
-   "source_url": "https://lhpedclinic.com.tw/products/nutrition.html",
+   "answer": "不行，本站沒有線上購物，也不列價格。品項與現貨會變動，出發前請先來電 06-2516086 或用 LINE @lhpedclinic 確認。",
+   "kb_answer": "不行，本站沒有線上購物，也不列價格。品項與現貨會變動，出發前請先來電 06-2516086 或用 LINE @lhpedclinic 確認。",
+   "page": "產品介紹：寶乖亞、妙可適、舒特膚",
+   "source_url": "https://lhpedclinic.com.tw/products/index.html",
    "core": false,
    "seasonal": false
   },
   {
    "id": "Q1587",
    "kind": "faq",
-   "title": "孩子一定要額外吃益生菌或維他命嗎？",
+   "title": "寶乖亞 D-Plus 和飛樂適差在哪裡？",
    "questions": [
-    "孩子一定要額外吃益生菌或維他命嗎？"
+    "寶乖亞 D-Plus 和飛樂適差在哪裡？"
    ],
-   "answer": "不一定。飲食均衡的孩子，通常不必額外補充。不確定時，可以在看診時一起詢問。",
-   "kb_answer": "不一定。飲食均衡的孩子，通常不必額外補充。不確定時，可以在看診時一起詢問。",
-   "page": "兒童與家庭營養補充食品",
+   "answer": "差在菌株。D-Plus 用一株羅伊氏乳桿菌 DSM 17938；飛樂適用兩株，DSM 17938 加上 ATCC PTA 5289。兩款都含維生素 D3，不要自行一起吃。",
+   "kb_answer": "差在菌株。D-Plus 用一株羅伊氏乳桿菌 DSM 17938；飛樂適用兩株，DSM 17938 加上 ATCC PTA 5289。兩款都含維生素 D3，不要自行一起吃。",
+   "page": "寶乖亞、妙可適等兒童營養補充食品",
    "source_url": "https://lhpedclinic.com.tw/products/nutrition.html",
    "core": false,
    "seasonal": false
@@ -23397,13 +23397,13 @@
   {
    "id": "Q1588",
    "kind": "faq",
-   "title": "營養補充食品的價格要去哪裡問？",
+   "title": "妙可適滴液和妙可適 D3 滴液怎麼分？",
    "questions": [
-    "營養補充食品的價格要去哪裡問？"
+    "妙可適滴液和妙可適 D3 滴液怎麼分？"
    ],
-   "answer": "費用依項目與當日狀況不同，請來電 06-2516086 或在此聊天室輸入「專人服務」詢問。",
-   "kb_answer": "請到櫃檯或來電詢問。本站不列產品價格，也沒有線上購物。",
-   "page": "兒童與家庭營養補充食品",
+   "answer": "看菌株和維生素 D3。妙可適滴液含 LGG 與 BB-12 兩種菌株，沒有添加維生素 D3；妙可適 D3 滴液含 BB-12 一種菌株，並添加維生素 D3。兩款容量都是 8 g。",
+   "kb_answer": "看菌株和維生素 D3。妙可適滴液含 LGG 與 BB-12 兩種菌株，沒有添加維生素 D3；妙可適 D3 滴液含 BB-12 一種菌株，並添加維生素 D3。兩款容量都是 8 g。",
+   "page": "寶乖亞、妙可適等兒童營養補充食品",
    "source_url": "https://lhpedclinic.com.tw/products/nutrition.html",
    "core": false,
    "seasonal": false
@@ -23411,19 +23411,145 @@
   {
    "id": "Q1589",
    "kind": "faq",
+   "title": "台南哪裡買得到寶乖亞、妙可適、益妙兒和六鵬？",
+   "questions": [
+    "台南哪裡買得到寶乖亞、妙可適、益妙兒和六鵬？"
+   ],
+   "answer": "立欣診所（台南市北區育德路 467 號）現場有賣這四個品牌的部分品項，共 11 項。品項與現貨會變動，出發前請先來電 06-2516086 或用 LINE @lhpedclinic 確認。",
+   "kb_answer": "立欣診所（台南市北區育德路 467 號）現場有賣這四個品牌的部分品項，共 11 項。品項與現貨會變動，出發前請先來電 06-2516086 或用 LINE @lhpedclinic 確認。",
+   "page": "寶乖亞、妙可適等兒童營養補充食品",
+   "source_url": "https://lhpedclinic.com.tw/products/nutrition.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q1590",
+   "kind": "faq",
+   "title": "孩子已經在吃維生素 D，還可以吃 D-Plus 或 D3 滴液嗎？",
+   "questions": [
+    "孩子已經在吃維生素 D，還可以吃 D-Plus 或 D3 滴液嗎？"
+   ],
+   "answer": "先不要疊加。寶乖亞 D-Plus、寶乖亞飛樂適、妙可適 D3 滴液、綜合維他命與鈣粉都含維生素 D，請把正在吃的產品外盒帶來或拍照，由醫師或藥師算過每日總量再決定。",
+   "kb_answer": "先不要疊加。寶乖亞 D-Plus、寶乖亞飛樂適、妙可適 D3 滴液、綜合維他命與鈣粉都含維生素 D，請把正在吃的產品外盒帶來或拍照，由醫師或藥師算過每日總量再決定。",
+   "page": "寶乖亞、妙可適等兒童營養補充食品",
+   "source_url": "https://lhpedclinic.com.tw/products/nutrition.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q1591",
+   "kind": "faq",
+   "title": "益生菌可以和抗生素一起吃嗎？",
+   "questions": [
+    "益生菌可以和抗生素一起吃嗎？"
+   ],
+   "answer": "請先告訴醫師或藥師目前用的藥，由他們說明能不能一起用、要不要隔開時間。",
+   "kb_answer": "請先告訴醫師或藥師目前用的藥，由他們說明能不能一起用、要不要隔開時間。",
+   "page": "寶乖亞、妙可適等兒童營養補充食品",
+   "source_url": "https://lhpedclinic.com.tw/products/nutrition.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q1592",
+   "kind": "faq",
+   "title": "孩子一定要額外吃益生菌或維他命嗎？",
+   "questions": [
+    "孩子一定要額外吃益生菌或維他命嗎？"
+   ],
+   "answer": "不一定。飲食均衡的孩子，通常不必額外補充。不確定時，可以在看診時一起詢問。",
+   "kb_answer": "不一定。飲食均衡的孩子，通常不必額外補充。不確定時，可以在看診時一起詢問。",
+   "page": "寶乖亞、妙可適等兒童營養補充食品",
+   "source_url": "https://lhpedclinic.com.tw/products/nutrition.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q1593",
+   "kind": "faq",
+   "title": "營養補充食品的價格要去哪裡問？",
+   "questions": [
+    "營養補充食品的價格要去哪裡問？"
+   ],
+   "answer": "費用依項目與當日狀況不同，請來電 06-2516086 或在此聊天室輸入「專人服務」詢問。",
+   "kb_answer": "請到櫃檯或來電詢問。本站不列產品價格，也沒有線上購物。",
+   "page": "寶乖亞、妙可適等兒童營養補充食品",
+   "source_url": "https://lhpedclinic.com.tw/products/nutrition.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q1594",
+   "kind": "faq",
+   "title": "寶乖亞、妙可適的評價要怎麼看？",
+   "questions": [
+    "寶乖亞、妙可適的評價要怎麼看？"
+   ],
+   "answer": "本站不提供使用心得或評分。每個孩子的狀況不同，別人的心得不能直接套用。可以先比對菌株、有沒有添加維生素 D3、劑型與外盒的適用年齡，再問醫師或藥師適不適合。",
+   "kb_answer": "本站不提供使用心得或評分。每個孩子的狀況不同，別人的心得不能直接套用。可以先比對菌株、有沒有添加維生素 D3、劑型與外盒的適用年齡，再問醫師或藥師適不適合。",
+   "page": "寶乖亞、妙可適等兒童營養補充食品",
+   "source_url": "https://lhpedclinic.com.tw/products/nutrition.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q1595",
+   "kind": "faq",
+   "title": "舒特膚新康美和加強舒敏差在哪裡？",
+   "questions": [
+    "舒特膚新康美和加強舒敏差在哪裡？"
+   ],
+   "answer": "以立欣診所備有的品項來看，差在使用部位。新康美有身體與臉部用的潔膚泡泡，以及身體用的修復精華乳；加強舒敏有臉部用的潔膚泡泡與修護霜。",
+   "kb_answer": "以立欣診所備有的品項來看，差在使用部位。新康美有身體與臉部用的潔膚泡泡，以及身體用的修復精華乳；加強舒敏有臉部用的潔膚泡泡與修護霜。",
+   "page": "舒特膚新康美、加強舒敏與防曬用品",
+   "source_url": "https://lhpedclinic.com.tw/products/skincare.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q1596",
+   "kind": "faq",
+   "title": "舒特膚的乳霜和乳液怎麼選？",
+   "questions": [
+    "舒特膚的乳霜和乳液怎麼選？"
+   ],
+   "answer": "看膚感和季節。乳霜較油潤，例如長效潤膚霜；乳液較清爽，例如新康美修復精華乳。兩種都是日常保濕用的化粧品。",
+   "kb_answer": "看膚感和季節。乳霜較油潤，例如長效潤膚霜；乳液較清爽，例如新康美修復精華乳。兩種都是日常保濕用的化粧品。",
+   "page": "舒特膚新康美、加強舒敏與防曬用品",
+   "source_url": "https://lhpedclinic.com.tw/products/skincare.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q1597",
+   "kind": "faq",
+   "title": "台南哪裡買得到舒特膚？",
+   "questions": [
+    "台南哪裡買得到舒特膚？"
+   ],
+   "answer": "立欣診所（台南市北區育德路 467 號）現場有賣舒特膚新康美、加強舒敏、長效潤膚霜與防曬霜，共 6 項。品項與現貨會變動，出發前請先來電 06-2516086 或用 LINE @lhpedclinic 確認。",
+   "kb_answer": "立欣診所（台南市北區育德路 467 號）現場有賣舒特膚新康美、加強舒敏、長效潤膚霜與防曬霜，共 6 項。品項與現貨會變動，出發前請先來電 06-2516086 或用 LINE @lhpedclinic 確認。",
+   "page": "舒特膚新康美、加強舒敏與防曬用品",
+   "source_url": "https://lhpedclinic.com.tw/products/skincare.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q1598",
+   "kind": "faq",
    "title": "舒特膚是診所專賣嗎？",
    "questions": [
     "舒特膚是診所專賣嗎？"
    ],
    "answer": "不是只在診所賣。依品牌官網標示，新康美修復精華乳在藥局、醫院與診所等通路販售，立欣診所是其中之一。",
    "kb_answer": "不是只在診所賣。依品牌官網標示，新康美修復精華乳在藥局、醫院與診所等通路販售，立欣診所是其中之一。",
-   "page": "舒特膚清潔、保濕與防曬用品",
+   "page": "舒特膚新康美、加強舒敏與防曬用品",
    "source_url": "https://lhpedclinic.com.tw/products/skincare.html",
    "core": false,
    "seasonal": false
   },
   {
-   "id": "Q1590",
+   "id": "Q1599",
    "kind": "faq",
    "title": "舒特膚可以取代醫師開的藥膏嗎？",
    "questions": [
@@ -23431,13 +23557,13 @@
    ],
    "answer": "不可以。舒特膚的這些品項是日常清潔、保濕與防曬用的化粧品，不是藥品。醫師開立的藥膏請照醫囑使用。",
    "kb_answer": "不可以。舒特膚的這些品項是日常清潔、保濕與防曬用的化粧品，不是藥品。醫師開立的藥膏請照醫囑使用。",
-   "page": "舒特膚清潔、保濕與防曬用品",
+   "page": "舒特膚新康美、加強舒敏與防曬用品",
    "source_url": "https://lhpedclinic.com.tw/products/skincare.html",
    "core": false,
    "seasonal": false
   },
   {
-   "id": "Q1591",
+   "id": "Q1600",
    "kind": "faq",
    "title": "孩子第一次用新的乳液或乳霜，要注意什麼？",
    "questions": [
@@ -23445,13 +23571,13 @@
    ],
    "answer": "先在手臂內側小範圍試擦 2～3 天。出現刺痛、變紅或搔癢就停用，並讓醫師看看。",
    "kb_answer": "先在手臂內側小範圍試擦 2～3 天。出現刺痛、變紅或搔癢就停用，並讓醫師看看。",
-   "page": "舒特膚清潔、保濕與防曬用品",
+   "page": "舒特膚新康美、加強舒敏與防曬用品",
    "source_url": "https://lhpedclinic.com.tw/products/skincare.html",
    "core": false,
    "seasonal": false
   },
   {
-   "id": "Q1592",
+   "id": "Q1601",
    "kind": "faq",
    "title": "舒特膚的價格要去哪裡問？",
    "questions": [
@@ -23459,7 +23585,21 @@
    ],
    "answer": "費用依項目與當日狀況不同，請來電 06-2516086 或在此聊天室輸入「專人服務」詢問。",
    "kb_answer": "請到櫃檯或來電詢問。本站不列產品價格，也沒有線上購物。",
-   "page": "舒特膚清潔、保濕與防曬用品",
+   "page": "舒特膚新康美、加強舒敏與防曬用品",
+   "source_url": "https://lhpedclinic.com.tw/products/skincare.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q1602",
+   "kind": "faq",
+   "title": "舒特膚的評價要怎麼看？",
+   "questions": [
+    "舒特膚的評價要怎麼看？"
+   ],
+   "answer": "本站不提供使用心得或評分。每個人的膚質不同，可以先比對使用部位、劑型與外盒全成分，再小範圍試擦 2～3 天，看自己的皮膚適不適合。",
+   "kb_answer": "本站不提供使用心得或評分。每個人的膚質不同，可以先比對使用部位、劑型與外盒全成分，再小範圍試擦 2～3 天，看自己的皮膚適不適合。",
+   "page": "舒特膚新康美、加強舒敏與防曬用品",
    "source_url": "https://lhpedclinic.com.tw/products/skincare.html",
    "core": false,
    "seasonal": false
