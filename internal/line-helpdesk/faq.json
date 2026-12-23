@@ -2,13 +2,13 @@
  "meta": {
   "source": {
    "kb": "AI客服知識庫_立欣診所_正本_20260924.md",
-   "kb_sha256": "0a1c2e98207de2a44858db70b8ec869dfe455acc34db65f41b9f4c0e5d3a0e5c"
+   "kb_sha256": "c2d49dc72684aca40f3c7226ca018d8850e97e5ccf217c1f439f6995a5af52c9"
   },
-  "knowledge_sha256": "b9f9e7dc8fcc96a4d32fb2ad6e9ddf5e80cc7e143e178c9351e53155a2fd1707",
+  "knowledge_sha256": "d12c7e1156affc78175e6489f57e0c6bb9bf5d4f7320c43d193b0709b2c7cc3b",
   "reviewed_at": "2026-09-24",
   "site": "https://lhpedclinic.com.tw",
   "counts": {
-   "faq": 1621,
+   "faq": 1623,
    "ops": 8,
    "notice": 4,
    "navigation": 1
@@ -23411,12 +23411,12 @@
   {
    "id": "Q1589",
    "kind": "faq",
-   "title": "台南哪裡買得到寶乖亞、妙可適？",
+   "title": "台南哪裡買得到寶乖亞、妙可適、益妙兒和六鵬？",
    "questions": [
-    "台南哪裡買得到寶乖亞、妙可適？"
+    "台南哪裡買得到寶乖亞、妙可適、益妙兒和六鵬？"
    ],
-   "answer": "立欣診所（台南市北區育德路 467 號）現場備有寶乖亞與妙可適。品項與現貨會變動，出發前請先來電 06-2516086 或用 LINE @lhpedclinic 確認。",
-   "kb_answer": "立欣診所（台南市北區育德路 467 號）現場備有寶乖亞與妙可適。品項與現貨會變動，出發前請先來電 06-2516086 或用 LINE @lhpedclinic 確認。",
+   "answer": "立欣診所（台南市北區育德路 467 號）現場有賣這四個品牌的部分品項，共 11 項。品項與現貨會變動，出發前請先來電 06-2516086 或用 LINE @lhpedclinic 確認。",
+   "kb_answer": "立欣診所（台南市北區育德路 467 號）現場有賣這四個品牌的部分品項，共 11 項。品項與現貨會變動，出發前請先來電 06-2516086 或用 LINE @lhpedclinic 確認。",
    "page": "寶乖亞、妙可適等兒童營養補充食品",
    "source_url": "https://lhpedclinic.com.tw/products/nutrition.html",
    "core": false,
@@ -23481,6 +23481,20 @@
   {
    "id": "Q1594",
    "kind": "faq",
+   "title": "寶乖亞、妙可適的評價要怎麼看？",
+   "questions": [
+    "寶乖亞、妙可適的評價要怎麼看？"
+   ],
+   "answer": "本站不提供使用心得或評分。每個孩子的狀況不同，別人的心得不能直接套用。可以先比對菌株、有沒有添加維生素 D3、劑型與外盒的適用年齡，再問醫師或藥師適不適合。",
+   "kb_answer": "本站不提供使用心得或評分。每個孩子的狀況不同，別人的心得不能直接套用。可以先比對菌株、有沒有添加維生素 D3、劑型與外盒的適用年齡，再問醫師或藥師適不適合。",
+   "page": "寶乖亞、妙可適等兒童營養補充食品",
+   "source_url": "https://lhpedclinic.com.tw/products/nutrition.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q1595",
+   "kind": "faq",
    "title": "舒特膚新康美和加強舒敏差在哪裡？",
    "questions": [
     "舒特膚新康美和加強舒敏差在哪裡？"
@@ -23493,7 +23507,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1595",
+   "id": "Q1596",
    "kind": "faq",
    "title": "舒特膚的乳霜和乳液怎麼選？",
    "questions": [
@@ -23507,21 +23521,21 @@
    "seasonal": false
   },
   {
-   "id": "Q1596",
+   "id": "Q1597",
    "kind": "faq",
    "title": "台南哪裡買得到舒特膚？",
    "questions": [
     "台南哪裡買得到舒特膚？"
    ],
-   "answer": "立欣診所（台南市北區育德路 467 號）現場備有舒特膚的清潔、保濕與防曬用品。品項與現貨會變動，出發前請先來電 06-2516086 或用 LINE @lhpedclinic 確認。",
-   "kb_answer": "立欣診所（台南市北區育德路 467 號）現場備有舒特膚的清潔、保濕與防曬用品。品項與現貨會變動，出發前請先來電 06-2516086 或用 LINE @lhpedclinic 確認。",
+   "answer": "立欣診所（台南市北區育德路 467 號）現場有賣舒特膚新康美、加強舒敏、長效潤膚霜與防曬霜，共 6 項。品項與現貨會變動，出發前請先來電 06-2516086 或用 LINE @lhpedclinic 確認。",
+   "kb_answer": "立欣診所（台南市北區育德路 467 號）現場有賣舒特膚新康美、加強舒敏、長效潤膚霜與防曬霜，共 6 項。品項與現貨會變動，出發前請先來電 06-2516086 或用 LINE @lhpedclinic 確認。",
    "page": "舒特膚新康美、加強舒敏與防曬用品",
    "source_url": "https://lhpedclinic.com.tw/products/skincare.html",
    "core": false,
    "seasonal": false
   },
   {
-   "id": "Q1597",
+   "id": "Q1598",
    "kind": "faq",
    "title": "舒特膚是診所專賣嗎？",
    "questions": [
@@ -23535,7 +23549,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1598",
+   "id": "Q1599",
    "kind": "faq",
    "title": "舒特膚可以取代醫師開的藥膏嗎？",
    "questions": [
@@ -23549,7 +23563,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1599",
+   "id": "Q1600",
    "kind": "faq",
    "title": "孩子第一次用新的乳液或乳霜，要注意什麼？",
    "questions": [
@@ -23563,7 +23577,7 @@
    "seasonal": false
   },
   {
-   "id": "Q1600",
+   "id": "Q1601",
    "kind": "faq",
    "title": "舒特膚的價格要去哪裡問？",
    "questions": [
@@ -23571,6 +23585,20 @@
    ],
    "answer": "費用依項目與當日狀況不同，請來電 06-2516086 或在此聊天室輸入「專人服務」詢問。",
    "kb_answer": "請到櫃檯或來電詢問。本站不列產品價格，也沒有線上購物。",
+   "page": "舒特膚新康美、加強舒敏與防曬用品",
+   "source_url": "https://lhpedclinic.com.tw/products/skincare.html",
+   "core": false,
+   "seasonal": false
+  },
+  {
+   "id": "Q1602",
+   "kind": "faq",
+   "title": "舒特膚的評價要怎麼看？",
+   "questions": [
+    "舒特膚的評價要怎麼看？"
+   ],
+   "answer": "本站不提供使用心得或評分。每個人的膚質不同，可以先比對使用部位、劑型與外盒全成分，再小範圍試擦 2～3 天，看自己的皮膚適不適合。",
+   "kb_answer": "本站不提供使用心得或評分。每個人的膚質不同，可以先比對使用部位、劑型與外盒全成分，再小範圍試擦 2～3 天，看自己的皮膚適不適合。",
    "page": "舒特膚新康美、加強舒敏與防曬用品",
    "source_url": "https://lhpedclinic.com.tw/products/skincare.html",
    "core": false,
