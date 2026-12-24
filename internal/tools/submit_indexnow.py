@@ -60,7 +60,9 @@ def main():
         sys.exit("❌ sitemap 未解析出任何頁面 URL")
 
     if args.only:
-        missing = [u for u in args.only if u not in pages]
+        # 指名送出時，sitemap 內的 PDF 也接受（全站模式仍只送網頁）
+        allowed = set(pages) | {u for u in locs if u.endswith(".pdf")}
+        missing = [u for u in args.only if u not in allowed]
         if missing:
             sys.exit("❌ 下列 URL 不在 sitemap 內，拒絕提交：\n  "
                      + "\n  ".join(missing))
