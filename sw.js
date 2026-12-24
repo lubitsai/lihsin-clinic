@@ -71,11 +71,13 @@
    ⚠️ 2026-09-29b v9：同日再次同網址覆蓋該 PDF（全篇對齊官網 9 月版），依同一判準 bump。
    ⚠️ 2026-10-19 v10：同網址覆蓋 /favicon.ico（院長提供卡通小鹿向量檔重製，圖案不變、
       提高畫質並增加 64／128px），依上列判準 bump。
+   ⚠️ 2026-12-24 v20：同網址覆蓋 /docs/lihsin-clinic-intro-2026.pdf（目錄連結改內部跳頁，
+      文字不變），依上列判準 bump。
    移除方式（kill switch）：見 docs/PWA部署包說明 §7。
    ============================================================ */
 'use strict';
 
-const VERSION = 'lhpc-pwa-v19';
+const VERSION = 'lhpc-pwa-v20';
 const PRECACHE = [
   '/offline.html',
   '/tailwind.css',
