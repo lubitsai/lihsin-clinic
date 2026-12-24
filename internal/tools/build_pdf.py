@@ -364,9 +364,9 @@ def build_story():
     for key, name in SECTIONS:
         dots = '…' * max(3, 32 - len(name))
         toc_rows.append([
-            Paragraph('<link destination="%s" color="#333333">%s　%s</link>' % (key, name, dots),
+            Paragraph('<link href="#%s" color="#333333">%s　%s</link>' % (key, name, dots),
                       toc_st),
-            Paragraph('<link destination="%s" color="#333333">%s</link>'
+            Paragraph('<link href="#%s" color="#333333">%s</link>'
                       % (key, SECTION_PAGES.get(key, '')), toc_pg),
         ])
     toc_t = Table(toc_rows, colWidths=[140 * mm, 10 * mm])
@@ -1123,7 +1123,33 @@ def build(out_path):
 
     if first_pass != SECTION_PAGES:
         print("⚠️ 兩趟頁碼不一致，目錄可能失準：", first_pass, SECTION_PAGES)
+    check_links(out_path)
     return doc.page
+
+
+def check_links(out_path):
+    """連結防線：PDF 內只准完整網址或內部跳頁。
+
+    目錄原本寫 <link destination="sec01">，被 reportlab 輸出成相對網址，瀏覽器與 Google
+    解析成 /docs/sec01 而 404（2026-12-24 GSC 查獲）。內部跳頁必須寫 href="#書籤名"。
+    """
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        print("⚠️ 未安裝 pypdf，略過連結檢查（pip install pypdf 後重跑）")
+        return
+    bad, internal = [], 0
+    for page in PdfReader(out_path).pages:
+        for annot in page.get('/Annots') or []:
+            annot = annot.get_object()
+            uri = (annot.get('/A') or {}).get('/URI')
+            if uri is None:
+                internal += 1
+            elif not str(uri).startswith(('https://', 'http://', 'tel:', 'mailto:')):
+                bad.append(str(uri))
+    if bad:
+        raise SystemExit("❌ PDF 含相對網址，會變成 404：%s" % sorted(set(bad)))
+    print("   連結檢查通過（內部跳頁 %d 個）" % internal)
 
 
 if __name__ == '__main__':
