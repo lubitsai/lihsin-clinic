@@ -583,6 +583,8 @@ jobs:
           check /images/health-token-2026-infographic.jpg 200
           check /news/japan-flu-travel-2026.html 200
           check /images/japan-flu-travel-2026-infographic.jpg 200
+          check /images/glp1-diabetes-nhi-infographic.jpg 200
+          check /images/glp1-diabetes-nhi-medications-infographic.jpg 200
           # 2026-12-16：/en/、/ja/ 專屬社群分享圖（og:image、twitter:image、primaryImageOfPage 的標的）
           check /images/og-image-en.jpg 200
           check /images/og-image-ja.jpg 200

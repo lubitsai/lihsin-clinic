@@ -1226,6 +1226,8 @@
 
   <url>
     <loc>https://lhpedclinic.com.tw/health/glp1-diabetes-nhi.html</loc>
+    <image:image><image:loc>https://lhpedclinic.com.tw/images/glp1-diabetes-nhi-infographic.jpg</image:loc></image:image>
+    <image:image><image:loc>https://lhpedclinic.com.tw/images/glp1-diabetes-nhi-medications-infographic.jpg</image:loc></image:image>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
