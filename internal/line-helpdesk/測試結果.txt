@@ -1,3 +1,9 @@
+2026-12-25 第二版 3.03（重新打包：題庫與程式同 3.02；一致性比對加 14 句 OTC 產品問法；取代未部署的 3.02）
+- LINE unittest 完整版（requirements.lock.txt）：147 項全過。
+- sync_assistants.py：官網 426 assertions 全過；一致性比對 666 句全部一致；validate_site 通過。
+- 抽測 14 句產品問法：兩邊結果一致；價格問句回「請來電或輸入專人服務」，不報價。
+- 未對真實 Google Cloud／LINE 執行；尚未部署。
+
 2026-12-25 第二版 3.02（題庫重產：氣喘遺傳題標題改「氣喘會遺傳嗎？爸爸媽媽有氣喘，孩子也會有嗎？」；程式同 3.01；取代未部署的 3.01）
 - LINE unittest 完整版（requirements.lock.txt）：147 項全過。
 - sync_assistants.py：官網 426 assertions 全過；一致性比對 652 句全部一致；validate_site 通過（ERROR 0／WARN 0）。
