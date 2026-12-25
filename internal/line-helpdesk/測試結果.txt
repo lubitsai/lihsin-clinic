@@ -1,3 +1,8 @@
+2026-12-25 第二版 3.02（題庫重產：氣喘遺傳題標題改「氣喘會遺傳嗎？爸爸媽媽有氣喘，孩子也會有嗎？」；程式同 3.01；取代未部署的 3.01）
+- LINE unittest 完整版（requirements.lock.txt）：147 項全過。
+- sync_assistants.py：官網 426 assertions 全過；一致性比對 652 句全部一致；validate_site 通過（ERROR 0／WARN 0）。
+- 未對真實 Google Cloud／LINE 執行；尚未部署。
+
 2026-12-25 第二版 3.01（題庫重產：成人 B 型肝炎疫苗 900 元、兒童氣喘等新增 49 題；core.py 加同義詞「麻腮風／麻風腮」＝MMR；取代未部署的 3.00）
 - LINE unittest 完整版（requirements.lock.txt）：147 項全過。
 - sync_assistants.py：官網 426 assertions 全過；一致性比對 652 句全部一致；validate_site 通過（ERROR 0／WARN 0）。
