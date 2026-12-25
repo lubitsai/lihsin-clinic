@@ -1,3 +1,9 @@
+2026-12-25 第二版 3.08（題庫重產：新增糖尿病前期、胰妥讚與週纖達差別 2 題，PR #773；程式同 3.07；取代未部署的 3.07）
+- LINE unittest 完整版（requirements.lock.txt）：147 項全過。
+- sync_assistants.py：官網 426 assertions 全過；一致性比對 680 句（去重後）全部一致；validate_site 通過（WARN 1：W-CITEDOC）。
+- 「胰妥讚和週纖達差在哪」LINE 相似題第 1 名＝「胰妥讚和週纖達有什麼不同？」；「糖尿病前期可以打胰妥讚嗎」第 1 名＝糖尿病前期題；「週纖達多少錢」照舊回價目。
+- 未對真實 Google Cloud／LINE 執行；尚未部署。
+
 2026-12-25 第二版 3.07（題庫重產：胰妥讚健保問答修正，PR #771；程式同 3.06；取代未部署的 3.06）
 - LINE unittest 完整版（requirements.lock.txt）：147 項全過。
 - sync_assistants.py：官網 426 assertions 全過；一致性比對 678 句（去重後）全部一致；validate_site 通過（WARN 1：W-CITEDOC）。
