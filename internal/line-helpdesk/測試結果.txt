@@ -1,3 +1,8 @@
+2026-12-25 第二版 3.01（題庫重產：成人 B 型肝炎疫苗 900 元、兒童氣喘等新增 49 題；core.py 加同義詞「麻腮風／麻風腮」＝MMR；取代未部署的 3.00）
+- LINE unittest 完整版（requirements.lock.txt）：147 項全過。
+- sync_assistants.py：官網 426 assertions 全過；一致性比對 652 句全部一致；validate_site 通過（ERROR 0／WARN 0）。
+- 未對真實 Google Cloud／LINE 執行；尚未部署。
+
 2026-12-19 第二版 3.00（題庫重產：12/17～1/1 門診異動公告、鼻噴劑 FAQ、兒童肥胖 8 題，移除過期公告題；程式同 2.99；取代未部署的 2.99）
 - LINE unittest 完整版（requirements.lock.txt）：147 項全過。
 - sync_assistants.py：官網 424 assertions 全過；一致性比對 644 句全部一致；validate_site 通過（WARN 1＝/en/ description 192 字，12-11b 已核可）。
