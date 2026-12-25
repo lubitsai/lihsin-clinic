@@ -1,3 +1,9 @@
+2026-12-25 第二版 3.04（題庫重產：益生菌購買題標題改「台南哪裡買得到益生菌？寶乖亞、妙可適、益妙兒和六鵬」；程式同 3.03；取代未部署的 3.03）
+- LINE unittest 完整版（requirements.lock.txt）：147 項全過。
+- sync_assistants.py：官網 426 assertions 全過；一致性比對 668 句全部一致；validate_site 通過。
+- 「有賣益生菌嗎」「診所有賣益生菌嗎」「台南益生菌哪裡買」兩邊皆排第 1 題命中。
+- 未對真實 Google Cloud／LINE 執行；尚未部署。
+
 2026-12-25 第二版 3.03（重新打包：題庫與程式同 3.02；一致性比對加 14 句 OTC 產品問法；取代未部署的 3.02）
 - LINE unittest 完整版（requirements.lock.txt）：147 項全過。
 - sync_assistants.py：官網 426 assertions 全過；一致性比對 666 句全部一致；validate_site 通過。
