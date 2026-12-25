@@ -1,3 +1,9 @@
+2026-12-25 第二版 3.05（題庫重產：包莖頁新增割包皮 2 題、頁名改「包皮清潔與要不要割包皮」；程式同 3.04；取代未部署的 3.04）
+- LINE unittest 完整版（requirements.lock.txt）：147 項全過。
+- sync_assistants.py：官網 426 assertions 全過；一致性比對 672 句全部一致；validate_site 通過。
+- 「男寶寶要割包皮嗎」「新生兒需要割包皮嗎」LINE 相似題第 1 名＝「男寶寶需要一出生就割包皮嗎？」；「宗教想幫小孩割包皮」第 1 名＝宗教文化題。
+- 未對真實 Google Cloud／LINE 執行；尚未部署。
+
 2026-12-25 第二版 3.04（題庫重產：益生菌購買題標題改「台南哪裡買得到益生菌？寶乖亞、妙可適、益妙兒和六鵬」；程式同 3.03；取代未部署的 3.03）
 - LINE unittest 完整版（requirements.lock.txt）：147 項全過。
 - sync_assistants.py：官網 426 assertions 全過；一致性比對 668 句全部一致；validate_site 通過。
