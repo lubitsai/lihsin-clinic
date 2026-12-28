@@ -1,3 +1,8 @@
+2026-12-28 第二版 3.11（輪狀疫苗月齡問法分流、本院公費僅提供 3 劑型，PR #778、#779；`core.py` 有改；取代未部署的 3.10）
+- LINE unittest 完整版（requirements.lock.txt）：148 項全過。
+- sync_assistants.py：官網 435 assertions 全過；一致性比對 698 句（去重後）全部一致；validate_site ERROR 0（WARN 1＝glp1-diabetes-nhi 參考來源，與本版無關）。
+- 未對真實 Google Cloud／LINE 執行；尚未部署。
+
 2026-12-28 第二版 3.10（題庫重產：輪狀疫苗 8 個月算法、IgG 說明、移除過期公告；程式同 3.09；取代未部署的 3.09）
 - LINE unittest 完整版（requirements.lock.txt）：147 項全過。
 - sync_assistants.py：官網 426 assertions 全過；一致性比對 694 句（去重後）全部一致；validate_site ERROR 0（WARN 1＝glp1-diabetes-nhi 參考來源，與本版無關）。
