@@ -1,3 +1,8 @@
+2026-12-28 第二版 3.10（題庫重產：移除過期的 12/17～12/25 門診公告題；程式同 3.09；取代未部署的 3.09）
+- LINE unittest 完整版（requirements.lock.txt）：147 項全過。
+- sync_assistants.py：官網 426 assertions 全過；一致性比對全部一致；validate_site ERROR 0（WARN 1＝glp1-diabetes-nhi 參考來源，與本版無關）。
+- 未對真實 Google Cloud／LINE 執行；尚未部署。
+
 2026-12-28 第二版 3.09（題庫重產：OTC 產品新增 5 題、價格題改題目與補電話；程式同 3.08；取代未部署的 3.08）
 - LINE unittest 完整版（requirements.lock.txt）：147 項全過。
 - sync_assistants.py：官網 426 assertions 全過；一致性比對全部一致；validate_site ERROR 0（WARN 1＝glp1-diabetes-nhi 參考來源，與本版無關）。
