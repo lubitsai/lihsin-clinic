@@ -1,3 +1,8 @@
+2026-12-28 第二版 3.13（題庫重產：公費輪狀病毒疫苗到貨公告；程式同 3.12；取代未部署的 3.12）
+- LINE unittest 完整版（requirements.lock.txt）：149 項全過。
+- sync_assistants.py：官網 445 assertions 全過；一致性比對全部一致；validate_site ERROR 0（WARN 1＝glp1-diabetes-nhi 參考來源，與本版無關）。
+- 未對真實 Google Cloud／LINE 執行；尚未部署。
+
 2026-12-28 第二版 3.12（緊急字詞補「果醬色血便」；`core.py` 有改；取代未部署的 3.11）
 - LINE unittest 完整版（requirements.lock.txt）：149 項全過。
 - sync_assistants.py：官網 445 assertions 全過；一致性比對全部一致；validate_site ERROR 0（WARN 1＝glp1-diabetes-nhi 參考來源，與本版無關）。
