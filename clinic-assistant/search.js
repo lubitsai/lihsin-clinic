@@ -152,6 +152,10 @@ const STUDENT = /學生|國小|國中|高中|高職|小學|補接種/;
 // 標題改了就找不到 → 回 null、交給後面的分流（不會指錯題）；test_assistant.mjs 斷言四題都在。LINE 程式包逐字核對本段。
 // 疫苗停打固定回覆（院長 2026-10-08 逐字提供）＋各日最後施打時間（由週班表算：最後一診結束前 1 小時）
 const VAX_CUTOFF_REPLY = '您好，因疫苗清點與申報作業，本院於每日最後一診結束前一小時暫停疫苗施打。若需接種疫苗，請於打烊前一小時前到院，謝謝您的配合！';
+// 輪狀疫苗的月齡上限（院長 2026-12-28「修正輪狀問法」）：「最晚幾個月要打完」「8 個月怎麼算」問的是月齡，不是每日停打時間；
+// 先於 VAX_CUTOFF，直接回官網既有題目。問幾點、星期幾或接種後症狀的不走這裡。
+const ROTA_AGE = /^(?=.*輪狀)(?=.*(?:疫苗|接種|打(?!點滴)))(?!.*(?:幾點|今天|明天|後天|週[一二三四五六日末]|星期|禮拜|發燒|腹瀉|拉肚子|血便|哭鬧|嘔吐|吐|副作用)).*(?:最晚|最遲|截止|幾個月|月齡|年齡|幾週|多大|來不及|超過.{0,6}(?:月|週|歲|時間)|個月.{0,6}(?:怎麼算|如何算|計算|還能|還可以|可以打|能打|能不能|以?內|以?前|打完|當天))/;
+const PIN_ROTA_AGE = ['輪狀病毒疫苗幾個月打？有月齡上限嗎？'];
 const PIN_CUTOFF = ['週六、週日或夜診時段可以接種疫苗嗎？', '打疫苗需要預約嗎？要先確認有沒有貨嗎？'];
 const PIN_FLU_DOCS = ['打流感疫苗要預約嗎？可以直接現場掛號嗎？當天要帶什麼？', '國小到高中職學生要打公費流感疫苗，需要帶什麼？'];
 const PIN_FLU_DOCS_STUDENT = ['國小到高中職學生要打公費流感疫苗，需要帶什麼？', '打流感疫苗要預約嗎？可以直接現場掛號嗎？當天要帶什麼？'];
@@ -489,6 +493,10 @@ export function createAssistant(kb) {
       return reply('action', '線上小幫手無法代為預約、改期、取消，也查不到個人的預約、號次或候診時間。', [factsBlock(['booking', 'queue', 'phone'])]);
     }
     // 5-0a. 疫苗最後施打時間、打流感疫苗要帶什麼：直接回官網既有題目（不新增答案文字；pinned 定義在 3-1a 前）
+    if (ROTA_AGE.test(q) && !PRICE.test(q) && !NASAL_STOCK.test(q)) {
+      const r = pinned(PIN_ROTA_AGE);
+      if (r) return r;
+    }
     if (VAX_CUTOFF.test(q) && !PRICE.test(q)) {
       const r = pinned(PIN_CUTOFF);
       return reply('results', [VAX_CUTOFF_REPLY, cutoffLine()].filter(Boolean).join('\n'), r ? r.blocks : []);

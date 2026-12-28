@@ -274,6 +274,11 @@ for (const q of ['最後幾點可以打疫苗？', '幾點以後不能打疫苗'
   n++; assert(r.text.endsWith('最後施打時間：週一至週五 20:30、週六 17:00、週日 20:00。'), `「${q}」應列出各日最後施打時間`);
   n++; assert(/20:30.*17:00.*20:00/.test(first(r)?.text), `「${q}」第一題應列出停打時間`);
 }
+// 輪狀疫苗月齡上限（2026-12-28）：問月齡回月齡題，問幾點仍回停打時間；問價格、症狀不走月齡題
+const T_ROTA = '輪狀病毒疫苗幾個月打？有月齡上限嗎？';
+for (const q of ['輪狀疫苗8個月怎麼算', '輪狀疫苗最晚幾個月要打完', '輪狀疫苗最晚什麼時候打', '寶寶超過8個月還可以打輪狀嗎', '輪狀病毒疫苗滿8個月還能打嗎']) { n++; assert.equal(first(ask(q))?.title ?? first(ask(q))?.q, T_ROTA, `「${q}」應回月齡題`); }
+for (const q of ['輪狀疫苗最晚幾點可以打', '週六輪狀疫苗最晚幾點', '疫苗最晚幾點打']) { n++; assert(ask(q).text.includes('最後施打時間'), `「${q}」應回停打時間`); }
+n++; assert.equal(ask('輪狀病毒疫苗多少錢').kind, 'price_item');
 const T_KIDS = '打流感疫苗要預約嗎？可以直接現場掛號嗎？當天要帶什麼？', T_STUDENT = '國小到高中職學生要打公費流感疫苗，需要帶什麼？';
 const T_CUTOFF = '週六、週日或夜診時段可以接種疫苗嗎？', T_BOOK = '打疫苗需要預約嗎？要先確認有沒有貨嗎？';
 for (const t of [T_KIDS, T_STUDENT, T_CUTOFF, T_BOOK]) { n++; assert(live.faqs.some((r) => r.title === t), `5-0a 指定題目不存在：${t}`); }
