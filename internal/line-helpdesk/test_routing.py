@@ -52,6 +52,12 @@ class RoutingTests(unittest.TestCase):
             self.assertTrue(msg['text'].endswith('最後施打時間：週一至週五 20:30、週六 17:00、週日 20:00。'), q)
             self.assertEqual(msg['buttons'], [T['Q226'], T['Q198']], q)
 
+    def test_currant_jelly_stool_is_urgent(self):
+        for q in ['打完輪狀疫苗果醬色血便', '輪狀疫苗後大便像果醬', '寶寶大便像果醬', '果醬色的大便', '便便是果醬狀']:
+            self.assertEqual(route(q)[0], 'urgent', q)
+        for q in ['寶寶幾個月可以吃果醬', '堅果醬怎麼給寶寶吃', '吃果醬會過敏嗎', '順便買果醬', '輪狀疫苗會有副作用嗎']:
+            self.assertNotEqual(route(q)[0], 'urgent', q)
+
     def test_rotavirus_age_limit(self):
         want = CAT.titles['輪狀病毒疫苗幾個月打？有月齡上限嗎？']['answer']
         for q in ['輪狀疫苗8個月怎麼算', '輪狀疫苗最晚幾個月要打完', '輪狀疫苗最晚什麼時候打', '寶寶超過8個月還可以打輪狀嗎', '輪狀病毒疫苗滿8個月還能打嗎']:
