@@ -52,6 +52,15 @@ class RoutingTests(unittest.TestCase):
             self.assertTrue(msg['text'].endswith('最後施打時間：週一至週五 20:30、週六 17:00、週日 20:00。'), q)
             self.assertEqual(msg['buttons'], [T['Q226'], T['Q198']], q)
 
+    def test_rotavirus_age_limit(self):
+        want = CAT.titles['輪狀病毒疫苗幾個月打？有月齡上限嗎？']['answer']
+        for q in ['輪狀疫苗8個月怎麼算', '輪狀疫苗最晚幾個月要打完', '輪狀疫苗最晚什麼時候打', '寶寶超過8個月還可以打輪狀嗎', '輪狀病毒疫苗滿8個月還能打嗎']:
+            action, msg = route(q)
+            self.assertEqual((action, msg['text']), ('answer', want), q)
+        for q in ['輪狀疫苗最晚幾點可以打', '週六輪狀疫苗最晚幾點', '疫苗最晚幾點打']:
+            action, msg = route(q)
+            self.assertIn('最後施打時間', msg['text'], q)
+
     def test_flu_documents(self):
         for q, first, second in [('3歲小孩打公費流感要帶什麼', 'Q524', 'Q202'), ('打流感疫苗要帶什麼', 'Q524', 'Q202'),
                                  ('學生打公費流感要帶什麼', 'Q202', 'Q524'), ('國中生打公費流感要帶什麼證件', 'Q202', 'Q524')]:

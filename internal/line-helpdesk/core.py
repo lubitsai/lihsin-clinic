@@ -357,6 +357,7 @@ ROUTE_SRC = {
     'BRAND_ASK': r'品牌|牌子|廠牌|哪一?牌|哪[一個]?家|什麼疫苗|哪一?支|指定|選牌|挑|預約|預購|預定|預訂|保留|留(?:一|給|著)',
     'PUBLIC_BRAND': r'公費.{0,8}(?:品牌|牌子|廠牌|哪一?牌)',
     'VAX_CUTOFF': r'(?:疫苗|打針|接種|施打).{0,8}(?:最晚|最後|截止|停止|到幾點|幾點前|幾點以前|幾點後|幾點以後|幾點為止)|(?:最晚|最後|截止|停止|幾點).{0,8}(?:疫苗|打針|接種|施打)',
+    'ROTA_AGE': r'^(?=.*輪狀)(?=.*(?:疫苗|接種|打(?!點滴)))(?!.*(?:幾點|今天|明天|後天|週[一二三四五六日末]|星期|禮拜|發燒|腹瀉|拉肚子|血便|哭鬧|嘔吐|吐|副作用)).*(?:最晚|最遲|截止|幾個月|月齡|年齡|幾週|多大|來不及|超過.{0,6}(?:月|週|歲|時間)|個月.{0,6}(?:怎麼算|如何算|計算|還能|還可以|可以打|能打|能不能|以?內|以?前|打完|當天))',
     'FLU_DOCS': r'流感.{0,12}(?:帶什麼|要帶|攜帶|帶哪些|準備什麼|什麼證件|證件)|(?:帶什麼|要帶|攜帶|帶哪些|準備什麼|什麼證件|證件).{0,12}流感',
     'STUDENT': r'學生|國小|國中|高中|高職|小學|補接種',
     'DOSE': r'吃什麼藥|要吃藥嗎|^(?=[\s\S]*藥)[\s\S]*吃多少|^(?![\s\S]*(?:熱量|大卡|卡路里|蛋白質|堅果|花生|腰果|杏仁|開心果|水果|零食))[\s\S]*吃多少|劑量|幾cc|幾毫升|幾ml|幫.{0,4}(?:看|判讀)報告|我的報告|報告.{0,6}正常嗎|數值.{0,4}正常嗎',
@@ -396,6 +397,7 @@ COPAY = re.compile(ROUTE_SRC['COPAY'])
 NASAL, NASAL_STOCK, FLU_BRAND, FLU_VENDOR = (re.compile(ROUTE_SRC[n]) for n in ['NASAL', 'NASAL_STOCK', 'FLU_BRAND', 'FLU_VENDOR'])
 FLU_STOCK_IDS = re.compile(r'^F(?:0\d|LU_VAX)$')
 LATE, CROSS, STOCK, COVID, HOLIDAY, SCHED_WORDS, HOURS_TOPIC, QUEUE, ADDRESS, PHONE = (re.compile(ROUTE_SRC[n]) for n in ['LATE', 'CROSS', 'STOCK', 'COVID', 'HOLIDAY', 'SCHED_WORDS', 'HOURS_TOPIC', 'QUEUE', 'ADDRESS', 'PHONE'])
+ROTA_AGE = re.compile(ROUTE_SRC['ROTA_AGE'])
 HESITATE, PRICEY = (re.compile(ROUTE_SRC[n]) for n in ['HESITATE', 'PRICEY'])
 # search.js 7 clarify buttons (verbatim)
 LATE_BUTTONS = ['預約遲到怎麼辦', '現場號過號怎麼辦']
@@ -436,6 +438,7 @@ def date_label(d):
     return f'{d.month} 月 {d.day} 日（{DAY[_weekday(d)]}）'
 # 5-0a pinned FAQs by title (never by Q number: numbers shift when the knowledge base is regenerated)
 PINS = {
+    'PIN_ROTA_AGE': ['輪狀病毒疫苗幾個月打？有月齡上限嗎？'],
     'PIN_CUTOFF': ['週六、週日或夜診時段可以接種疫苗嗎？', '打疫苗需要預約嗎？要先確認有沒有貨嗎？'],
     'PIN_FLU_DOCS': ['打流感疫苗要預約嗎？可以直接現場掛號嗎？當天要帶什麼？', '國小到高中職學生要打公費流感疫苗，需要帶什麼？'],
     'PIN_FLU_DOCS_STUDENT': ['國小到高中職學生要打公費流感疫苗，需要帶什麼？', '打流感疫苗要預約嗎？可以直接現場掛號嗎？當天要帶什麼？'],
@@ -503,6 +506,11 @@ class Catalog:
                         'buttons': [x['title'] for x in rows[1:2]]}
         if ACTION.search(q):
             return {'type': 'text', 'text': r['action']}
+        # rotavirus age limit ("最晚幾個月要打完") is about the baby's age, not the daily cut-off time
+        if ROTA_AGE.search(q) and not PRICE.search(q) and not NASAL_STOCK.search(q):
+            first = self.by_title(PINS['PIN_ROTA_AGE'][0], today)
+            if first:
+                return {'type': 'text', 'text': first['answer']}
         pin = None
         if VAX_CUTOFF.search(q) and not PRICE.search(q):
             # director's fixed sentence (2026-10-08) + last vaccination times, then the pinned FAQs as buttons
