@@ -84,13 +84,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lhpedclinic.com.tw/"/>
   </url>
   <url>
-    <loc>https://lhpedclinic.com.tw/news/japan-flu-travel-2026.html</loc>
-    <image:image><image:loc>https://lhpedclinic.com.tw/images/japan-flu-travel-2026-infographic.jpg</image:loc></image:image>
-    <lastmod>2026-10-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://lhpedclinic.com.tw/news/health-token-2026.html</loc>
     <image:image><image:loc>https://lhpedclinic.com.tw/images/health-token-2026-infographic.jpg</image:loc></image:image>
     <lastmod>2026-10-01</lastmod>
@@ -869,6 +862,13 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://lhpedclinic.com.tw/health/japan-flu-travel-2026.html</loc>
+    <image:image><image:loc>https://lhpedclinic.com.tw/images/japan-flu-travel-2026-infographic.jpg</image:loc></image:image>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://lhpedclinic.com.tw/health/flu-antivirals.html</loc>
     <image:image><image:loc>https://lhpedclinic.com.tw/images/flu-antivirals-infographic.jpg</image:loc></image:image>
     <lastmod>2026-11-30</lastmod>
@@ -1345,7 +1345,7 @@
 
   <url>
     <loc>https://lhpedclinic.com.tw/health/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1359,7 +1359,7 @@
 
   <url>
     <loc>https://lhpedclinic.com.tw/news/</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
