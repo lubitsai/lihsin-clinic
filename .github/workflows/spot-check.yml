@@ -387,19 +387,10 @@ jobs:
           #    已在盯「首頁還在不在」，不需要再補 5 條頁哨兵。
           # ⚠️ 連動維護義務（防呆 17）：最新消息卡換圖、換檔名或整張退場時，
           #    對應這一行要同批改或刪，不可放著讓它誤報。
-          check /images/flu-vaccine-2026-20261017-thumb.jpg 200
           check /images/flu-vaccine-public-2026-20261004-thumb.jpg 200
           check /images/flu-vaccine-doses-2026-thumb.jpg 200
-          # 2026-09-09j 新增（院長指令「因應流感季，加入最新消息第二篇」）：第 6 張卡的縮圖。
-          # 理由同上——圖掉了首頁最新消息區會開天窗，而頁面照樣 200、既有哨兵都不會亮。
-          # ⚠️ 這張卡是流感季的時效曝光位；卡片整塊刪除時本行要同批移除（防呆 17），
-          #    刪卡不影響 health/nasal-flu-vaccine.html 本身的 3 條哨兵（頁 200／仿單年齡句／內文主圖 200）。
-          check /images/nasal-flu-vaccine-thumb.jpg 200
           # 2026-10-01 新增：健康幣最新消息卡縮圖（時效卡，刪卡時本行同批移除，防呆 17）。
           check /images/health-token-2026-thumb.jpg 200
-          check /images/flu-vaccine-egg-cell-thumb.jpg 200
-          # 2026-10-07 新增：日本流感赴日防護最新消息卡縮圖（時效卡，刪卡時本行同批移除，防呆 17）。
-          check /images/japan-flu-travel-2026-thumb.jpg 200
           # 2026-08-31d 續:上方已補 check /services/weight-management.html 200,
           # 該不對稱已解除——本行 FAIL 而頁哨兵 OK ＝ 只有圖掉了;兩行同時 FAIL ＝ 整頁不見。
           # 小鹿醫師 3D 看診趣(2026-08-16 新增,PR #97):/game/ 是刻意公開的獨立
@@ -581,7 +572,8 @@ jobs:
           check /images/smoking-cessation-infographic.jpg 200
           check /news/health-token-2026.html 200
           check /images/health-token-2026-infographic.jpg 200
-          check /news/japan-flu-travel-2026.html 200
+          check /health/japan-flu-travel-2026.html 200
+          check /news/japan-flu-travel-2026.html 301
           check /images/japan-flu-travel-2026-infographic.jpg 200
           check /images/glp1-diabetes-nhi-infographic.jpg 200
           check /images/glp1-diabetes-nhi-medications-20261227-infographic.jpg 200

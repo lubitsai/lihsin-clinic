@@ -147,6 +147,9 @@ https://www.lhpedclinic.com.tw/*  https://lhpedclinic.com.tw/:splat  301!
 # 非強制：兩個路徑都沒有實體檔案，不會攔截任何既存頁、也不會自我循環（目標是實體檔）。
 /news/covid-19-2026   /health/covid-19-2026.html   301
 /news/back-to-school-infections   /health/back-to-school-infections.html   301
+# 2027-01-01e：院長指令「日本流感那篇也放進衛教文章專區」，同上判準，兩形一併列。
+/news/japan-flu-travel-2026.html   /health/japan-flu-travel-2026.html   301
+/news/japan-flu-travel-2026   /health/japan-flu-travel-2026.html   301
 
 # ------------------------------------------------------------
 # 7. 內容目錄網址（2026-09-21 建立；2026-09-21q 改寫）
