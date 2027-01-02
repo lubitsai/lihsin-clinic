@@ -1,3 +1,8 @@
+2027-01-02 第二版 3.15（題庫重產：12-31b 衛教頁 FAQ 可見層、日本流感頁搬進衛教專區；程式同 3.14；取代未部署的 3.14）
+- LINE unittest 完整版（requirements.lock.txt）：149 項全過。
+- sync_assistants.py：官網 450 assertions 全過；一致性比對 712 句全部一致；validate_site 通過。
+- 未對真實 Google Cloud／LINE 執行；尚未部署。
+
 2026-12-31 第二版 3.14（題庫重產：2026/12/29 收費標準、快篩押單費、新衛教文章；程式同 3.13；取代未部署的 3.13）
 - LINE unittest 完整版（requirements.lock.txt）：149 項全過。
 - sync_assistants.py：官網 450 assertions 全過；一致性比對 710 句（去重後）全部一致；validate_site ERROR 0（WARN 1＝glp1-diabetes-nhi 參考來源，與本版無關）。
